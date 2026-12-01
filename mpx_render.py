@@ -102,8 +102,10 @@ class TextLayer:
             ys = np.arange(fy0 - y0, fy1 - y0)[:, None] / h
             band = np.exp(-((xs + ys * 0.35 - sweep) ** 2) / 0.004)
             col = col + band[..., None] * 0.9
+        if g is not None and BG_VIDEO:  # sombra escura para ler sobre vídeo claro
+            region *= 1 - 0.6 * np.clip(g[sl][..., None] * 1.6, 0, 1) * alpha
         if g is not None and glow_amt > 0:
-            region += g[sl][..., None] * GOLD_MID * glow_amt * alpha
+            region += g[sl][..., None] * GOLD_MID * glow_amt * alpha * (0.6 if BG_VIDEO else 1)
         region[:] = region * (1 - a) + np.minimum(col, 1.6) * a
 
 
