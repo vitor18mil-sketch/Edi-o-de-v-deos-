@@ -5,6 +5,7 @@ cor natural escurecida e uma frase fixa em branco.
 Uso: python3 mpx_sync.py <musica.wav> <cuts.json> <pasta_clipes> <pasta_fontes> <saida.mp4> [preview_segundos]
 """
 import json
+import os
 import subprocess
 import sys
 
@@ -14,10 +15,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 MUSIC, CUTS_JSON, CLIPS, FONTS, OUT = sys.argv[1:6]
 PREVIEW = sys.argv[6] if len(sys.argv) > 6 else None
 W, H, FPS = 1080, 1920, 30
-A_START = 12.0                      # som "Me Quedo" do TikTok a partir de 0:12
+A_START = float(os.environ.get("A_START", 12.0))  # início no som do TikTok
 CUTS = json.load(open(CUTS_JSON))   # cortes no tempo do vídeo
 DUR = CUTS[-1]
-DROP = 4.25
+DROP = float(os.environ.get("DROP", 4.25))  # -1 desliga o flash
+NO_TEXT = os.environ.get("NO_TEXT") == "1"
 BEATS = [b - A_START for b in (16.25, 16.97, 17.6, 18.23, 18.85, 19.48, 20.11, 20.74, 21.36, 21.99, 22.62,
                                23.24, 23.87, 24.5, 25.12, 25.75, 26.35, 26.98, 27.61, 28.23)]
 
@@ -51,6 +53,8 @@ SEQ = [
     ("74", 0.5, 0.30),         # esportivo vermelho na garagem
     ("44500", 3.0, 0.70),      # pôr do sol no terraço (fim)
 ]
+if os.environ.get("SEQ_JSON"):
+    SEQ = [tuple(x) for x in json.load(open(os.environ["SEQ_JSON"]))]
 assert len(SEQ) == len(CUTS) - 1, (len(SEQ), len(CUTS))
 
 LINE1 = "DEFINA SUAS METAS,"
@@ -125,8 +129,9 @@ def compose(bg, i):
     if 0 <= t - DROP < 0.2:  # flash branco curto no drop
         f += np.exp(-(t - DROP) * 18) * 0.45
     cy = H * 0.5
-    T1.draw(f, W / 2, cy - 42)
-    T2.draw(f, W / 2, cy + 42, glow=pulse(t))
+    if not NO_TEXT:
+        T1.draw(f, W / 2, cy - 42)
+        T2.draw(f, W / 2, cy + 42, glow=pulse(t))
     f += GRAIN[i % len(GRAIN)]
     f *= min(1.0, (DUR - t) / 0.3, 0.4 + t / 0.12)
     return (np.clip(f, 0, 1) * 255).astype(np.uint8)
