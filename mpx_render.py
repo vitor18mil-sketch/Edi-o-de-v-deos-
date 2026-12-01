@@ -12,9 +12,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 MUSIC, OUT, FONTS = sys.argv[1], sys.argv[2], sys.argv[3]
 W, H, FPS = 1080, 1920, 30
-A_START, DUR = 9.26, 20.3           # trecho da música (s)
+A_START = 10.0                      # trecho da música (s)
 BEAT = 60 / 143.55                  # duração de uma batida
 DROP = 13.51 - A_START              # drop dentro do vídeo (~4.25s)
+DUR = DROP + 18 * BEAT + 0.05        # versão curta: termina na batida
 N = int(DUR * FPS)
 
 SERIF = f"{FONTS}/f1.ttf"           # Cinzel Bold
@@ -177,12 +178,10 @@ DIAMOND = TextLayer("◆", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 70
 T_META = (b(0), b(4))
 T_PLANO = (b(4), b(8))
 T_EXEC = (b(8), b(12))
-T_P1 = (b(12), b(20))
-T_P2 = (b(20), b(28))
-T_P3 = (b(28), b(34))
-T_OUT = (b(34), DUR)
+T_P1 = T_P2 = T_P3 = (DUR + 1, DUR + 1)  # frases removidas na versão curta
+T_OUT = (b(12), DUR)
 BEATS = [b(i) for i in range(-12, 50)]
-CUTS = [T_META[0], T_PLANO[0], T_EXEC[0], T_P1[0], T_P2[0], T_P3[0], T_OUT[0]]
+CUTS = [T_META[0], T_PLANO[0], T_EXEC[0], T_OUT[0]]
 
 
 def env(t, s, e, fin=0.18, fout=0.14):
@@ -210,13 +209,13 @@ def render(i):
 
     # --- hook (antes do drop) ---
     if t < DROP:
-        a1 = env(t, 0.25, DROP - 0.05, 0.6, 0.25)
-        L["hook1"].draw(f, cx, cy - 60 + 30 * (1 - ease_out((t - 0.25) / 0.8)), a1 * 0.9)
-        a2 = env(t, 2.0, DROP - 0.05, 0.6, 0.25)
-        L["hook2"].draw(f, cx, cy + 50 + 30 * (1 - ease_out((t - 2.0) / 0.8)), a2,
-                        sweep=((t - 2.6) / 1.2) * 1.6 - 0.2)
+        a1 = env(t, 0.1, DROP - 0.05, 0.5, 0.25)
+        L["hook1"].draw(f, cx, cy - 60 + 30 * (1 - ease_out((t - 0.1) / 0.7)), a1 * 0.9)
+        a2 = env(t, 1.5, DROP - 0.05, 0.5, 0.25)
+        L["hook2"].draw(f, cx, cy + 50 + 30 * (1 - ease_out((t - 1.5) / 0.7)), a2,
+                        sweep=((t - 2.0) / 1.2) * 1.6 - 0.2)
         # linha dourada que cresce até o drop
-        k = ease_out((t - 0.2) / (DROP - 0.2))
+        k = ease_out((t - 0.1) / (DROP - 0.1))
         hw = int(260 * k)
         if hw > 0:
             f[int(cy + 125):int(cy + 128), int(cx - hw):int(cx + hw)] += GOLD_MID * 0.9
