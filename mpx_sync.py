@@ -63,7 +63,7 @@ WHITE = np.array([0.97, 0.97, 0.97], np.float32)
 
 
 def build_background(path):
-    grade = "eq=brightness=-0.05:saturation=0.85:contrast=1.06,curves=all='0/0 0.5/0.4 1/0.92'"
+    grade = os.environ.get("GRADE") or "eq=brightness=-0.05:saturation=0.85:contrast=1.06,curves=all='0/0 0.5/0.4 1/0.92'"
     inputs, fc = [], []
     for n, ((cid, ss, cx), a, b) in enumerate(zip(SEQ, CUTS, CUTS[1:])):
         frames = round(b * FPS) - round(a * FPS)
@@ -123,9 +123,39 @@ def pulse(t):
     return float(np.exp(-past[-1] * 10)) if past else 0.0
 
 
+FX = os.environ.get("FX") == "1"   # modo frenético: punch-zoom, flash, RGB split e tremida em cada corte
+BAR_CUTS = set(round(x, 3) for x in json.load(open(os.environ["BAR_CUTS"]))) if os.environ.get("BAR_CUTS") else set()
+
+
+def fx(f, t, i):
+    past = [c for c in CUTS[1:-1] if 0 <= t - c < 0.5]
+    if not past:
+        return f
+    c = past[-1]
+    d = t - c
+    bar = round(c, 3) in BAR_CUTS
+    z = 1 + (0.14 if bar else 0.08) * np.exp(-d * 11)
+    if z > 1.004:
+        img = Image.fromarray((np.clip(f, 0, 1) * 255).astype(np.uint8))
+        nw, nh = int(W * z), int(H * z)
+        ox = int((nw - W) / 2 + (np.sin(i * 7.3) * 14 * np.exp(-d * 16) if bar else 0))
+        oy = int((nh - H) / 2 + (np.cos(i * 5.1) * 14 * np.exp(-d * 16) if bar else 0))
+        f = np.asarray(img.resize((nw, nh), Image.BILINEAR).crop((ox, oy, ox + W, oy + H)), np.float32) / 255
+    f = f + np.exp(-d * 20) * (0.38 if bar else 0.10)
+    if bar:
+        sh = int(16 * np.exp(-d * 12))
+        if sh:
+            f = f.copy()
+            f[..., 0] = np.roll(f[..., 0], sh, axis=1)
+            f[..., 2] = np.roll(f[..., 2], -sh, axis=1)
+    return f
+
+
 def compose(bg, i):
     t = i / FPS
-    f = bg.astype(np.float32) / 255 * SHADE * 0.85 * VIG
+    f = bg.astype(np.float32) / 255 * SHADE * (0.95 if FX else 0.85) * VIG
+    if FX:
+        f = fx(f, t, i)
     if 0 <= t - DROP < 0.2:  # flash branco curto no drop
         f += np.exp(-(t - DROP) * 18) * 0.45
     cy = H * 0.5
