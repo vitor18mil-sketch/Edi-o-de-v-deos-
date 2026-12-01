@@ -4,6 +4,7 @@ fundo preto, partículas douradas, tipografia dourada sincronizada com a batida.
 
 Uso: python3 mpx_render.py <musica.wav> <saida.mp4> <pasta_fontes>
 """
+import os
 import subprocess
 import sys
 
@@ -23,9 +24,11 @@ SANS_L = f"{FONTS}/f2.ttf"          # Montserrat Light
 SANS_B = f"{FONTS}/f3.ttf"          # Montserrat SemiBold
 SANS_X = f"{FONTS}/f4.ttf"          # Montserrat ExtraBold
 
-GOLD_TOP = np.array([255, 236, 170], np.float32) / 255
-GOLD_MID = np.array([226, 182, 92], np.float32) / 255
-GOLD_BOT = np.array([150, 104, 38], np.float32) / 255
+# tema laranja e preto (nomes GOLD_* mantidos por compatibilidade)
+GOLD_TOP = np.array([255, 196, 120], np.float32) / 255
+GOLD_MID = np.array([255, 120, 20], np.float32) / 255
+GOLD_BOT = np.array([200, 62, 0], np.float32) / 255
+BG_VIDEO = os.environ.get("BG")  # vídeo de fundo já montado (1080x1920)
 WHITE = np.array([0.96, 0.95, 0.92], np.float32)
 rng = np.random.default_rng(7)
 
@@ -133,9 +136,40 @@ GRAIN = [np.kron(g, np.ones((2, 2), np.float32))[..., None] for g in GRAIN]
 del xx, yy
 
 
-def background(t, energy):
+_bg_proc = None
+_bg_last = None
+
+
+def bg_frame(i):
+    """lê o quadro i do vídeo de fundo (leitura sequencial; preview usa -ss)"""
+    global _bg_proc, _bg_last
+    if PREVIEW:
+        out = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(i / FPS), "-i", BG_VIDEO, "-frames:v", "1",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+    else:
+        if _bg_proc is None:
+            _bg_proc = subprocess.Popen(["ffmpeg", "-v", "error", "-i", BG_VIDEO, "-f", "rawvideo",
+                                         "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        out = _bg_proc.stdout.read(W * H * 3)
+    if len(out) == W * H * 3:
+        _bg_last = np.frombuffer(out, np.uint8).reshape(H, W, 3).astype(np.float32) / 255
+    return _bg_last if _bg_last is not None else np.zeros((H, W, 3), np.float32)
+
+
+# escurece o centro (onde fica o texto) mais que as bordas
+yy2 = np.linspace(-1, 1, H, dtype=np.float32)[:, None, None]
+TEXT_SHADE = (1 - 0.45 * np.exp(-((yy2 + 0.06) / 0.28) ** 2)).astype(np.float32)
+del yy2
+
+
+def background(t, energy, i=0):
     f = np.empty((H, W, 3), np.float32)
     f[:] = BASE
+    if BG_VIDEO:
+        v = bg_frame(i)
+        f = v * TEXT_SHADE * (0.62 + 0.12 * energy)
+        f += GLOW_C * np.array([0.10, 0.04, 0.0], np.float32) * (0.4 + 0.8 * energy)
+        return f
     f += GLOW_C * np.array([0.11, 0.075, 0.03], np.float32) * (0.55 + 0.9 * energy)
     for i in range(P):
         r = p_r[i]
@@ -204,7 +238,7 @@ def render(i):
     after = t >= DROP
     pulse = beat_pulse(t) if after else beat_pulse(t) * 0.25
     energy = (0.55 if after else 0.15) + 0.45 * pulse
-    f = background(t, energy)
+    f = background(t, energy, i)
     cx, cy = W / 2, H * 0.47
 
     # --- hook (antes do drop) ---
@@ -255,7 +289,7 @@ def render(i):
     for c in CUTS:
         if 0 <= t - c < 0.25:
             fl = np.exp(-(t - c) * 16) * (0.85 if c == DROP else 0.35)
-            f += np.array([1.0, 0.92, 0.75], np.float32) * fl
+            f += np.array([1.0, 0.62, 0.25], np.float32) * fl
 
     # --- zoom leve do quadro inteiro + tremida no drop ---
     f *= VIGNETTE
@@ -297,6 +331,8 @@ def main():
     p.wait()
     print("ok", OUT)
 
+
+PREVIEW = len(sys.argv) > 4
 
 if __name__ == "__main__":
     if len(sys.argv) > 4:  # modo preview: salva quadros específicos
