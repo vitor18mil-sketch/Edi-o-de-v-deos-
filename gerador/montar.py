@@ -25,6 +25,7 @@ import random
 import subprocess
 import sys
 import tempfile
+import time
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -60,9 +61,11 @@ def baixar(mid):
     if os.path.exists(dst) and os.path.getsize(dst) > 20000:
         return dst
     if info.get("url"):  # Pixabay (ou qualquer item com URL direta)
-        subprocess.run(["curl", "-s", "-L", "-m", "300", "-o", dst, info["url"]])
-        if os.path.exists(dst) and os.path.getsize(dst) > 20000:
-            return dst
+        for tentativa in range(5):
+            subprocess.run(["curl", "-s", "-L", "-m", "300", "-o", dst, info["url"]])
+            if os.path.exists(dst) and os.path.getsize(dst) > 20000:
+                return dst
+            time.sleep(30 + 30 * tentativa)  # 429 do CDN: espera e tenta de novo
         raise SystemExit(f"não consegui baixar {mid}")
     for q in ("1080", "720"):
         subprocess.run(["curl", "-s", "-m", "300", "-o", dst, f"https://assets.mixkit.co/videos/{mid}/{mid}-{q}.mp4"])

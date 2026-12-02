@@ -8,21 +8,40 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 from PIL import Image, ImageDraw, ImageFont
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
+CACHE = os.path.join(os.path.dirname(AQUI), ".clipes", "miniaturas")
+
+
 def thumb(mid, info):
+    os.makedirs(CACHE, exist_ok=True)
+    local = os.path.join(CACHE, f"{mid}.jpg")
+    if os.path.exists(local):
+        try:
+            return Image.open(local).convert("RGB")
+        except Exception:
+            pass
     urls = [info["thumb"]] if info.get("thumb") else \
         [f"https://assets.mixkit.co/videos/{mid}/{mid}-thumb-{q}-0.jpg" for q in ("360", "720")]
     for u in urls:
-        r = subprocess.run(["curl", "-s", "-L", "-m", "30", u], capture_output=True)
-        try:
-            return Image.open(io.BytesIO(r.stdout)).convert("RGB")
-        except Exception:
-            continue
+        for tentativa in range(4):
+            r = subprocess.run(["curl", "-s", "-L", "-m", "30", "-w", "\n%{http_code}", u], capture_output=True)
+            corpo, _, cod = r.stdout.rpartition(b"\n")
+            if cod == b"429":  # limite do servidor: espera e tenta de novo
+                time.sleep(30 + 30 * tentativa)
+                continue
+            try:
+                im = Image.open(io.BytesIO(corpo)).convert("RGB")
+                im.thumbnail((640, 640))
+                im.save(local, quality=85)
+                return im
+            except Exception:
+                break
     return Image.new("RGB", (320, 180), "gray")
 
 
@@ -45,6 +64,7 @@ def main():
     f = ImageFont.truetype(os.path.join(os.path.dirname(AQUI), "fonts", "Montserrat-Bold.ttf"), 20)
     for n, mid in enumerate(ids):
         im = thumb(mid, cat.get(mid, {}))
+        time.sleep(0.3)
         im.thumbnail((tw - 4, th - 4))
         x, y = (n % cols) * tw, (n // cols) * th
         folha.paste(im, (x + 2, y + 2))
