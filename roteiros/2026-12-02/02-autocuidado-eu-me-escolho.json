@@ -1,0 +1,10 @@
+{"saida":"videos/2026-12-02/02-autocuidado-eu-me-escolho.mp4","grade":"suave","capa_em":1.0,
+ "cenas":[{"id":"4641","ini":1,"dur":2.4,"x":0.5,"pan":0.05},
+  {"id":"52487","ini":1,"dur":2.4,"x":0.47},
+  {"id":"1259","ini":1,"dur":2.2,"x":0.5},
+  {"id":"4196","ini":1,"dur":2.2,"x":0.35,"pan":0.06},
+  {"id":"4045","ini":1,"dur":2.2,"x":0.5,"pan":0.06},
+  {"id":"44498","ini":1,"dur":2.2,"x":0.5,"pan":0.05}],
+ "textos":[{"de":0,"ate":3.0,"texto":"lembrete:\nvocê não precisa\n*merecer* descanso","y":0.27},
+  {"de":3.0,"ate":8.8,"texto":"se escolher todo dia\ntambém é\n*lei da atração*","y":0.27},
+  {"de":8.8,"ate":13.6,"texto":"digita *eu me escolho*\nse em 2027 você\nvem em 1º lugar","y":0.28}]}
