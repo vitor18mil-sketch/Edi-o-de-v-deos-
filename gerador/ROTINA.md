@@ -37,7 +37,8 @@ Os vídeos saem **sem áudio**: a dona do perfil coloca o som em alta direto no 
 ### 01: destino do dia (sempre vídeo): `01-destino-<cidade>.json`
 - Pegue o **primeiro destino da fila** em `gerador/destinos.md`. Depois mova essa linha para "Já feitos" com a data.
 - Busque clipes do lugar: `python3 gerador/coletar_pixabay.py "<termos do destino>"` e use só cenas que sejam
-  **realmente daquele lugar**, conferindo pelas miniaturas e tags. Use pelo menos 5 cenas variadas: paisagem aérea,
+  **realmente daquele lugar**, conferindo pelas miniaturas e tags. Filtre o catálogo por itens cujo `titulo` (as tags)
+  contém o nome do lugar e **descarte os que têm "ai generated"** (paisagem inventada não serve para destino real). Use pelo menos 5 cenas variadas: paisagem aérea,
   rua, comida ou café, pôr do sol, detalhe. Use até 2 fotos.
 - Na tela, o **nome do lugar** deve aparecer durante o vídeo todo ou na primeira tela. Exemplo de bloco pequeno
   no topo: `{"texto": "santorini, grécia", "tam": 54, "y": 0.14, "estrelas": false, "de": 0, "ate": 13}`.
