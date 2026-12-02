@@ -31,8 +31,33 @@ Os vídeos saem **sem áudio**: a dona do perfil coloca o som em alta direto no 
   3. **chamada para comentar** (as últimas ~4 s).
 - Texto em minúsculas, cor creme com estrelinhas (identidade do perfil), com `*destaque*` em itálico.
 - Texto no terço superior (y 0,26 a 0,34), fora da área da interface do TikTok (embaixo e à direita).
-- Alterne os três pilares: viagem, lei da atração e autocuidado. Por dia, faça 1 vídeo de viagem ou
-  vida dos sonhos e 1 de autocuidado ou manifestação.
+
+## Os 2 posts do dia
+
+### 01: destino do dia (sempre vídeo): `01-destino-<cidade>.json`
+- Pegue o **primeiro destino da fila** em `gerador/destinos.md`. Depois mova essa linha para "Já feitos" com a data.
+- Busque clipes do lugar: `python3 gerador/coletar_pixabay.py "<termos do destino>"` e use só cenas que sejam
+  **realmente daquele lugar**, conferindo pelas miniaturas e tags. Use pelo menos 5 cenas variadas: paisagem aérea,
+  rua, comida ou café, pôr do sol, detalhe. Use até 2 fotos.
+- Na tela, o **nome do lugar** deve aparecer durante o vídeo todo ou na primeira tela. Exemplo de bloco pequeno
+  no topo: `{"texto": "santorini, grécia", "tam": 54, "y": 0.14, "estrelas": false, "de": 0, "ate": 13}`.
+  O texto principal fica em y 0,30.
+- As frases são perguntas que pedem resposta (alterne, nunca repita a combinação do dia anterior):
+  - gancho: "você viria pra cá?", "esse lugar existe mesmo", "pov: sua próxima viagem", "um lugar pra ir antes dos 30",
+    "dá pra acreditar que isso é real?"
+  - meio: algo curto e sensorial do lugar ("pôr do sol mais bonito do mundo", "água de piscina natural")
+  - chamada: "quem você traria com você? marca 👇", "nota de 0 a 10 pra esse lugar?", "iria ou ficaria em casa?",
+    "comenta *eu vou* se esse é o seu destino de 2027", "já foi ou ainda vai?"
+- Na LEGENDA: nome do lugar, uma curiosidade rápida, a mesma pergunta e as hashtags do lugar
+  (#santorini #grecia), mais #viagem #viagemdossonhos #destinos #fy.
+
+### 02: feminino, autoajuda, motivação e lei da atração (vídeo **ou** foto)
+- Temas que giram: amor-próprio, autocuidado, lei da atração e manifestação, afirmações, motivação, "that girl",
+  glow up, rotina, fé e gratidão, independência feminina.
+- Pode ser **vídeo** (estrutura de 3 telas acima) ou **post de foto/carrossel** (`"formato": "foto"` com
+  `"slides"`; veja `gerador/montar.py`). Faça foto em cerca de 1 a cada 3 dias. Carrossel funciona bem para
+  listas ("3 sinais de que…", "5 afirmações para…"). O último slide sempre traz a chamada para comentar.
+  O arquivo sai como `02-<tema>-1.jpg`, `-2.jpg`…
 
 ## Bancos de gancho
 

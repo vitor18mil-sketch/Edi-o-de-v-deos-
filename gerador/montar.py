@@ -13,6 +13,10 @@ Roteiro:
 }
 - x: posição horizontal do assunto no clipe original (0 = esquerda, 1 = direita); pan: deslocamento suave durante a cena.
 - *palavra* no texto sai em Playfair itálico (destaque).
+
+Modo foto (post de foto/carrossel): {"formato": "foto", "saida": "videos/D/02-tema.jpg", "grade": "suave",
+  "slides": [{"id": "pbf123", "x": 0.5, "y": 0.5, "textos": [{"texto": "...", "y": 0.25}]},
+             {"id": "4368", "ini": 2.0, "textos": [...]}]}   -> 02-tema-1.jpg, 02-tema-2.jpg, ...
 """
 import json
 import math
@@ -187,11 +191,40 @@ def cena(c, idx, tmp, grade):
     return out
 
 
+def fotos(r, saida, grade):
+    """Modo foto (post de foto/carrossel do TikTok): cada slide vira um JPG 1080x1920 com texto.
+    Slide: {"id": "pbf123" ou id de vídeo, "ini": 2.0 (quadro do vídeo), "x": 0.5, "y": 0.5, "textos": [...]}"""
+    base_saida = saida[:-4] if saida.endswith((".jpg", ".mp4")) else saida
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, s in enumerate(r["slides"], 1):
+            src = baixar(s["id"])
+            sw, sh = tamanho(src)
+            esc = max(W / sw, H / sh)
+            nw, nh = int(sw * esc) // 2 * 2, int(sh * esc) // 2 * 2
+            x0 = int(min(max(s.get("x", 0.5) * nw - W / 2, 0), nw - W))
+            y0 = int(min(max(s.get("y", 0.5) * nh - H / 2, 0), nh - H))
+            fundo = os.path.join(tmp, f"f{n}.png")
+            pre = [] if src.endswith(".jpg") else ["-ss", str(s.get("ini", 1))]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *pre, "-i", src, "-frames:v", "1", "-vf",
+                            f"scale={nw}:{nh}:flags=lanczos,crop={W}:{H}:{x0}:{y0},{GRADES[grade]},"
+                            "vignette=angle=PI/5", fundo], check=True)
+            im = Image.open(fundo).convert("RGBA")
+            for i, t in enumerate(s.get("textos", [])):
+                png = os.path.join(tmp, f"s{n}t{i}.png")
+                render_texto(t, png)
+                im = Image.alpha_composite(im, Image.open(png))
+            dst = f"{base_saida}-{n}.jpg"
+            im.convert("RGB").save(dst, quality=92)
+            print(dst)
+
+
 def main(roteiro):
     r = json.load(open(roteiro))
     saida = os.path.join(RAIZ, r["saida"])
     os.makedirs(os.path.dirname(saida), exist_ok=True)
     grade = r.get("grade", "natural")
+    if r.get("formato") == "foto":
+        return fotos(r, saida, grade)
     with tempfile.TemporaryDirectory() as tmp:
         partes = [cena(c, i, tmp, grade) for i, c in enumerate(r["cenas"])]
         lista = os.path.join(tmp, "lista.txt")
