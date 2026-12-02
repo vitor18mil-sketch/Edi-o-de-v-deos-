@@ -1,0 +1,11 @@
+{"saida":"videos/2026-12-02/03-destino-santorini.mp4","grade":"quente","capa_em":1.0,
+ "cenas":[{"id":"pbv346551","ini":0.5,"dur":2.4,"x":0.5},
+  {"id":"pbv124393","ini":1,"dur":2.2,"x":0.45,"pan":0.06},
+  {"id":"pbv63466","ini":1,"dur":2.2,"x":0.7,"pan":-0.05},
+  {"id":"pbv375456","ini":0.5,"dur":2.2,"x":0.5},
+  {"id":"pbv64731","ini":1,"dur":2.2,"x":0.68,"pan":0.04},
+  {"id":"pbv84521","ini":1,"dur":2.2,"x":0.6,"pan":0.05}],
+ "textos":[{"de":0,"ate":13.4,"texto":"santorini, grécia","tam":50,"y":0.13,"estrelas":false},
+  {"de":0,"ate":2.8,"texto":"você viria\n*pra cá?*","y":0.30,"tam":80},
+  {"de":2.8,"ate":8.9,"texto":"o pôr do sol\n*mais bonito*\ndo mundo","y":0.30},
+  {"de":8.9,"ate":13.4,"texto":"quem você traria\n*com você?*\nmarca aqui","y":0.30}]}

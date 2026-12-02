@@ -44,3 +44,21 @@ Os vídeos saem sem som. No TikTok, toque em "Sons", escolha um áudio em alta e
 - Responda **todos** os comentários na primeira hora. Pode ser só "é seu ✨".
 - Escolha o comentário mais bonito e responda **com um vídeo**. É conteúdo novo de graça.
 - Capa: use os arquivos `-capa.jpg` ou escolha o primeiro quadro.
+
+---
+
+## 03 · Destino do dia: Santorini, Grécia — `03-destino-santorini.mp4`
+
+**Som sugerido:** áudio em alta de viagem/verão europeu (algo romântico ou "summer vibes"; busque "santorini" ou "greece" nos sons do TikTok).
+
+**Legenda:**
+> santorini, grécia 🇬🇷🤍💙
+> curiosidade: as casinhas são pintadas de branco pra refletir o sol e manter o interior fresquinho — e o pôr do sol em Oia é tão famoso que as pessoas aplaudem quando o sol se põe 🌅
+> você viria pra cá? quem você traria com você? 👇
+>
+> #santorini #grecia #oia #viagem #viagemdossonhos #destinos #europa #lugaresincriveis #viajar #fy
+
+**Comentário para fixar:**
+> nota de 0 a 10 pra santorini? e qual destino você quer ver amanhã? 👇✈️
+
+**Melhor horário:** 18h às 21h.

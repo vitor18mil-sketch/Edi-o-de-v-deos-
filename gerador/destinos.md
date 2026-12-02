@@ -4,7 +4,6 @@ Use o **primeiro item da fila**. Depois de publicar, mova a linha para "Já feit
 Termos de busca em inglês para o Pixabay e o Mixkit estão entre parênteses.
 
 ## Fila
-- Santorini, Grécia (santorini, greece, oia)
 - Fernando de Noronha, Brasil (fernando de noronha, brazil beach)
 - Maldivas (maldives, overwater bungalow)
 - Paris, França (paris, eiffel tower)
@@ -56,3 +55,4 @@ Termos de busca em inglês para o Pixabay e o Mixkit estão entre parênteses.
 - Disney e Orlando, EUA (disney castle, orlando)
 
 ## Já feitos
+- 2026-12-02 — Santorini, Grécia
