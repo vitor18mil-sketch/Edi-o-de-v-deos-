@@ -38,11 +38,28 @@ GRADES = {
 CREME = (255, 249, 228, 255)
 
 
+_CATALOGO = None
+
+
+def item(mid):
+    global _CATALOGO
+    if _CATALOGO is None:
+        _CATALOGO = json.load(open(os.path.join(RAIZ, "gerador", "catalogo.json")))
+    return _CATALOGO.get(mid, {})
+
+
 def baixar(mid):
     os.makedirs(CACHE, exist_ok=True)
-    dst = os.path.join(CACHE, f"{mid}.mp4")
-    if os.path.exists(dst) and os.path.getsize(dst) > 50000:
+    info = item(mid)
+    ext = ".jpg" if info.get("tipo") == "foto" else ".mp4"
+    dst = os.path.join(CACHE, f"{mid}{ext}")
+    if os.path.exists(dst) and os.path.getsize(dst) > 20000:
         return dst
+    if info.get("url"):  # Pixabay (ou qualquer item com URL direta)
+        subprocess.run(["curl", "-s", "-L", "-m", "300", "-o", dst, info["url"]])
+        if os.path.exists(dst) and os.path.getsize(dst) > 20000:
+            return dst
+        raise SystemExit(f"não consegui baixar {mid}")
     for q in ("1080", "720"):
         subprocess.run(["curl", "-s", "-m", "300", "-o", dst, f"https://assets.mixkit.co/videos/{mid}/{mid}-{q}.mp4"])
         if os.path.exists(dst) and os.path.getsize(dst) > 50000:
@@ -130,8 +147,28 @@ def render_texto(t, path):
     Image.alpha_composite(sombra, camada).save(path)
 
 
+def cena_foto(c, src, out, grade):
+    """Foto parada vira cena com zoom lento (Ken Burns). c["kb"] = quanto aproxima (padrão 0.08)."""
+    sw, sh = tamanho(src)
+    esc = max(2 * W / sw, 2 * H / sh)
+    nw, nh = int(sw * esc) // 2 * 2, int(sh * esc) // 2 * 2
+    x0 = int(min(max(c.get("x", 0.5) * nw - W, 0), nw - 2 * W))
+    y0 = int(min(max(c.get("y", 0.5) * nh - H, 0), nh - 2 * H))
+    n = int(c["dur"] * FPS)
+    kb = c.get("kb", 0.08)
+    z = f"1+{kb}*on/{n}" if kb >= 0 else f"{1 - kb}+{kb}*on/{n}"
+    vf = (f"scale={nw}:{nh}:flags=lanczos,crop={2 * W}:{2 * H}:{x0}:{y0},"
+          f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},"
+          f"{GRADES[grade]},format=yuv420p")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vf", vf, "-frames:v", str(n),
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "16", out], check=True)
+    return out
+
+
 def cena(c, idx, tmp, grade):
     src = baixar(c["id"])
+    if src.endswith(".jpg"):
+        return cena_foto(c, src, os.path.join(tmp, f"c{idx:02d}.mp4"), grade)
     sw, sh = tamanho(src)
     esc = max(W / sw, H / sh) * c.get("zoom", 1.06)
     nw, nh = int(sw * esc) // 2 * 2, int(sh * esc) // 2 * 2

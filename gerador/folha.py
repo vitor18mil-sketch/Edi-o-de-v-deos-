@@ -14,10 +14,11 @@ from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
-def thumb(mid):
-    for q in ("360", "720"):
-        r = subprocess.run(["curl", "-s", "-m", "30", f"https://assets.mixkit.co/videos/{mid}/{mid}-thumb-{q}-0.jpg"],
-                           capture_output=True)
+def thumb(mid, info):
+    urls = [info["thumb"]] if info.get("thumb") else \
+        [f"https://assets.mixkit.co/videos/{mid}/{mid}-thumb-{q}-0.jpg" for q in ("360", "720")]
+    for u in urls:
+        r = subprocess.run(["curl", "-s", "-L", "-m", "30", u], capture_output=True)
         try:
             return Image.open(io.BytesIO(r.stdout)).convert("RGB")
         except Exception:
@@ -43,11 +44,11 @@ def main():
     d = ImageDraw.Draw(folha)
     f = ImageFont.truetype(os.path.join(os.path.dirname(AQUI), "fonts", "Montserrat-Bold.ttf"), 20)
     for n, mid in enumerate(ids):
-        im = thumb(mid)
+        im = thumb(mid, cat.get(mid, {}))
         im.thumbnail((tw - 4, th - 4))
         x, y = (n % cols) * tw, (n // cols) * th
         folha.paste(im, (x + 2, y + 2))
-        d.rectangle([x + 2, y + 2, x + 90, y + 28], fill="black")
+        d.rectangle([x + 2, y + 2, x + 12 * len(mid) + 10, y + 28], fill="black")
         d.text((x + 6, y + 4), mid, font=f, fill="yellow")
     folha.save(saida, quality=85)
     print(saida, len(ids))

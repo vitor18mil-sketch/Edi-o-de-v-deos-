@@ -8,6 +8,11 @@ Os vídeos saem **sem áudio**: a dona do perfil coloca o som em alta direto no 
 1. `python3 gerador/coletar.py <temas>`: só se precisar de clipes novos. O catálogo (`gerador/catalogo.json`)
    guarda somente clipes Mixkit com **"Mixkit Stock Video Free License"** (uso comercial, sem crédito obrigatório).
    O Mixkit limita requisições (429). Se isso acontecer, o script espera e tenta de novo; rode com poucos temas.
+   **Pixabay** (vídeos e fotos, licença Pixabay: uso comercial liberado, sem crédito):
+   `python3 gerador/coletar_pixabay.py --fotos "skincare" "candle bath" "paris night"`. Usa a API oficial e
+   precisa da variável `PIXABAY_KEY` no ambiente. Sem a chave, siga só com o Mixkit. Os IDs ficam `pbv…` (vídeo)
+   e `pbf…` (foto). Foto vira cena com zoom lento (`"kb": 0.08`; negativo afasta). Use no máximo 2 fotos por
+   vídeo e prefira fotos verticais.
 2. `python3 gerador/folha.py /tmp/folha.jpg --tema beach --tema spa`: olhe as miniaturas e escolha as cenas.
    Não repita um clipe usado nos últimos 7 dias (veja `roteiros/`).
 3. Escreva `roteiros/AAAA-MM-DD/01-<tema>.json` e `02-<tema>.json` (formato descrito em `gerador/montar.py`).
