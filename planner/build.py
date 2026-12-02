@@ -11,9 +11,19 @@ DARK = THEME == "dark"
 
 def img(id_, w=1100):
     im = Image.open(f"{HERE}/img/{id_}.jpg").convert("RGB")
-    im = ImageEnhance.Color(im).enhance(0.85)
+    im = ImageEnhance.Color(im).enhance(0.7)
     h = int(im.height * w / im.width)
     im = im.resize((w, h), Image.LANCZOS)
+    # escurecimento "assado" na foto (sem transparência no PDF: alguns leitores de celular erram)
+    stops = [(0, .35), (.35, .15), (.72, .85), (1, 1)]
+    mask = Image.new("L", (1, h))
+    for y in range(h):
+        t = y / (h - 1)
+        for (t0, a0), (t1, a1) in zip(stops, stops[1:]):
+            if t0 <= t <= t1:
+                a = a0 + (a1 - a0) * (t - t0) / (t1 - t0); break
+        mask.putpixel((0, y), int(255 * a))
+    im = Image.composite(Image.new("RGB", (w, h), "black"), im, mask.resize((w, h)))
     b = io.BytesIO(); im.save(b, "JPEG", quality=78)
     return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 
@@ -22,7 +32,7 @@ def font(name):
     return "data:font/ttf;base64," + base64.b64encode(open(f"{HERE}/fonts/{name}.ttf", "rb").read()).decode()
 
 
-C = dict(bg="#0b0b0c", card="#141417", line="rgba(255,255,255,.22)", faint="rgba(255,255,255,.08)",
+C = dict(bg="#0b0b0c", card="#141417", line="#404042", faint="#1f1f21",
          text="#f3f3f3", muted="#a3a3a3", gold="#cfae6b") if DARK else \
     dict(bg="#ffffff", card="#f6f6f6", line="#c9c9c9", faint="#eeeeee", text="#141414", muted="#6b6b6b", gold="#8f6d2c")
 
@@ -119,7 +129,7 @@ def head(kick, title, sub=""):
 
 def divider(pid, num, title, text, photo):
     if DARK:
-        body = f'''<div class="bgimg" style="background-image:url({img(photo)})"></div><div class="shade"></div>
+        body = f'''<div class="bgimg" style="background-image:url({img(photo)})"></div>
         <div class="over"><div class="kick" style="color:#cfae6b">PARTE {num}</div>
         <div class="big" style="font-size:58pt">{title}<span class="dot">.</span></div>
         <div style="font-size:11pt;margin-top:4mm;color:#ddd;line-height:1.5;max-width:140mm">{text}</div></div>'''
@@ -132,12 +142,12 @@ def divider(pid, num, title, text, photo):
 
 # ---------------- CAPA ----------------
 if DARK:
-    page(f'''<div class="bgimg" style="background-image:url({img(296958)})"></div><div class="shade"></div>
+    page(f'''<div class="bgimg" style="background-image:url({img(296958)})"></div>
     <div class="over"><div class="kick" style="color:#cfae6b">PLANNER DE ALTA PERFORMANCE • NÃO DATADO</div>
     <div class="big" style="margin-top:4mm">META<span class="dot">.</span><br>PLANO<span class="dot">.</span><br>EXECUÇÃO<span class="dot">.</span></div>
     <div style="font-size:11pt;margin:6mm 0 10mm;color:#ddd;letter-spacing:.5px">Disciplina hoje. Liberdade amanhã.</div>
     <div style="font-size:8pt;letter-spacing:2px;color:#bbb">ESTE PLANNER PERTENCE A</div>
-    <div style="border-bottom:1px solid rgba(255,255,255,.6);height:10mm;width:120mm"></div>
+    <div style="border-bottom:1px solid #9a9a9a;height:10mm;width:120mm"></div>
     <div style="margin-top:9mm;font-size:8pt;letter-spacing:4px;color:#cfae6b">@MPX.CLUB</div></div>''', "capa", cls="cover", nofoot=True)
 else:
     page(f'''<div style="margin:auto 0 25mm"><div class="kick">PLANNER DE ALTA PERFORMANCE • NÃO DATADO</div>
@@ -186,7 +196,7 @@ page(head("Compromisso", "Contrato comigo", "Escreva à mão. Assine. Releia sem
 <div><div class="ln"></div><div class="lbl" style="margin-top:2mm">Data</div></div></div>
 <div class="quote" style="margin-top:auto;margin-bottom:4mm">Ninguém vem te salvar. Então vai.</div></div>''', "contrato")
 
-divider("parte1", "01", "META", "Saiba exatamente onde você está e para onde vai. Quem não sabe o que quer, aceita qualquer coisa.", 205449)
+divider("parte1", "01", "META", "Saiba exatamente onde você está e para onde vai. Quem não sabe o que quer, aceita qualquer coisa.", 354680)
 
 # ---------------- RODA DA VIDA ----------------
 areas = ["Finanças", "Carreira", "Saúde e corpo", "Mente", "Relacionamentos", "Família", "Lazer", "Propósito"]
@@ -244,7 +254,7 @@ for n in (1, 2, 3):
         f'<div style="height:7mm;border:1px solid {C["line"]};border-radius:1mm;font-size:6pt;color:{C["muted"]};display:flex;align-items:center;justify-content:center">{p*10}%</div>' for p in range(1, 11)) + "</div></div>",
          f"meta{n}", "METAS")
 
-divider("parte2", "02", "PLANO", "Uma meta sem plano é só um desejo. Aqui você transforma o ano em blocos de 90 dias, organiza o dinheiro e escolhe os hábitos.", 354680)
+divider("parte2", "02", "PLANO", "Uma meta sem plano é só um desejo. Aqui você transforma o ano em blocos de 90 dias, organiza o dinheiro e escolhe os hábitos.", 336059)
 
 # ---------------- 90 DIAS ----------------
 for t in range(1, 5):
@@ -370,7 +380,7 @@ page(head("Fechamento", "Carta para o eu do futuro",
      f'<div class="box grow">{lines(25)}</div>', "carta")
 
 if DARK:
-    page(f'''<div class="bgimg" style="background-image:url({img(382389)})"></div><div class="shade"></div>
+    page(f'''<div class="bgimg" style="background-image:url({img(382389)})"></div>
     <div class="over"><div class="big" style="font-size:40pt">A JORNADA<br>COMEÇA<br>HOJE<span class="dot">.</span></div>
     <div style="font-size:10.5pt;margin-top:5mm;color:#ddd;line-height:1.6;max-width:150mm">Mostre sua evolução: poste seu Desafio 31 Dias ou sua página de metas e marque <b style="color:#cfae6b">@mpx.club</b> com <b style="color:#cfae6b">#MetaPlanoExecucao</b>. Os melhores aparecem no perfil.</div>
     <div style="margin-top:8mm;font-size:8pt;letter-spacing:4px;color:#cfae6b">META • PLANO • EXECUÇÃO</div></div>''', "fim", cls="cover", nofoot=True)
