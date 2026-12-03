@@ -43,3 +43,22 @@ Poste no **modo foto** do TikTok (toque em "+", depois em "Fotos" e selecione as
 ### Depois de postar
 - Responda todos os comentários na primeira hora.
 - No carrossel, responda quem disser o número do sinal com um "é a sua fase ✨" e uma pergunta. Isso gera conversa.
+
+---
+
+## 03 · Frase motivacional: o que é seu está a caminho — `03-o-que-e-seu.mp4`
+(substitui o carrossel no post de hoje; o carrossel fica guardado para outro dia)
+
+**Som sugerido:** áudio suave e emocionante em alta (piano, voz calma ou música de "manifestação").
+
+**Legenda:**
+> o que é seu já tem nome, endereço e data marcada ✨
+> confia no tempo do universo 🤍
+> comenta "é meu" se você sente que é pra você 👇
+>
+> #leidaatracao #universo #manifestacao #fe #gratidao #frasesmotivacionais #autoconfianca #2027 #mulheres #fy
+
+**Comentário para fixar:**
+> escreve aqui o que você está esperando chegar, que eu mentalizo junto 🙏✨
+
+**Melhor horário:** 20h às 22h.

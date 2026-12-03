@@ -1,0 +1,10 @@
+{"saida":"videos/2026-12-03/03-o-que-e-seu.mp4","grade":"quente","capa_em":1.0,
+ "cenas":[{"id":"pbv146135","ini":1,"dur":2.4,"x":0.55},
+  {"id":"pbv146130","ini":1,"dur":2.0,"x":0.57},
+  {"id":"pbv117096","ini":1,"dur":2.2,"x":0.5},
+  {"id":"pbv125900","ini":1,"dur":2.0,"x":0.5},
+  {"id":"pbv127216","ini":1,"dur":2.2,"x":0.5},
+  {"id":"pbv171085","ini":1,"dur":2.4,"x":0.4}],
+ "textos":[{"de":0,"ate":3.6,"texto":"o que é seu\nestá *a caminho*","y":0.28,"tam":78},
+  {"de":3.6,"ate":8.6,"texto":"ninguém consegue\ntirar o que o universo\n*separou pra você*","y":0.28,"tam":66},
+  {"de":8.6,"ate":13.2,"texto":"comenta *é meu*\nse você sente\nque é pra você","y":0.28}]}
