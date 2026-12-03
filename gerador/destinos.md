@@ -55,4 +55,4 @@ Termos de busca em inglês para o Pixabay e o Mixkit estão entre parênteses.
 
 ## Já feitos
 - 2026-12-02 — Santorini, Grécia
-- 2026-12-03 — Maldivas (feito pela rotina; arquivos enviados no chat, não ficaram salvos no repositório)
+- 2026-12-03 — Maldivas

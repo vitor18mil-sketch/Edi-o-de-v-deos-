@@ -1,0 +1,11 @@
+{"saida":"videos/2026-12-03/01-destino-maldivas.mp4","grade":"quente","capa_em":1.0,
+ "cenas":[{"id":"pbv253907","ini":1,"dur":2.4,"x":0.6,"pan":0.05},
+  {"id":"pbv306068","ini":1,"dur":2.2,"x":0.47,"pan":-0.04},
+  {"id":"pbv262107","ini":1,"dur":2.2,"x":0.4,"pan":0.05},
+  {"id":"pbv219992","ini":1,"dur":2.2,"x":0.55},
+  {"id":"2883","ini":0.5,"dur":2.2,"x":0.45,"pan":0.05},
+  {"id":"pbv143868","ini":1,"dur":2.2,"x":0.45,"pan":0.05}],
+ "textos":[{"de":0,"ate":13.4,"texto":"maldivas","tam":50,"y":0.13,"estrelas":false},
+  {"de":0,"ate":2.8,"texto":"dá pra acreditar\nque isso é *real?*","y":0.30,"tam":76},
+  {"de":2.8,"ate":8.9,"texto":"jantar *embaixo d'água*\ne dormir sobre o mar","y":0.30},
+  {"de":8.9,"ate":13.4,"texto":"nota de 0 a 10\npra esse *paraíso?*","y":0.30}]}
