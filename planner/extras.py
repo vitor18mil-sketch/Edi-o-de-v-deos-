@@ -35,7 +35,7 @@ for i,ang,x,y in [(23,-9,80,330),(20,8,500,330),(0,0,270,250)]:
 d=ImageDraw.Draw(m)
 center(d,60,"PLANNER 2027",F("Montserrat-700",34),GOLD,1080)
 center(d,110,"META • PLANO • EXECUÇÃO",F("Cinzel-900",62),"white",1080)
-center(d,1150,"38 PÁGINAS  •  CLICÁVEL NO TABLET E CELULAR\nVERSÃO PARA IMPRIMIR  •  NÃO DATADO",F("Montserrat-600",28),"white",1080)
+center(d,1150,"38 PÁGINAS  •  CLICÁVEL E PREENCHÍVEL\nNO CELULAR, TABLET OU IMPRESSO  •  NÃO DATADO",F("Montserrat-600",28),"white",1080)
 center(d,1250,"+ DESAFIO 31 DIAS + 5 WALLPAPERS",F("Montserrat-800",34),GOLD,1080)
 m.convert("RGB").save("out/mock/Mockup_Feed_1080x1350.jpg",quality=92)
 # story: grade de páginas

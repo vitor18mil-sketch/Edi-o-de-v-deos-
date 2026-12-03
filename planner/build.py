@@ -61,6 +61,7 @@ h2{{font-family:Cinzel;font-weight:700;font-size:12pt;letter-spacing:1px;margin-
 .sub{{font-size:9pt;color:{C['muted']};line-height:1.45;margin-bottom:5mm}}
 .lbl{{font-size:7pt;letter-spacing:2.2px;font-weight:700;text-transform:uppercase;color:{C['gold']};margin-bottom:1.5mm}}
 .box{{border:1px solid {C['line']};border-radius:2.5mm;padding:3.5mm 4mm}}
+.u{{display:inline-block;height:4.2mm;border-bottom:1px solid {C['line']};vertical-align:baseline}}
 .ln{{border-bottom:1px solid {C['line']};height:8mm}}
 .grid{{display:grid;gap:3.5mm}}
 .g2{{grid-template-columns:1fr 1fr}} .g3{{grid-template-columns:1fr 1fr 1fr}} .g4{{grid-template-columns:repeat(4,1fr)}}
@@ -118,7 +119,7 @@ def page(body, pid="", nav_on="", cls="", tabs_on=0, nofoot=False):
 
 
 def lines(n, h=8):
-    return "".join(f'<div style="height:{h}mm;border-bottom:1px solid {C["line"]}"></div>' for _ in range(n))
+    return '<div class="lns">' + "".join(f'<div style="height:{h}mm;border-bottom:1px solid {C["line"]}"></div>' for _ in range(n)) + '</div>'
 
 
 def head(kick, title, sub=""):
@@ -249,7 +250,7 @@ for n in (1, 2, 3):
 <div class="box"><div class="lbl">Minha recompensa</div>{lines(1)}</div></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">Progresso — pinte a cada 10%</div>
 <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm">''' + "".join(
-        f'<div style="height:7mm;border:1px solid {C["line"]};border-radius:1mm;font-size:6pt;color:{C["muted"]};display:flex;align-items:center;justify-content:center">{p*10}%</div>' for p in range(1, 11)) + "</div></div>",
+        f'<div class="prg" style="height:7mm;border:1px solid {C["line"]};border-radius:1mm;font-size:6pt;color:{C["muted"]};display:flex;align-items:center;justify-content:center">{p*10}%</div>' for p in range(1, 11)) + "</div></div>",
          f"meta{n}", "METAS")
 
 divider("parte2", "02", "PLANO", "Uma meta sem plano é só um desejo. Aqui você transforma o ano em blocos de 90 dias, organiza o dinheiro e escolhe os hábitos.", 336059)
@@ -261,7 +262,7 @@ for t in range(1, 5):
 <div class="grid g2"><div class="box"><div class="lbl">Foco principal do trimestre</div>{lines(2)}</div>
 <div class="box"><div class="lbl">Período</div><div style="font-size:9pt;line-height:8mm">De ___/___/____<br>até ___/___/____</div></div></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">3 resultados que preciso ter no fim dos 90 dias</div>
-<div style="font-size:9pt;line-height:8mm">1. <br>2. <br>3. </div></div>
+<div style="font-size:9pt;line-height:8mm">1. <span class="u" style="width:160mm"></span><br>2. <span class="u" style="width:160mm"></span><br>3. <span class="u" style="width:160mm"></span></div></div>
 <table style="margin-top:3.5mm"><tr><th>SEMANA</th><th>FOCO DA SEMANA</th><th>OK</th></tr>{rows}</table>
 <div class="lbl" style="margin-top:3.5mm">Revisão no fim do trimestre</div>
 <div class="grid g3 grow"><div class="box"><div class="lbl">Venci</div></div><div class="box"><div class="lbl">Aprendi</div></div><div class="box"><div class="lbl">Vou ajustar</div></div></div>''',
@@ -279,7 +280,7 @@ page(head("Parte 02 • Plano", "Raio-X financeiro", "Você não controla o que 
 <div class="grid g3" style="font-size:8.5pt;line-height:1.5"><div><b style="font-size:16pt;color:{C['gold']}">50%</b><br>Necessidades<br><span style="color:{C['muted']}">moradia, contas, mercado</span><br>Meu valor: R$ ______</div>
 <div><b style="font-size:16pt;color:{C['gold']}">30%</b><br>Estilo de vida<br><span style="color:{C['muted']}">lazer, compras, delivery</span><br>Meu valor: R$ ______</div>
 <div><b style="font-size:16pt;color:{C['gold']}">20%</b><br>Futuro<br><span style="color:{C['muted']}">reserva, investimento, dívidas</span><br>Meu valor: R$ ______</div></div></div>
-<div class="box" style="margin-top:3.5mm"><div class="lbl">3 gastos que vou cortar a partir de hoje</div><div style="font-size:9pt;line-height:8mm">1. <br>2. <br>3. </div></div>''',
+<div class="box" style="margin-top:3.5mm"><div class="lbl">3 gastos que vou cortar a partir de hoje</div><div style="font-size:9pt;line-height:8mm">1. <span class="u" style="width:160mm"></span><br>2. <span class="u" style="width:160mm"></span><br>3. <span class="u" style="width:160mm"></span></div></div>''',
      "financas", "FINANÇAS")
 
 page(head("Parte 02 • Plano", "Desafio da Reserva",
@@ -345,7 +346,7 @@ for m in range(1, 13):
 <h1 style="font-size:21pt">Mês: ________________</h1></div><div style="font-size:9pt;color:{C['muted']};padding-bottom:3mm">Ano: ________</div></div>
 <div class="grid" style="grid-template-columns:1.55fr 1fr;margin-top:2mm"><div class="cal">{cal}</div>
 <div style="display:flex;flex-direction:column;gap:3mm"><div class="box grow"><div class="lbl">Meta do mês</div></div>
-<div class="box grow"><div class="lbl">Top 3 prioridades</div><div style="font-size:8.5pt;line-height:6.6mm"><span class="chk"></span> &nbsp;<br><span class="chk"></span> &nbsp;<br><span class="chk"></span> &nbsp;</div></div></div></div>
+<div class="box grow"><div class="lbl">Top 3 prioridades</div><div style="font-size:8.5pt;line-height:6.6mm"><span class="chk"></span> <span class="u" style="width:52mm"></span><br><span class="chk"></span> <span class="u" style="width:52mm"></span><br><span class="chk"></span> <span class="u" style="width:52mm"></span></div></div></div></div>
 <div class="lbl" style="margin-top:3.5mm">Rastreador de hábitos</div>{ht}
 <div class="grid g3" style="margin-top:3.5mm"><div class="box"><div class="lbl">Entrou</div><b>R$</b></div><div class="box"><div class="lbl">Saiu</div><b>R$</b></div><div class="box"><div class="lbl">Guardei</div><b>R$</b></div></div>
 <div class="grid g2 grow" style="margin-top:3.5mm"><div class="box"><div class="lbl">Vitória do mês</div></div><div class="box"><div class="lbl">No próximo mês eu mudo</div></div></div>
@@ -358,15 +359,15 @@ page(head("Modelo • Duplique ou imprima quantas quiser", "Semana", "") + f'''
 <div class="box" style="grid-column:span 2"><div class="lbl">A única coisa que precisa acontecer esta semana</div></div></div>
 <div class="grid g2 grow" style="margin-top:3.5mm;grid-template-rows:repeat(4,1fr)">''' + "".join(
         f'<div class="box"><div class="lbl">{d}</div></div>' for d in sem) + f'''
-<div class="box"><div class="lbl">Revisão de domingo</div><div style="font-size:8pt;line-height:6.5mm;color:{C['muted']}">Nota da semana: ___/10<br>Funcionou:<br>Vou ajustar:</div></div></div>''',
+<div class="box"><div class="lbl">Revisão de domingo</div><div style="font-size:8pt;line-height:6.5mm;color:{C['muted']}">Nota da semana: ___/10<br>Funcionou: <span class="u" style="width:52mm"></span><br>Vou ajustar: <span class="u" style="width:48mm"></span></div></div></div>''',
      "semana", "SEMANA")
 
 # ---------------- DIA ----------------
 page(head("Modelo • Duplique ou imprima quantas quiser", "Dia — Big 3", "") + f'''
 <div class="grid g3" style="margin-top:-1mm"><div class="box"><div class="lbl">Data</div>___/___/____</div>
-<div class="box"><div class="lbl">Acordei às</div>___:___</div><div class="box"><div class="lbl">Energia</div>○ ○ ○ ○ ○</div></div>
+<div class="box"><div class="lbl">Acordei às</div>___:___</div><div class="box"><div class="lbl">Energia</div><span class="chk"></span> <span class="chk"></span> <span class="chk"></span> <span class="chk"></span> <span class="chk"></span></div></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">Big 3 — se só isso acontecer, o dia valeu</div>
-<div style="font-size:10pt;line-height:9.5mm"><span class="chk"></span> &nbsp;1.<br><span class="chk"></span> &nbsp;2.<br><span class="chk"></span> &nbsp;3.</div></div>
+<div style="font-size:10pt;line-height:9.5mm"><span class="chk"></span> &nbsp;1. <span class="u" style="width:150mm"></span><br><span class="chk"></span> &nbsp;2. <span class="u" style="width:150mm"></span><br><span class="chk"></span> &nbsp;3. <span class="u" style="width:150mm"></span></div></div>
 <div class="grid g2 grow" style="margin-top:3.5mm"><div><div class="lbl">Agenda</div><table>{hrs(6, 23, 9.6)}</table></div>
 <div style="display:flex;flex-direction:column;gap:3.5mm"><div class="box grow"><div class="lbl">Outras tarefas</div></div>
 <div class="box"><div class="lbl">Gastei hoje</div><b>R$</b></div><div class="box grow"><div class="lbl">Sou grato por</div></div>
@@ -386,5 +387,12 @@ else:
     page(f'''<div style="margin:auto 0 30mm"><div class="big" style="font-size:40pt">A JORNADA<br>COMEÇA<br>HOJE<span style="color:{C['gold']}">.</span></div>
     <div style="font-size:10.5pt;margin-top:5mm;color:{C['muted']};line-height:1.6;max-width:150mm">Mostre sua evolução: poste seu Desafio 31 Dias ou sua página de metas e marque <b>@mpx.club</b> com <b>#MetaPlanoExecucao</b>.</div></div>''', "fim", nofoot=True)
 
-open(OUT, "w").write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Meta Plano Execução</title><style>{css}</style></head><body>{"".join(pages)}</body></html>')
+import re
+html = "".join(pages)
+html = html.replace("R$ ______", 'R$ <span class="u" style="width:22mm"></span>')
+html = html.replace("___/___/____", '<span class="u" style="width:24mm"></span>').replace("___/___", '<span class="u" style="width:13mm"></span>').replace("___:___", '<span class="u" style="width:14mm"></span>')
+html = re.sub(r"_{3,}", lambda m: f'<span class="u" style="width:{len(m.group(0))*1.55:.1f}mm"></span>', html)
+html = re.sub(r"R\$(</div>|</b>)", lambda m: 'R$ <span class="u" style="width:38mm"></span>' + m.group(1), html)
+html = html.replace("R$ ______", 'R$ <span class="u" style="width:22mm"></span>')
+open(OUT, "w").write(f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Meta Plano Execução</title><style>{css}</style></head><body>{html}</body></html>')
 print(OUT, pno[0], "páginas")
