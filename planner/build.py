@@ -51,15 +51,15 @@ css = f"""
 html,body{{background:{C['bg']};color:{C['text']};font-family:Mont;font-weight:400;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 a{{color:inherit;text-decoration:none}}
 .page{{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:16mm 15mm 13mm;background:{C['bg']};display:flex;flex-direction:column}}
-.nav{{position:absolute;top:0;left:0;right:0;height:9mm;display:flex;justify-content:center;gap:0;border-bottom:1px solid {C['faint']};font-size:6.3pt;letter-spacing:1.2px;font-weight:600}}
+.nav{{position:absolute;top:0;left:0;right:0;height:9mm;display:flex;justify-content:center;gap:0;border-bottom:1px solid {C['faint']};font-size:7.6pt;letter-spacing:1.2px;font-weight:600}}
 .nav a{{padding:3.2mm 2.6mm 0;color:{C['muted']}}}
 .nav a.on{{color:{C['gold']}}}
-.foot{{position:absolute;bottom:5mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font-size:6.5pt;color:{C['muted']};letter-spacing:2px}}
-.kick{{font-size:7.5pt;letter-spacing:4px;color:{C['gold']};font-weight:700;text-transform:uppercase}}
+.foot{{position:absolute;bottom:5mm;left:15mm;right:15mm;display:flex;justify-content:space-between;font-size:7.8pt;color:{C['muted']};letter-spacing:2px}}
+.kick{{font-size:9.0pt;letter-spacing:4px;color:{C['gold']};font-weight:700;text-transform:uppercase}}
 h1{{font-family:Cinzel;font-weight:700;font-size:25pt;letter-spacing:1.5px;line-height:1.1;margin:1.5mm 0 1.5mm}}
 h2{{font-family:Cinzel;font-weight:700;font-size:12pt;letter-spacing:1px;margin-bottom:2mm}}
-.sub{{font-size:9pt;color:{C['muted']};line-height:1.45;margin-bottom:5mm}}
-.lbl{{font-size:7pt;letter-spacing:2.2px;font-weight:700;text-transform:uppercase;color:{C['gold']};margin-bottom:1.5mm}}
+.sub{{font-size:10.8pt;color:{C['muted']};line-height:1.45;margin-bottom:5mm}}
+.lbl{{font-size:8.4pt;letter-spacing:2.2px;font-weight:700;text-transform:uppercase;color:{C['gold']};margin-bottom:1.5mm}}
 .box{{border:1px solid {C['line']};border-radius:2.5mm;padding:3.5mm 4mm}}
 .u{{display:inline-block;height:4.2mm;border-bottom:1px solid {C['line']};vertical-align:baseline}}
 .ln{{border-bottom:1px solid {C['line']};height:8mm}}
@@ -72,30 +72,30 @@ h2{{font-family:Cinzel;font-weight:700;font-size:12pt;letter-spacing:1px;margin-
 .over{{position:relative;padding:0 16mm 22mm;color:#fff}}
 .big{{font-family:Cinzel;font-weight:900;font-size:44pt;line-height:1.02;letter-spacing:2px}}
 .dot{{color:{'#cfae6b'}}}
-table{{width:100%;border-collapse:collapse;font-size:8pt}}
+table{{width:100%;border-collapse:collapse;font-size:9.6pt}}
 td,th{{border:1px solid {C['line']};height:7.2mm;padding:0 2mm;text-align:left}}
-th{{font-size:6.5pt;letter-spacing:1.5px;color:{C['gold']};font-weight:700}}
-.ht{{table-layout:fixed}} .ht td,.ht th{{padding:0;text-align:center;height:7mm;font-size:5.8pt}}
-.ht td.h{{text-align:left;padding-left:1.5mm;width:30mm;font-size:7pt}}
+th{{font-size:7.8pt;letter-spacing:1.5px;color:{C['gold']};font-weight:700}}
+.ht{{table-layout:fixed}} .ht td,.ht th{{padding:0;text-align:center;height:7mm;font-size:7.0pt}}
+.ht td.h{{text-align:left;padding-left:1.5mm;width:30mm;font-size:8.4pt}}
 .cal{{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid {C['line']};border-left:1px solid {C['line']}}}
-.cal div{{border-right:1px solid {C['line']};border-bottom:1px solid {C['line']};height:14mm;font-size:6pt;padding:1mm;color:{C['muted']}}}
+.cal div{{border-right:1px solid {C['line']};border-bottom:1px solid {C['line']};height:14mm;font-size:7.2pt;padding:1mm;color:{C['muted']}}}
 .cal div.hd{{height:5.5mm;text-align:center;font-weight:700;letter-spacing:1.5px;color:{C['gold']}}}
-.quote{{font-family:Cinzel;font-weight:700;font-size:11pt;text-align:center;letter-spacing:1px;color:{C['gold']};margin-top:3mm}}
+.quote{{font-family:Cinzel;font-weight:700;font-size:13.2pt;text-align:center;letter-spacing:1px;color:{C['gold']};margin-top:3mm}}
 .d31{{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm}}
-.d31 div{{border:1px solid {C['line']};border-radius:2mm;height:26.6mm;padding:2mm 2.5mm;font-size:7.4pt;line-height:1.3;position:relative}}
+.d31 div{{border:1px solid {C['line']};border-radius:2mm;height:26.6mm;padding:2mm 2.5mm;font-size:8.9pt;line-height:1.3;position:relative}}
 .d31 b{{display:block;font-family:Cinzel;font-size:13pt;color:{C['gold']};margin-bottom:.8mm}}
 .d31 .chk{{position:absolute;right:2mm;top:2.3mm}}
 .cells{{display:grid;grid-template-columns:repeat(10,1fr);gap:1.6mm}}
-.cells div{{height:11.3mm;border:1px solid {C['line']};border-radius:1mm;font-size:6pt;color:{C['muted']};display:flex;align-items:center;justify-content:center}}
+.cells div{{height:11.3mm;border:1px solid {C['line']};border-radius:1mm;font-size:7.2pt;color:{C['muted']};display:flex;align-items:center;justify-content:center}}
 .mtabs{{position:absolute;right:0;top:30mm;display:flex;flex-direction:column;gap:1mm}}
-.mtabs a{{font-size:6.3pt;font-weight:700;width:7mm;padding:1.6mm 0;text-align:center;background:{C['card']};color:{C['muted']};border-radius:1.5mm 0 0 1.5mm}}
+.mtabs a{{font-size:7.6pt;font-weight:700;width:7mm;padding:1.6mm 0;text-align:center;background:{C['card']};color:{C['muted']};border-radius:1.5mm 0 0 1.5mm}}
 .mtabs a.on{{background:{C['gold']};color:#000}}
-.toc a{{display:flex;justify-content:space-between;border-bottom:1px solid {C['faint']};padding:3.3mm 0;font-size:10pt}}
+.toc a{{display:flex;justify-content:space-between;border-bottom:1px solid {C['faint']};padding:3.3mm 0;font-size:12.0pt}}
 .toc a span:last-child{{color:{C['gold']};font-weight:700}}
 .step{{display:flex;gap:4mm;align-items:flex-start;margin-bottom:5mm}}
 .step .n{{font-family:Cinzel;font-weight:900;font-size:22pt;color:{C['gold']};width:12mm}}
-.step p{{font-size:9pt;line-height:1.5;color:{C['muted']}}}
-.step h3{{font-size:10pt;letter-spacing:2px;margin-bottom:1mm}}
+.step p{{font-size:10.8pt;line-height:1.5;color:{C['muted']}}}
+.step h3{{font-size:12.0pt;letter-spacing:2px;margin-bottom:1mm}}
 """
 
 NAV = [("INÍCIO", "indice"), ("METAS", "metas"), ("90 DIAS", "t1"), ("FINANÇAS", "financas"), ("HÁBITOS", "habitos"),
@@ -131,11 +131,11 @@ def divider(pid, num, title, text, photo):
         body = f'''<div class="bgimg" style="background-image:url({img(photo)})"></div>
         <div class="over"><div class="kick" style="color:#cfae6b">PARTE {num}</div>
         <div class="big" style="font-size:58pt">{title}<span class="dot">.</span></div>
-        <div style="font-size:11pt;margin-top:4mm;color:#ddd;line-height:1.5;max-width:140mm">{text}</div></div>'''
+        <div style="font-size:13.2pt;margin-top:4mm;color:#ddd;line-height:1.5;max-width:140mm">{text}</div></div>'''
     else:
         body = f'''<div style="margin:auto 0 30mm"><div class="kick">PARTE {num}</div>
         <div class="big" style="font-size:58pt">{title}<span style="color:{C['gold']}">.</span></div>
-        <div style="font-size:11pt;margin-top:4mm;color:{C['muted']};line-height:1.5;max-width:140mm">{text}</div></div>'''
+        <div style="font-size:13.2pt;margin-top:4mm;color:{C['muted']};line-height:1.5;max-width:140mm">{text}</div></div>'''
     page(body, pid, cls="divider" if DARK else "", nofoot=DARK)
 
 
@@ -144,16 +144,16 @@ if DARK:
     page(f'''<div class="bgimg" style="background-image:url({img(296958)})"></div>
     <div class="over"><div class="kick" style="color:#cfae6b">PLANNER DE ALTA PERFORMANCE • NÃO DATADO</div>
     <div class="big" style="margin-top:4mm">META<span class="dot">.</span><br>PLANO<span class="dot">.</span><br>EXECUÇÃO<span class="dot">.</span></div>
-    <div style="font-size:11pt;margin:6mm 0 10mm;color:#ddd;letter-spacing:.5px">Disciplina hoje. Liberdade amanhã.</div>
-    <div style="font-size:8pt;letter-spacing:2px;color:#bbb">ESTE PLANNER PERTENCE A</div>
+    <div style="font-size:13.2pt;margin:6mm 0 10mm;color:#ddd;letter-spacing:.5px">Disciplina hoje. Liberdade amanhã.</div>
+    <div style="font-size:9.6pt;letter-spacing:2px;color:#bbb">ESTE PLANNER PERTENCE A</div>
     <div style="border-bottom:1px solid #9a9a9a;height:10mm;width:120mm"></div>
-    <div style="margin-top:9mm;font-size:8pt;letter-spacing:4px;color:#cfae6b">@MPX.CLUB</div></div>''', "capa", cls="cover", nofoot=True)
+    <div style="margin-top:9mm;font-size:9.6pt;letter-spacing:4px;color:#cfae6b">@MPX.CLUB</div></div>''', "capa", cls="cover", nofoot=True)
 else:
     page(f'''<div style="margin:auto 0 25mm"><div class="kick">PLANNER DE ALTA PERFORMANCE • NÃO DATADO</div>
     <div class="big" style="margin-top:4mm">META<span style="color:{C['gold']}">.</span><br>PLANO<span style="color:{C['gold']}">.</span><br>EXECUÇÃO<span style="color:{C['gold']}">.</span></div>
-    <div style="font-size:11pt;margin:6mm 0 12mm;color:{C['muted']}">Disciplina hoje. Liberdade amanhã.</div>
+    <div style="font-size:13.2pt;margin:6mm 0 12mm;color:{C['muted']}">Disciplina hoje. Liberdade amanhã.</div>
     <div class="lbl">Este planner pertence a</div><div class="ln" style="width:120mm"></div>
-    <div style="margin-top:9mm;font-size:8pt;letter-spacing:4px;color:{C['gold']}">@MPX.CLUB</div></div>''', "capa", nofoot=True)
+    <div style="margin-top:9mm;font-size:9.6pt;letter-spacing:4px;color:{C['gold']}">@MPX.CLUB</div></div>''', "capa", nofoot=True)
 
 # ---------------- BOAS-VINDAS ----------------
 page(head("Comece aqui", "Boas-vindas ao seu próximo nível",
@@ -180,7 +180,7 @@ page(head("Índice", "O mapa do seu ano", "Toque em qualquer item para ir direto
 
 # ---------------- CONTRATO ----------------
 page(head("Compromisso", "Contrato comigo", "Escreva à mão. Assine. Releia sempre que pensar em desistir.") + f'''
-<div class="box grow" style="font-size:10.5pt;line-height:1.5;display:flex;flex-direction:column;gap:3.2mm">
+<div class="box grow" style="font-size:12.6pt;line-height:1.5;display:flex;flex-direction:column;gap:3.2mm">
 <div style="display:flex;align-items:flex-end;gap:2mm"><span>Eu,</span><span class="ln" style="flex:1;height:7mm"></span></div>
 <div>decido que este será o ano em que eu paro de adiar a minha vida.</div>
 <div style="display:flex;align-items:flex-end;gap:2mm"><span>Eu me comprometo a</span><span class="ln" style="flex:1;height:7mm"></span></div>
@@ -208,9 +208,9 @@ for i, a in enumerate(areas):
     svg.append(f'<line x1="{cx}" y1="{cy}" x2="{cx+R*math.cos(ang)}" y2="{cy+R*math.sin(ang)}" stroke="{C["line"]}" stroke-width="1"/>')
     mid = ang + math.pi / 8
     tx, ty = cx + (R + 38) * math.cos(mid), cy + (R + 38) * math.sin(mid)
-    svg.append(f'<text x="{tx}" y="{ty}" fill="{C["gold"]}" font-family="Mont" font-weight="700" font-size="15" text-anchor="middle" dominant-baseline="middle" letter-spacing="1">{a.upper()}</text>')
+    svg.append(f'<text x="{tx}" y="{ty}" fill="{C["gold"]}" font-family="Mont" font-weight="700" font-size="18" text-anchor="middle" dominant-baseline="middle" letter-spacing="1">{a.upper()}</text>')
 for k in (5, 10):
-    svg.append(f'<text x="{cx+4}" y="{cy-R*k/10+12}" fill="{C["muted"]}" font-size="11" font-family="Mont">{k}</text>')
+    svg.append(f'<text x="{cx+4}" y="{cy-R*k/10+12}" fill="{C["muted"]}" font-size="13" font-family="Mont">{k}</text>')
 svg.append("</svg>")
 page(head("Parte 01 • Meta", "Roda da Vida", "Pinte cada fatia de 0 (centro) a 10 (borda) conforme você está HOJE. As fatias mais vazias mostram onde agir primeiro.")
      + "".join(svg) + '<table style="margin-top:5mm"><tr><th>ÁREA</th><th style="width:22mm">HOJE</th><th style="width:22mm">DAQUI 1 ANO</th><th>O QUE VAI FAZER A NOTA SUBIR</th></tr>'
@@ -229,8 +229,8 @@ page(head("Parte 01 • Meta", "A vida que eu vou construir",
 # ---------------- 3 METAS ----------------
 mcard = lambda n: f'''<div class="box grow" style="display:flex;flex-direction:column">
 <div style="display:flex;align-items:baseline;gap:4mm"><span style="font-family:Cinzel;font-weight:900;font-size:26pt;color:{C['gold']}">{n}</span>
-<span class="lbl" style="margin:0">Meta {n}</span><a href="#meta{n}" style="margin-left:auto;font-size:7pt;color:{C['muted']};letter-spacing:1.5px">DETALHAR →</a></div>
-{lines(2, 9)}<div class="grid g3" style="margin-top:3mm;font-size:7pt;letter-spacing:1.5px;color:{C['muted']}">
+<span class="lbl" style="margin:0">Meta {n}</span><a href="#meta{n}" style="margin-left:auto;font-size:8.4pt;color:{C['muted']};letter-spacing:1.5px">DETALHAR →</a></div>
+{lines(2, 9)}<div class="grid g3" style="margin-top:3mm;font-size:8.4pt;letter-spacing:1.5px;color:{C['muted']}">
 <div>ÁREA: ____________</div><div>PRAZO: ___/___/____</div><div>NÚMERO: ___________</div></div></div>'''
 page(head("Parte 01 • Meta", "Minhas 3 metas do ano",
           "Só três. Uma meta boa tem número e prazo: não é “ganhar mais”, é “ganhar R$ 5.000 por mês até junho”.")
@@ -250,7 +250,7 @@ for n in (1, 2, 3):
 <div class="box"><div class="lbl">Minha recompensa</div>{lines(1)}</div></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">Progresso — pinte a cada 10%</div>
 <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm">''' + "".join(
-        f'<div class="prg" style="height:7mm;border:1px solid {C["line"]};border-radius:1mm;font-size:6pt;color:{C["muted"]};display:flex;align-items:center;justify-content:center">{p*10}%</div>' for p in range(1, 11)) + "</div></div>",
+        f'<div class="prg" style="height:7mm;border:1px solid {C["line"]};border-radius:1mm;font-size:7.2pt;color:{C["muted"]};display:flex;align-items:center;justify-content:center">{p*10}%</div>' for p in range(1, 11)) + "</div></div>",
          f"meta{n}", "METAS")
 
 divider("parte2", "02", "PLANO", "Uma meta sem plano é só um desejo. Aqui você transforma o ano em blocos de 90 dias, organiza o dinheiro e escolhe os hábitos.", 336059)
@@ -260,9 +260,9 @@ for t in range(1, 5):
     rows = "".join(f'<tr><td style="width:15mm;color:{C["gold"]};font-weight:700">S{w:02d}</td><td></td><td style="width:10mm;text-align:center"><span class="chk"></span></td></tr>' for w in range(1, 13))
     page(head("Parte 02 • Plano", f"Plano de 90 dias — T{t}", "90 dias é tempo suficiente para mudar muita coisa e curto o bastante para não perder o foco.") + f'''
 <div class="grid g2"><div class="box"><div class="lbl">Foco principal do trimestre</div>{lines(2)}</div>
-<div class="box"><div class="lbl">Período</div><div style="font-size:9pt;line-height:8mm">De ___/___/____<br>até ___/___/____</div></div></div>
+<div class="box"><div class="lbl">Período</div><div style="font-size:10.8pt;line-height:8mm">De ___/___/____<br>até ___/___/____</div></div></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">3 resultados que preciso ter no fim dos 90 dias</div>
-<div style="font-size:9pt;line-height:8mm">1. <span class="u" style="width:160mm"></span><br>2. <span class="u" style="width:160mm"></span><br>3. <span class="u" style="width:160mm"></span></div></div>
+<div style="font-size:10.8pt;line-height:8mm">1. <span class="u" style="width:160mm"></span><br>2. <span class="u" style="width:160mm"></span><br>3. <span class="u" style="width:160mm"></span></div></div>
 <table style="margin-top:3.5mm"><tr><th>SEMANA</th><th>FOCO DA SEMANA</th><th>OK</th></tr>{rows}</table>
 <div class="lbl" style="margin-top:3.5mm">Revisão no fim do trimestre</div>
 <div class="grid g3 grow"><div class="box"><div class="lbl">Venci</div></div><div class="box"><div class="lbl">Aprendi</div></div><div class="box"><div class="lbl">Vou ajustar</div></div></div>''',
@@ -277,10 +277,10 @@ page(head("Parte 02 • Plano", "Raio-X financeiro", "Você não controla o que 
 <div class="grid g2" style="margin-top:3.5mm"><table><tr><th>GASTOS FIXOS</th><th>VALOR</th></tr>{fx}</table>
 <table><tr><th>GASTOS VARIÁVEIS</th><th>VALOR</th></tr>{fx}</table></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">A regra 50 • 30 • 20</div>
-<div class="grid g3" style="font-size:8.5pt;line-height:1.5"><div><b style="font-size:16pt;color:{C['gold']}">50%</b><br>Necessidades<br><span style="color:{C['muted']}">moradia, contas, mercado</span><br>Meu valor: R$ ______</div>
+<div class="grid g3" style="font-size:10.2pt;line-height:1.5"><div><b style="font-size:16pt;color:{C['gold']}">50%</b><br>Necessidades<br><span style="color:{C['muted']}">moradia, contas, mercado</span><br>Meu valor: R$ ______</div>
 <div><b style="font-size:16pt;color:{C['gold']}">30%</b><br>Estilo de vida<br><span style="color:{C['muted']}">lazer, compras, delivery</span><br>Meu valor: R$ ______</div>
 <div><b style="font-size:16pt;color:{C['gold']}">20%</b><br>Futuro<br><span style="color:{C['muted']}">reserva, investimento, dívidas</span><br>Meu valor: R$ ______</div></div></div>
-<div class="box" style="margin-top:3.5mm"><div class="lbl">3 gastos que vou cortar a partir de hoje</div><div style="font-size:9pt;line-height:8mm">1. <span class="u" style="width:160mm"></span><br>2. <span class="u" style="width:160mm"></span><br>3. <span class="u" style="width:160mm"></span></div></div>''',
+<div class="box" style="margin-top:3.5mm"><div class="lbl">3 gastos que vou cortar a partir de hoje</div><div style="font-size:10.8pt;line-height:8mm">1. <span class="u" style="width:160mm"></span><br>2. <span class="u" style="width:160mm"></span><br>3. <span class="u" style="width:160mm"></span></div></div>''',
      "financas", "FINANÇAS")
 
 page(head("Parte 02 • Plano", "Desafio da Reserva",
@@ -295,13 +295,13 @@ page(head("Parte 02 • Plano", "Desafio da Reserva",
 # ---------------- HÁBITOS ----------------
 page(head("Parte 02 • Plano", "Hábitos e identidade",
           "Você não sobe ao nível das suas metas. Você cai ao nível dos seus hábitos. Escolha poucos e faça todo dia.") + f'''
-<div class="box"><div class="lbl">Quem eu estou me tornando</div><div style="font-size:9.5pt;line-height:8mm">Eu sou o tipo de pessoa que ________________________________________________<br>
+<div class="box"><div class="lbl">Quem eu estou me tornando</div><div style="font-size:11.4pt;line-height:8mm">Eu sou o tipo de pessoa que ________________________________________________<br>
 Eu sou o tipo de pessoa que ________________________________________________<br>Eu sou o tipo de pessoa que ________________________________________________</div></div>
 <div class="grid g2" style="margin-top:3.5mm"><table><tr><th>VOU COMEÇAR</th><th style="width:22mm">QUANDO</th></tr>{"".join("<tr><td></td><td></td></tr>" for _ in range(10))}</table>
 <table><tr><th>VOU PARAR</th><th style="width:22mm">TROCO POR</th></tr>{"".join("<tr><td></td><td></td></tr>" for _ in range(10))}</table></div>
 <div class="box grow" style="margin-top:3.5mm"><div class="lbl">A fórmula do hábito</div>
-<div style="font-size:9pt;line-height:1.6;color:{C['muted']}">Depois de <b style="color:{C['text']}">[algo que já faço]</b>, eu vou <b style="color:{C['text']}">[novo hábito]</b> durante <b style="color:{C['text']}">[tempo]</b>.<br>Ex.: Depois de escovar os dentes de manhã, eu vou ler 10 páginas.</div>
-<div style="font-size:9pt;line-height:8mm;margin-top:1mm">1. Depois de ___________________, eu vou ___________________________.<br>2. Depois de ___________________, eu vou ___________________________.<br>3. Depois de ___________________, eu vou ___________________________.</div></div>''',
+<div style="font-size:10.8pt;line-height:1.6;color:{C['muted']}">Depois de <b style="color:{C['text']}">[algo que já faço]</b>, eu vou <b style="color:{C['text']}">[novo hábito]</b> durante <b style="color:{C['text']}">[tempo]</b>.<br>Ex.: Depois de escovar os dentes de manhã, eu vou ler 10 páginas.</div>
+<div style="font-size:10.8pt;line-height:8mm;margin-top:1mm">1. Depois de ___________________, eu vou ___________________________.<br>2. Depois de ___________________, eu vou ___________________________.<br>3. Depois de ___________________, eu vou ___________________________.</div></div>''',
      "habitos", "HÁBITOS")
 
 hrs = lambda a, b, hh=7.2: "".join(f'<tr><td style="width:16mm;height:{hh}mm;color:{C["gold"]};font-weight:700">{h:02d}:00</td><td></td></tr>' for h in range(a, b))
@@ -329,7 +329,7 @@ acts = ["Escreva suas 3 metas e cole onde você vê todo dia", "Acorde 30 min ma
         "10 min visualizando sua vida ideal", "Comemore uma vitória, mesmo pequena", "Escreva a carta para o seu eu do futuro"]
 page(head("Parte 03 • Execução", "Desafio 31 Dias", "Uma ação por dia. Marque o quadrado quando cumprir. Poste seu progresso com #MetaPlanoExecucao.")
      + '<div class="d31">' + "".join(f'<div><span class="chk"></span><b>{i+1:02d}</b>{a}</div>' for i, a in enumerate(acts))
-     + f'<div style="display:flex;align-items:center;justify-content:center;text-align:center;font-family:Cinzel;font-weight:700;color:{C["gold"]};font-size:9pt">VOCÊ<br>CONSEGUE.</div></div>',
+     + f'<div style="display:flex;align-items:center;justify-content:center;text-align:center;font-family:Cinzel;font-weight:700;color:{C["gold"]};font-size:10.8pt">VOCÊ<br>CONSEGUE.</div></div>',
      "d31", "31 DIAS")
 
 # ---------------- 12 MESES ----------------
@@ -343,10 +343,10 @@ for m in range(1, 13):
     ht = '<table class="ht" style="table-layout:fixed"><colgroup><col style="width:30mm">' + '<col>' * 31 + '</colgroup><tr><th style="text-align:left;padding-left:1.5mm;width:30mm">HÁBITO</th>' + "".join(f"<th>{d}</th>" for d in range(1, 32)) + "</tr>" \
          + "".join('<tr><td class="h"></td>' + "<td></td>" * 31 + "</tr>" for _ in range(8)) + "</table>"
     page(f'''<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick">Mês {m:02d} de 12</div>
-<h1 style="font-size:21pt">Mês: ________________</h1></div><div style="font-size:9pt;color:{C['muted']};padding-bottom:3mm">Ano: ________</div></div>
+<h1 style="font-size:21pt">Mês: ________________</h1></div><div style="font-size:10.8pt;color:{C['muted']};padding-bottom:3mm">Ano: ________</div></div>
 <div class="grid" style="grid-template-columns:1.55fr 1fr;margin-top:2mm"><div class="cal">{cal}</div>
 <div style="display:flex;flex-direction:column;gap:3mm"><div class="box grow"><div class="lbl">Meta do mês</div></div>
-<div class="box grow"><div class="lbl">Top 3 prioridades</div><div style="font-size:8.5pt;line-height:6.6mm"><span class="chk"></span> <span class="u" style="width:52mm"></span><br><span class="chk"></span> <span class="u" style="width:52mm"></span><br><span class="chk"></span> <span class="u" style="width:52mm"></span></div></div></div></div>
+<div class="box grow"><div class="lbl">Top 3 prioridades</div><div style="font-size:10.2pt;line-height:6.6mm"><span class="chk"></span> <span class="u" style="width:52mm"></span><br><span class="chk"></span> <span class="u" style="width:52mm"></span><br><span class="chk"></span> <span class="u" style="width:52mm"></span></div></div></div></div>
 <div class="lbl" style="margin-top:3.5mm">Rastreador de hábitos</div>{ht}
 <div class="grid g3" style="margin-top:3.5mm"><div class="box"><div class="lbl">Entrou</div><b>R$</b></div><div class="box"><div class="lbl">Saiu</div><b>R$</b></div><div class="box"><div class="lbl">Guardei</div><b>R$</b></div></div>
 <div class="grid g2 grow" style="margin-top:3.5mm"><div class="box"><div class="lbl">Vitória do mês</div></div><div class="box"><div class="lbl">No próximo mês eu mudo</div></div></div>
@@ -359,7 +359,7 @@ page(head("Modelo • Duplique ou imprima quantas quiser", "Semana", "") + f'''
 <div class="box" style="grid-column:span 2"><div class="lbl">A única coisa que precisa acontecer esta semana</div></div></div>
 <div class="grid g2 grow" style="margin-top:3.5mm;grid-template-rows:repeat(4,1fr)">''' + "".join(
         f'<div class="box"><div class="lbl">{d}</div></div>' for d in sem) + f'''
-<div class="box"><div class="lbl">Revisão de domingo</div><div style="font-size:8pt;line-height:6.5mm;color:{C['muted']}">Nota da semana: ___/10<br>Funcionou: <span class="u" style="width:52mm"></span><br>Vou ajustar: <span class="u" style="width:48mm"></span></div></div></div>''',
+<div class="box"><div class="lbl">Revisão de domingo</div><div style="font-size:9.6pt;line-height:6.5mm;color:{C['muted']}">Nota da semana: ___/10<br>Funcionou: <span class="u" style="width:52mm"></span><br>Vou ajustar: <span class="u" style="width:48mm"></span></div></div></div>''',
      "semana", "SEMANA")
 
 # ---------------- DIA ----------------
@@ -367,7 +367,7 @@ page(head("Modelo • Duplique ou imprima quantas quiser", "Dia — Big 3", "") 
 <div class="grid g3" style="margin-top:-1mm"><div class="box"><div class="lbl">Data</div>___/___/____</div>
 <div class="box"><div class="lbl">Acordei às</div>___:___</div><div class="box"><div class="lbl">Energia</div><span class="chk"></span> <span class="chk"></span> <span class="chk"></span> <span class="chk"></span> <span class="chk"></span></div></div>
 <div class="box" style="margin-top:3.5mm"><div class="lbl">Big 3 — se só isso acontecer, o dia valeu</div>
-<div style="font-size:10pt;line-height:9.5mm"><span class="chk"></span> &nbsp;1. <span class="u" style="width:150mm"></span><br><span class="chk"></span> &nbsp;2. <span class="u" style="width:150mm"></span><br><span class="chk"></span> &nbsp;3. <span class="u" style="width:150mm"></span></div></div>
+<div style="font-size:12.0pt;line-height:9.5mm"><span class="chk"></span> &nbsp;1. <span class="u" style="width:150mm"></span><br><span class="chk"></span> &nbsp;2. <span class="u" style="width:150mm"></span><br><span class="chk"></span> &nbsp;3. <span class="u" style="width:150mm"></span></div></div>
 <div class="grid g2 grow" style="margin-top:3.5mm"><div><div class="lbl">Agenda</div><table>{hrs(6, 23, 9.6)}</table></div>
 <div style="display:flex;flex-direction:column;gap:3.5mm"><div class="box grow"><div class="lbl">Outras tarefas</div></div>
 <div class="box"><div class="lbl">Gastei hoje</div><b>R$</b></div><div class="box grow"><div class="lbl">Sou grato por</div></div>
@@ -381,11 +381,11 @@ page(head("Fechamento", "Carta para o eu do futuro",
 if DARK:
     page(f'''<div class="bgimg" style="background-image:url({img(382389)})"></div>
     <div class="over"><div class="big" style="font-size:40pt">A JORNADA<br>COMEÇA<br>HOJE<span class="dot">.</span></div>
-    <div style="font-size:10.5pt;margin-top:5mm;color:#ddd;line-height:1.6;max-width:150mm">Mostre sua evolução: poste seu Desafio 31 Dias ou sua página de metas e marque <b style="color:#cfae6b">@mpx.club</b> com <b style="color:#cfae6b">#MetaPlanoExecucao</b>. Os melhores aparecem no perfil.</div>
-    <div style="margin-top:8mm;font-size:8pt;letter-spacing:4px;color:#cfae6b">META • PLANO • EXECUÇÃO</div></div>''', "fim", cls="cover", nofoot=True)
+    <div style="font-size:12.6pt;margin-top:5mm;color:#ddd;line-height:1.6;max-width:150mm">Mostre sua evolução: poste seu Desafio 31 Dias ou sua página de metas e marque <b style="color:#cfae6b">@mpx.club</b> com <b style="color:#cfae6b">#MetaPlanoExecucao</b>. Os melhores aparecem no perfil.</div>
+    <div style="margin-top:8mm;font-size:9.6pt;letter-spacing:4px;color:#cfae6b">META • PLANO • EXECUÇÃO</div></div>''', "fim", cls="cover", nofoot=True)
 else:
     page(f'''<div style="margin:auto 0 30mm"><div class="big" style="font-size:40pt">A JORNADA<br>COMEÇA<br>HOJE<span style="color:{C['gold']}">.</span></div>
-    <div style="font-size:10.5pt;margin-top:5mm;color:{C['muted']};line-height:1.6;max-width:150mm">Mostre sua evolução: poste seu Desafio 31 Dias ou sua página de metas e marque <b>@mpx.club</b> com <b>#MetaPlanoExecucao</b>.</div></div>''', "fim", nofoot=True)
+    <div style="font-size:12.6pt;margin-top:5mm;color:{C['muted']};line-height:1.6;max-width:150mm">Mostre sua evolução: poste seu Desafio 31 Dias ou sua página de metas e marque <b>@mpx.club</b> com <b>#MetaPlanoExecucao</b>.</div></div>''', "fim", nofoot=True)
 
 import re
 html = "".join(pages)
