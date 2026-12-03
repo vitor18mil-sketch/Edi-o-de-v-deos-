@@ -1,0 +1,10 @@
+{"saida":"videos/2026-12-02/01-viagem-e-meu.mp4","grade":"quente","capa_em":1.0,
+ "cenas":[{"id":"4368","ini":1,"dur":2.3,"x":0.55,"pan":0.05},
+  {"id":"2883","ini":0.5,"dur":2.2,"x":0.47,"pan":0.06},
+  {"id":"1264","ini":1,"dur":2.2,"x":0.5},
+  {"id":"44500","ini":1,"dur":2.2,"x":0.6,"pan":-0.05},
+  {"id":"2889","ini":0.5,"dur":2.0,"x":0.5,"pan":0.06},
+  {"id":"4204","ini":1,"dur":2.3,"x":0.6}],
+ "textos":[{"de":0,"ate":2.9,"texto":"se esse vídeo\napareceu pra você\nnão é *coincidência*","y":0.27},
+  {"de":2.9,"ate":8.7,"texto":"2027 é o ano\nque você *vive*\no que hoje só vê\npela tela","y":0.27},
+  {"de":8.7,"ate":13.2,"texto":"comenta *é meu*\npra receber a sua\nviagem dos sonhos","y":0.28}]}

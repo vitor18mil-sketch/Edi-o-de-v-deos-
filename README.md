@@ -43,3 +43,17 @@ As fontes são Cinzel Bold (`f1.ttf`) e Montserrat Light, SemiBold e ExtraBold (
 ## Fontes das imagens
 
 Pexels (licença Pexels) e Mixkit (somente "Free License"). Uso gratuito, inclusive comercial, sem crédito obrigatório.
+
+## Perfil feminino: viagem, lei da atração e autocuidado (`gerador/`)
+
+Dois vídeos novos por dia, sem áudio (o som entra no TikTok). Veja `gerador/ROTINA.md`.
+
+| Arquivo | O que faz |
+|---|---|
+| `gerador/montar.py` | Monta um vídeo 1080x1920 a partir de um roteiro JSON (cenas, cor e frases com tempo). |
+| `gerador/folha.py` | Folha de miniaturas do catálogo, para escolher cenas. |
+| `gerador/coletar.py` | Acrescenta ao `gerador/catalogo.json` clipes Mixkit com licença livre. |
+| `roteiros/AAAA-MM-DD/` | Roteiros do dia. |
+| `videos/AAAA-MM-DD/` | Vídeos prontos, capas e `LEGENDAS.md` (legenda, hashtags e comentário fixado). |
+
+Fontes do gerador: Playfair Display, Montserrat e Great Vibes (licença SIL OFL, em `fonts/`).
