@@ -61,7 +61,6 @@ h2{{font-family:Cinzel;font-weight:700;font-size:12pt;letter-spacing:1px;margin-
 .sub{{font-size:9pt;color:{C['muted']};line-height:1.45;margin-bottom:5mm}}
 .lbl{{font-size:7pt;letter-spacing:2.2px;font-weight:700;text-transform:uppercase;color:{C['gold']};margin-bottom:1.5mm}}
 .box{{border:1px solid {C['line']};border-radius:2.5mm;padding:3.5mm 4mm}}
-.lines{{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - 1px),{C['line']} calc(8mm - 1px),{C['line']} 8mm)}}
 .ln{{border-bottom:1px solid {C['line']};height:8mm}}
 .grid{{display:grid;gap:3.5mm}}
 .g2{{grid-template-columns:1fr 1fr}} .g3{{grid-template-columns:1fr 1fr 1fr}} .g4{{grid-template-columns:repeat(4,1fr)}}
@@ -69,7 +68,6 @@ h2{{font-family:Cinzel;font-weight:700;font-size:12pt;letter-spacing:1px;margin-
 .chk{{display:inline-block;width:3.6mm;height:3.6mm;border:1px solid {C['line']};border-radius:.8mm;vertical-align:middle}}
 .cover,.divider{{padding:0;justify-content:flex-end}}
 .bgimg{{position:absolute;inset:0;background-size:cover;background-position:center}}
-.shade{{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,.15) 35%,rgba(0,0,0,.85) 72%,#000 100%)}}
 .over{{position:relative;padding:0 16mm 22mm;color:#fff}}
 .big{{font-family:Cinzel;font-weight:900;font-size:44pt;line-height:1.02;letter-spacing:2px}}
 .dot{{color:{'#cfae6b'}}}
@@ -120,7 +118,7 @@ def page(body, pid="", nav_on="", cls="", tabs_on=0, nofoot=False):
 
 
 def lines(n, h=8):
-    return f'<div class="lines" style="height:{n*h}mm;background-size:100% {h}mm"></div>'
+    return "".join(f'<div style="height:{h}mm;border-bottom:1px solid {C["line"]}"></div>' for _ in range(n))
 
 
 def head(kick, title, sub=""):
