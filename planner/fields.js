@@ -16,7 +16,7 @@ const {chromium}=require('playwright'); const fs=require('fs');
    q('.chk,.cells div,.prg').forEach(e=>add(e,'chk'));
    q('.ht td').forEach(e=>add(e,e.classList.contains('h')?'txt':'chk',{fs:7}));
    q('table:not(.ht) td').forEach(e=>{const t=e.textContent.trim(); if(e.querySelector('.chk')) return;
-     if(t==='') add(e,'txt',{fs:8}); else if(t==='R$'){const r=e.getBoundingClientRect(); add(e,'txt',{left:r.left+18,fs:8});}});
+     if(t==='') add(e,'txt',{fs:8}); else if(t==='R$'){const rg=document.createRange(); rg.selectNodeContents(e); const tr=rg.getBoundingClientRect(); add(e,'txt',{left:tr.right+4,fs:8});}});
    q('.u').forEach(e=>{const r=e.getBoundingClientRect(); add(e,'txt',{top:r.bottom-15,fs:9});});
    q('.ln').forEach(e=>{const r=e.getBoundingClientRect(); add(e,'txt',{top:r.bottom-20,fs:10});});
    q('.lns').forEach(e=>add(e,'ml',{fs:10}));
