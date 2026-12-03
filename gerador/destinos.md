@@ -4,8 +4,6 @@ Use o **primeiro item da fila**. Depois de publicar, mova a linha para "Já feit
 Termos de busca em inglês para o Pixabay e o Mixkit estão entre parênteses.
 
 ## Fila
-- Fernando de Noronha, Brasil (fernando de noronha, brazil beach)
-- Maldivas (maldives, overwater bungalow)
 - Paris, França (paris, eiffel tower)
 - Rio de Janeiro, Brasil (rio de janeiro, sugarloaf, copacabana)
 - Bali, Indonésia (bali, ubud, rice terraces)
@@ -53,6 +51,8 @@ Termos de busca em inglês para o Pixabay e o Mixkit estão entre parênteses.
 - Maragogi, Brasil (maragogi, alagoas)
 - Cidade do Cabo, África do Sul (cape town, table mountain)
 - Disney e Orlando, EUA (disney castle, orlando)
+- Fernando de Noronha, Brasil (fernando de noronha, brazil beach) (pouco vídeo: no Pixabay só há fotos; tentar de novo mais tarde ou fazer em carrossel)
 
 ## Já feitos
 - 2026-12-02 — Santorini, Grécia
+- 2026-12-03 — Maldivas (feito pela rotina; arquivos enviados no chat, não ficaram salvos no repositório)
