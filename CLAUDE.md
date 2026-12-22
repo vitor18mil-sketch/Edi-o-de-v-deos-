@@ -15,12 +15,16 @@ Responda sempre em português (Brasil).
 - Tela final: logo + "vitor antonio" + @vitorantonio.edita + "Orçamento na DM", por uns 3 s.
 
 ## Cuidados
+- **Sem cidade nos vídeos** (nada de Curitiba ou São José dos Pinhais): usar "Atendo online • todo o Brasil". Falar "negócio", não "comércio local".
+- **Sem preço no vídeo dos 5 estilos**, nem fictício. Não citar R$ 297: o Vitor não aprovou.
+- Zona segura do Reels: texto importante entre y 220 e 1500; botões longe da borda direita.
+- Música do ElevenLabs (plano Creator): só post normal. Para anúncio pago ou vídeo de cliente, usar outra trilha.
 - Cortes de narração sempre no silêncio entre frases (o `audio.py` da apresentação confere e para se não for).
 - Repositório público: não enviar foto, voz, música, clipes de terceiros nem vídeos prontos.
 
 ## Vídeos prontos e onde estão
 - `apresentacao-vitor/`: vídeo 1 (showreel, aprovado). `video-2-estilos/`: vídeo 2 (5 estilos de animação, personagem com ossos).
-- `video-2-estilos-v2/`: versão nova do vídeo 2 (27 s, sem narração, entregue em 22/12/2026, aguardando aprovação). O Vitor **não gostou dele em vetor**: o vetorial é sem personagem. Sem tatuagem em nenhum estilo. O personagem não anda: usa poses desenhadas, sem deformar.
+- `video-2-estilos-v2/`: versão nova do vídeo 2 (24 s, 30 fps, sem narração, entregue em 22/12/2026, aguardando aprovação). O Vitor **não gostou dele em vetor**: o vetorial é sem personagem. Sem tatuagem em nenhum estilo. O personagem não anda: usa poses desenhadas, sem deformar.
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
 - Reaproveitar `video-2-estilos/boneco.js` para fazer o personagem andar, correr, pular e acenar.
 - Antes de entregar: olhar quadros em tamanho real (contorno do personagem), conferir LUFS, buracos na trilha, voz igual à original e transcrição do MP4 final.

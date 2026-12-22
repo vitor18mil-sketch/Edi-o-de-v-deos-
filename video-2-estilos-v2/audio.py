@@ -1,6 +1,6 @@
 import numpy as np,subprocess
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
-sr=44100;D=27.;N=int(D*sr);rng=np.random.default_rng(3)
+sr=44100;D=24.;N=int(D*sr);rng=np.random.default_rng(3)
 def load(f):return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","2","-ar",str(sr),"-f","f32le","-"],capture_output=True).stdout,np.float32).reshape(-1,2).astype(float)
 flt=lambda x,f,t,o=2:sosfilt(butter(o,f,t,fs=sr,output="sos"),x,axis=0)
 db=lambda d:10**(d/20)
@@ -22,7 +22,7 @@ rms=lambda x:np.sqrt((x**2).mean());mus=np.zeros((N,2))
 def seg(k,s,d,t,alvo,tail=.12):
     x=X[k];a=fit(x,s,min(d,6),k);y=x[int(a*sr):int((a+d+tail)*sr)];y=y*alvo/rms(y[:int(5*sr)]);put(mus,fade(y,.003,tail),t);return a
 
-seg("V",0,5.5,0,.16,.35);seg("E",0,4,5.5,.115,.5);seg("C",0,4,9.5,.135,.3);seg("Q",0,3.75,13.5,.16,.02);seg("P",0,3.5,17.5,.12,.2);seg("V",10,5.95,21,.15,.05)
+seg("V",0,5.5,0,.16,.35);seg("E",0,3,5.5,.125,.4);seg("C",0,3,8.5,.135,.3);seg("Q",0,3.25,11.5,.135,.02);seg("P",0,3,15,.12,.2);seg("V",10,5.95,18,.15,.05)
 # --- efeitos sintetizados
 T=lambda d:np.arange(int(d*sr))/sr
 nz=lambda d:rng.standard_normal(int(d*sr))
@@ -48,10 +48,10 @@ fx=np.zeros((N,2));W=lambda t,d=.45,a=300,b=4500,g=.5,pk=.65:put(fx,sweep(d,a,b,
 def F(n,a=0,d=None,g=1.,fi=.004,fo=.02):
     x=load(f"som/fs/{n}.mp3");x=x[int(a*sr):int((a+d)*sr) if d else None];return fade(x/np.abs(x).max()*g,fi,fo)
 def pan(x,a,b):p=np.linspace(a,b,len(x));return np.stack([x[:,0]*np.cos(p*np.pi/2),x[:,1]*np.sin(p*np.pi/2)],1)*1.35
-# gancho: um clique por produto, sem estridência
-put(fx,boom(.8,50),0,.9)
-for i in range(1,6):put(fx,shut(),i*.25,.8);put(fx,pop(300+i*45),i*.25,.35)
-W(1.5,.4,300,4000,.35,.93)
+# gancho
+put(fx,boom(.9,50),0,.9)
+for i in range(3):put(fx,pop(320+i*70),.06+i*.09,.45)
+put(fx,bell(1318),.3,.25);W(1.5,.4,300,4000,.35,.93)
 # carro entra, empurra o titulo, freia
 W(1.75,.75,140,1500,.7,.35);put(fx,soco(),1.6,.55);put(fx,F("freio",.1,.9),1.62,.8);put(fx,boom(.4,64),2.2,.4)
 # espuma e jato: gravacoes reais
@@ -60,30 +60,32 @@ j=F("jato",0,1.3,1,.05,.3);put(fx,pan(j,.12,.9),3.1,1.15)
 W(4.35,.5,900,6000,.25,.3);put(fx,boom(.5,56),3.62,.35)
 put(fx,pop(380),3.97,.8);put(fx,click(),3.97,.5);put(fx,bell(1318),4.2,.35);put(fx,bell(1760),4.32,.35)
 # aquarela
-W(5.75,.9,300,2600,.35,.5);put(fx,bell(1568),6.05,.3);put(fx,bell(2093),6.6,.28);put(fx,bell(1760),7.0,.22);put(fx,pop(300),7.55,.35)
+W(5.75,.9,300,2600,.35,.5);put(fx,bell(1568),6.05,.3);put(fx,bell(2093),6.5,.28);put(fx,bell(1760),7.3,.2);put(fx,pop(300),6.75,.4)
 # atravessa o anel
-W(9.58,.75,200,6000,.8,.9);put(fx,boom(1.8,38),9.6,.85);put(fx,F("vidro",.18,.8),9.75,.55)
-W(10.6,1.0,150,1000,.2,.5);put(fx,bell(988),10.55,.3);put(fx,pop(360),11.27,.7);put(fx,click(),11.27,.4)
-# quadrinho: papel rasga, socos secos
-put(fx,F("rasgo",0,.36),13.2,1.1);put(fx,soco(),13.5,.9);put(fx,boom(.6,52),13.5,.7)
-put(fx,F("soco1"),13.75,.5);put(fx,F("rasgo",.72,.5),14.42,.5);put(fx,soco(),14.5,.55)
-for i in range(3):put(fx,F("soco2"),14.75+i*.25,.36+.05*i);put(fx,boom(.2,80),14.75+i*.25,.35)
-put(fx,F("soco1"),15.5,.75);put(fx,boom(.6,50),15.5,.7);put(fx,soco(),16.0,.8);put(fx,F("soco1"),16.25,.5);put(fx,F("soco2"),16.5,.6);put(fx,pop(330),16.5,.6)
-# defeito digital curto e loja de pixel
-for i in range(6):put(fx,blip([520,390,300,220,330,520][i],.075),17.25+i/12,.75)
-for i in range(15):put(fx,blip(620+40*(i%4)),17.62+i/15,.5)
-put(fx,pulo(700,300,.3),18.4,.4);put(fx,soco(),18.73,.3);put(fx,coin(),18.75,.7);put(fx,coin(),19.2,.55)
-for i in range(9):put(fx,blip(520),19.42+i/14,.5)
+W(8.6,.7,200,6000,.8,.9);put(fx,boom(1.6,38),8.62,.85);put(fx,F("vidro",.18,.8),8.78,.55)
+put(fx,bell(988),9.25,.3);put(fx,pop(360),9.77,.7);put(fx,click(),9.77,.4)
+# quadrinho (bloco 1,5 dB abaixo da versao anterior)
+q=.84
+put(fx,F("rasgo",0,.36),11.2,1.1*q);put(fx,soco(),11.5,.9*q);put(fx,boom(.6,52),11.5,.7*q)
+put(fx,F("soco1"),11.75,.5*q);put(fx,F("rasgo",.72,.5),12.17,.5*q);put(fx,soco(),12.25,.55*q)
+for i in range(3):put(fx,F("soco2"),12.5+i*.25,(.36+.05*i)*q);put(fx,boom(.2,80),12.5+i*.25,.35*q)
+put(fx,F("soco1"),13.25,.75*q);put(fx,boom(.6,50),13.25,.7*q);put(fx,soco(),13.75,.8*q);put(fx,F("soco1"),14.0,.5*q);put(fx,F("soco2"),14.25,.6*q);put(fx,pop(330),14.25,.6*q)
+for i in range(6):put(fx,blip([520,390,300,220,330,520][i],.075),14.75+i/12,.75)
+for i in range(14):put(fx,blip(620+40*(i%4)),15.12+i/17,.5)
+put(fx,pulo(700,300,.3),15.6,.4);put(fx,soco(),15.93,.3);put(fx,coin(),15.95,.7);put(fx,coin(),16.36,.5)
+for i in range(9):put(fx,blip(520),16.62+i/18,.45)
 # resumo
-W(21.3,.6,3500,350,.45,.4)
-for i in range(4):put(fx,pop(340+i*60),21.22+i*.08,.5)
-put(fx,pop(260),21.4,.6);put(fx,pop(300),21.6,.6)
-for i in range(5):put(fx,pop(420+i*55),22+i*.25,.6);put(fx,click(),22+i*.25,.5)
-# entra no celular
-W(24.1,.75,250,5000,.7,.6);put(fx,boom(1.4,42),24.15,.85);put(fx,pop(300),24.3,.5);put(fx,bell(988),24.55,.35);put(fx,bell(1318),24.6,.3)
-put(fx,sweep(.2,900,3500,.7),24.78,.25);put(fx,pop(560),24.96,.9);put(fx,bell(1568),24.98,.3);put(fx,pop(400),25.5,.45)
+W(18.25,.6,3500,350,.45,.4)
+for i in range(4):put(fx,pop(340+i*60),18.2+i*.07,.5)
+put(fx,pop(260),18.36,.6);put(fx,pop(300),18.52,.6)
+for i in range(5):put(fx,pop(420+i*55),19+i*.25,.6);put(fx,click(),19+i*.25,.5)
+# miniaturas entram no celular
+W(21.15,.7,250,5000,.6,.5);put(fx,boom(1.2,44),21.1,.75)
+for i in range(5):put(fx,pop(560-i*50),21.22+i*.055,.4)
+put(fx,bell(988),21.45,.3);put(fx,bell(1318),21.5,.28)
+put(fx,sweep(.2,900,3500,.7),21.55,.25);put(fx,pop(560),21.68,.9);put(fx,bell(1568),21.86,.3);put(fx,pop(480),21.88,.5);put(fx,pop(400),22.32,.45)
 du=np.zeros(N)
-for t,d in((0,.3),(2.3,.8),(3.1,1.25),(9.4,.5),(13.2,.5),(24.0,.4)):du[int(t*sr):int((t+d)*sr)]=1
+for t,d in((0,.3),(2.3,.8),(3.1,1.25),(8.4,.5),(11.2,.5),(21.0,.4)):du[int(t*sr):int((t+d)*sr)]=1
 k=np.ones(int(.1*sr))/int(.1*sr);du=np.convolve(du,k,"same")
 mix=mus*(1-.42*du[:,None])*.95+fx*.42;n=int(.35*sr);mix[-n:]*=np.linspace(1,0,n)[:,None]**.7
 np.tanh(mix*.9,out=mix)
@@ -103,4 +105,3 @@ for n,y in(("musica",mus*.95),("efeitos",fx*.42)):print(n," ".join("%d"%(20*np.l
 d=np.abs(np.diff(x.mean(1)));print("maior salto entre amostras",d.max().round(2),"em",round(d.argmax()/sr,2))
 
 for n,y in(("musica",mus),("efeitos",fx*.42)):q=np.abs(np.diff(y.mean(1)));print(n,"salto",q.max().round(2),round(q.argmax()/sr,2),"| top:",sorted(set(np.round(np.argsort(q)[-300:]/sr,1)))[:12])
-m=mus.mean(1);i=int(25.76*sr);q=np.abs(np.diff(m));print("batidas parecidas:",[round(float(q[int((25.76-b)*sr)-3000:int((25.76-b)*sr)+3000].max()),2) for b in(0,1,2,3,4)])
