@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vitor Antonio, edição e animação</title>
+<meta name="claude:search" content="Site de uma página que vende edição e animação de vídeos curtos para negócios. A pessoa arrasta um comparador entre vídeo cru e editado, troca entre cinco estilos de vídeo num celular, vê preços e monta um pedido com valor e mensagem prontos. Visual roxo e preto, com uma linha do tempo de edição no rodapé que acompanha a rolagem. Portfólio, landing page, orçamento.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vídeos animados e edição para negócios, com atendimento online para todo o Brasil. Veja exemplos, preços e monte seu pedido.">
+<meta name="theme-color" content="#7A36FF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eu faço seu vídeo parar o dedo.">
+<meta property="og:description" content="Vídeos animados e edição para negócios. Atendo online, pra qualquer lugar.">
+<meta property="og:image" content="midia/capa.jpg">
+<link rel="icon" href="midia/logo.svg">
+<style>
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(fontes/montserrat-400.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(fontes/montserrat-800.woff2) format("woff2")}
+:root{color-scheme:dark;--preto:#0B0A10;--roxo:#7A36FF;--fundo:#5A1FD0;--amarelo:#FFD60A;--branco:#F5F5F0;--cinza:#2A2A30;--suave:#B9B6C6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--preto);color:var(--branco);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip;padding-bottom:58px}
+h1,h2,h3,summary,b,strong,.bt,legend{font-weight:800}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(42px,7.4vw,92px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h3{font-size:21px;line-height:1.2}
+img,video,canvas{display:block;max-width:100%}img{height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+section,footer{padding:clamp(60px,8vw,112px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:52ch}
+.nota{font-size:13px;color:var(--suave);max-width:62ch}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border:0;border-radius:12px;background:var(--amarelo);color:var(--preto);font:800 17px/1.2 Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.bt.sec{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.cel{position:relative;aspect-ratio:9/16;border-radius:34px;overflow:hidden;background:var(--preto);border:8px solid #17151f;box-shadow:0 0 0 2px #4b4659}
+.cel video,.cel canvas{width:100%;height:100%;object-fit:cover}
+.pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border:0;border-radius:50%;background:#0B0A10cc;cursor:pointer;z-index:3;display:grid;place-items:center}
+.pp svg{width:18px;fill:var(--branco)}
+/* abertura */
+#inicio{background:var(--roxo);position:relative;overflow:hidden;padding-block:20px 0}
+#inicio .marca{position:absolute;width:min(1500px,150vw);right:-22vw;bottom:-14%;fill:var(--fundo);opacity:.55}
+#inicio .in{position:relative}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:800}
+.topo a{text-decoration:none;display:flex;gap:10px;align-items:center;min-height:44px}
+.topo svg{width:46px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:5vw;align-items:center;padding-top:28px}
+.hero .txt{display:grid;gap:24px;justify-items:start;padding-bottom:56px}
+.hero .cel{align-self:end;border-bottom:0;border-radius:34px 34px 0 0;max-height:78vh;width:100%;max-width:370px;justify-self:end}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+/* antes e depois */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:7vw;align-items:center}
+.duo .txt{display:grid;gap:22px}
+.duo ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--cinza)}
+.duo li{padding:14px 0;border-bottom:1px solid var(--cinza)}
+.duo li b{display:block}
+#comp{width:100%;max-width:400px;justify-self:center}
+#comp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:2}
+#comp:focus-within{outline:3px solid var(--amarelo);outline-offset:4px}
+#fio{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--amarelo);left:50%;pointer-events:none}
+#fio::before{content:"";position:absolute;top:0;left:-11px;border:13px solid transparent;border-top:18px solid var(--amarelo)}
+#fio::after{content:"‹ ›";position:absolute;top:44%;left:-24px;width:52px;height:52px;border-radius:50%;background:var(--amarelo);color:var(--preto);font:800 24px/48px Arial;text-align:center}
+.tag{position:absolute;top:18px;padding:5px 11px;border-radius:7px;font-size:14px;font-weight:800;background:var(--preto);pointer-events:none}
+.tag.d{right:14px;background:var(--roxo)}.tag.e{left:14px}
+/* estilos */
+#estilos{background:var(--branco);color:var(--preto)}
+.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:7vw;align-items:center;margin-top:36px}
+.est .cel{width:100%;max-width:350px;justify-self:center}
+#abas button{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid #d9d7e0;color:inherit;font:400 16px/1.5 Montserrat,Arial,sans-serif;padding:17px 0;cursor:pointer}
+#abas b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em}
+#abas button[aria-pressed=true]{background:var(--roxo);color:#fff;padding-inline:20px;border-radius:12px;border-color:transparent}
+#estilos .nota{color:#55516a}
+#estilos .bt{margin:22px 0 14px;background:var(--preto);color:#fff}
+#desc{display:none}
+/* processo */
+.faixas{display:grid;gap:10px;margin:40px 0 44px;padding:0;list-style:none}
+.faixas li{background:var(--cinza);border-radius:12px;padding:20px 22px;width:62%}
+.faixas li:nth-child(2){margin-left:12.6%}.faixas li:nth-child(3){margin-left:25.3%}.faixas li:nth-child(4){margin-left:38%;background:var(--roxo)}
+.prazos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 18px}
+.prazos div{border-top:3px solid var(--roxo);padding-top:14px}
+.prazos dt{order:2}.prazos dd{margin:0;font-weight:800;font-size:clamp(24px,3vw,38px);line-height:1.1;letter-spacing:-.02em}
+.prazos div{display:flex;flex-direction:column;gap:4px}
+/* precos */
+#precos{background:#14121b}
+.piloto{background:var(--roxo);border-radius:22px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;margin:36px 0 12px}
+.piloto p{max-width:50ch;margin-top:10px}
+.val{font-weight:800;font-size:clamp(52px,8vw,96px);line-height:1;letter-spacing:-.05em;color:var(--amarelo);white-space:nowrap}
+.val small{font-size:.38em;letter-spacing:0;margin-right:.15em}
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.planos div{padding:28px 26px;border-left:1px solid #3a3646}
+.planos div:first-child{border:0;padding-left:0}
+.planos strong{display:block;font-size:36px;letter-spacing:-.03em;margin:8px 0}
+.planos strong small{font-weight:400;font-size:16px;letter-spacing:0}
+.planos .nota{margin-top:10px}
+.regras{border-top:1px solid #3a3646;padding-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px}
+/* pedido */
+#pedido{background:var(--branco);color:var(--preto)}
+.ped{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;margin-top:34px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend,.rot{font-weight:800;padding:0;margin-bottom:10px;display:block}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.ops span{display:flex;align-items:center;min-height:46px;padding:8px 16px;border:2px solid #c9c6d4;border-radius:10px}
+.ops input:checked+span{background:var(--roxo);border-color:var(--roxo);color:#fff;font-weight:800}
+.ops input:focus-visible+span{outline:3px solid var(--preto);outline-offset:2px}
+#ramo{width:100%;min-height:50px;font:16px Montserrat,Arial,sans-serif;padding:10px 14px;border:2px solid #c9c6d4;border-radius:10px;background:#fff;color:var(--preto)}
+.res{background:var(--preto);color:var(--branco);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+.res output{display:block;font-weight:800;font-size:clamp(44px,5vw,62px);line-height:1;letter-spacing:-.04em;color:var(--amarelo)}
+#msg{background:var(--roxo);border-radius:18px 18px 4px 18px;padding:15px 18px;white-space:pre-line;overflow-wrap:anywhere}
+/* quem */
+.quem{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:7vw;align-items:center}
+.quem img{border-radius:22px;width:100%}
+.quem .txt{display:grid;gap:20px}
+/* faq */
+#duvidas{padding-top:0}
+details{border-top:1px solid #3a3646}details:last-child{border-bottom:1px solid #3a3646}
+summary{cursor:pointer;padding:20px 40px 20px 0;font-size:19px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:13px;font-size:28px;color:var(--amarelo)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;max-width:65ch;color:#dcdae4}
+#duvidas h2{margin-bottom:28px}
+/* fim */
+#fim{background:var(--roxo)}
+#fim .in{display:grid;gap:26px;justify-items:start}
+#fim h2{font-size:clamp(40px,7vw,84px)}
+footer{padding-block:36px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer svg{width:64px}
+/* linha do tempo */
+#linha{position:fixed;z-index:9;left:0;right:0;bottom:0;height:58px;background:var(--preto);border-top:1px solid #3a3646;padding:7px 10px}
+#linha div{position:relative;display:flex;gap:3px;height:44px}
+#linha a{background:var(--cinza);border-radius:6px;font-size:13px;line-height:44px;text-decoration:none;overflow:hidden;white-space:nowrap;padding-left:9px;flex-basis:0;color:transparent}
+#linha a.on{background:var(--roxo);color:#fff;font-weight:800;min-width:92px}
+#agulha{position:absolute;top:-7px;bottom:-7px;left:0;width:3px;background:var(--amarelo);pointer-events:none}
+#agulha::before{content:"";position:absolute;top:0;left:-6px;border:7.5px solid transparent;border-top:10px solid var(--amarelo)}
+@media(min-width:900px){#linha a{color:var(--suave)}}
+@media(max-width:800px){
+.duo,.est,.ped,.quem{grid-template-columns:minmax(0,1fr);gap:34px}
+#comp,.est .cel{max-width:320px}
+.duo,.est{gap:20px}.duo .txt,.est>div:first-child{display:contents}
+.duo ul,.duo .nota{order:2}#comp{order:1}
+.est{margin-top:24px}#desc{display:block;min-height:3.1em}.est .bt,.est .nota{order:2;margin:0}.est .bt{justify-self:center}
+.hero{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:18px}.hero .txt{gap:18px;padding:0}
+.hero .cel{justify-self:center;max-width:300px;aspect-ratio:9/13}.hero video{object-position:top}
+#abas{display:flex;flex-wrap:wrap;gap:8px}#abas button,#abas button[aria-pressed=true]{width:auto;min-height:44px;padding:8px 14px;border:2px solid #c9c6d4;border-radius:10px}#abas button[aria-pressed=true]{border-color:var(--roxo)}#abas b{font-size:16px;letter-spacing:0}#abas span{display:none}
+.faixas li{width:88%}.faixas li:nth-child(n){margin-left:0}.faixas li:nth-child(2){margin-left:4%}.faixas li:nth-child(3){margin-left:8%}.faixas li:nth-child(4){margin-left:12%}
+.prazos,.regras,.planos,.piloto{grid-template-columns:minmax(0,1fr)}
+.planos div,.planos div:first-child{padding:24px 0;border:0;border-top:1px solid #3a3646}.planos div:first-child{border:0}
+.quem img{max-width:340px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="va" viewBox="0 0 1000 560"><path d="M0 0H185L355 345 545 0H705L985 560H795L625 225 455 560H265Z"/><path fill="var(--tri,#FFD60A)" d="M625 305 505 560H745Z"/></symbol></svg>
+<main>
+<section id="inicio" data-n="Início">
+ <svg class="marca" viewBox="0 0 1000 560" aria-hidden="true" style="--tri:#5A1FD0"><use href="#va"/></svg>
+ <div class="in">
+  <div class="topo"><a href="#inicio"><svg viewBox="0 0 1000 560" fill="#fff" aria-hidden="true"><use href="#va"/></svg>Vitor Antonio</a><a href="#precos">Ver preços</a></div>
+  <div class="hero">
+   <div class="txt">
+    <h1>Eu faço seu vídeo parar o dedo.</h1>
+    <p class="lead">Vídeos animados e edição para negócios. Atendo online, pra qualquer lugar.</p>
+    <div class="acoes"><a class="bt" href="#pedido">Pedir orçamento</a><a class="bt sec" href="#prova">Ver a diferença</a></div>
+   </div>
+   <div class="cel"><video id="v-abertura" src="midia/abertura.mp4" poster="midia/abertura.jpg" muted loop playsinline preload="metadata" aria-label="Trechos de cinco estilos de vídeo animado, com exemplos fictícios"></video></div>
+  </div>
+ </div>
+</section>
+
+<section id="prova" data-n="A prova">
+ <div class="in duo">
+  <div class="txt">
+   <h2>O mesmo café. Outro vídeo.</h2>
+   <p class="lead">Arraste a agulha amarela. De um lado, o vídeo cru. Do outro, o mesmo vídeo depois da edição.</p>
+   <ul>
+    <li><b>Corte e zoom</b>A imagem muda antes de o olho cansar.</li>
+    <li><b>Cor</b>O café volta a ter cara de café.</li>
+    <li><b>Texto grande</b>Dá para entender com o som desligado.</li>
+    <li><b>Uma chamada só</b>Quem assistiu sabe o que fazer depois.</li>
+   </ul>
+   <p class="nota">Exemplo demonstrativo, não é trabalho de cliente. Imagens de Los Muertos Crew, via Pexels. A versão crua teve a cor apagada e ganhou ruído para simular uma gravação de celular.</p>
+  </div>
+  <div class="cel" id="comp">
+   <canvas id="tela" width="540" height="960"></canvas>
+   <video id="v-comp" src="midia/antes-depois.mp4" muted loop playsinline preload="none" style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none" aria-hidden="true"></video>
+   <span class="tag e">Cru</span><span class="tag d">Editado</span><div id="fio"></div>
+   <input id="corte" type="range" min="0" max="100" value="50" aria-label="Comparar vídeo cru e editado">
+  </div>
+ </div>
+</section>
+
+<section id="estilos" data-n="Estilos">
+ <div class="in">
+  <h2>Cinco jeitos de vender. Qual é o seu?</h2>
+  <div class="est">
+   <div><div id="abas"></div><p id="desc"></p>
+    <a class="bt" id="quero" href="#pedido">Quero um vídeo assim</a>
+    <p class="nota">Marcas e produtos fictícios, criados para mostrar cada estilo.</p></div>
+   <div class="cel"><video id="v-estilo" muted loop playsinline preload="none"></video></div>
+  </div>
+ </div>
+</section>
+
+<section id="processo" data-n="Etapas">
+ <div class="in">
+  <h2>Você cuida do negócio. O vídeo é comigo.</h2>
+  <ol class="faixas">
+   <li><h3>Você conta</h3>O que vende, para quem, e o que quer que a pessoa faça.</li>
+   <li><h3>Eu monto o roteiro</h3>Com um gancho para os 2 primeiros segundos.</li>
+   <li><h3>Você aprova</h3>São 2 rodadas de ajuste incluídas.</li>
+   <li><h3>Pronto pra postar</h3>Você recebe o arquivo no formato certo.</li>
+  </ol>
+  <dl class="prazos">
+   <div><dt>Edição avulsa</dt><dd>48h úteis</dd></div>
+   <div><dt>Animação do zero</dt><dd>3 a 5 dias úteis</dd></div>
+   <div><dt>Piloto com 2 vídeos</dt><dd>até 5 dias úteis</dd></div>
+  </dl>
+  <p class="nota">O prazo começa quando chegam o material completo e a entrada. Precisa em 24h? Dá para fazer com acréscimo de 50%.</p>
+ </div>
+</section>
+
+<section id="precos" data-n="Preços">
+ <div class="in">
+  <h2>Preço na tela, sem “chama pra saber”.</h2>
+  <div class="piloto">
+   <div><h3>Comece pelo piloto: 2 vídeos editados</h3><p>Você manda o material e testa meu trabalho antes de assinar qualquer plano. Se fechar um mensal em até 7 dias, <b>R$150 viram crédito</b> na primeira mensalidade.</p></div>
+   <div class="val"><small>R$</small>297</div>
+  </div>
+  <div class="planos">
+   <div><h3>Essencial</h3><strong>R$697 <small>por mês</small></strong>4 vídeos editados com capas<p class="nota">Avulso, o mesmo sairia R$836.</p></div>
+   <div><h3>Crescimento</h3><strong>R$1.197 <small>por mês</small></strong>8 vídeos editados com capas e 2 carrosséis<p class="nota">Avulso, R$1.672 só de vídeos e capas.</p></div>
+   <div><h3>Dominante</h3><strong>R$1.897 <small>por mês</small></strong>12 vídeos editados com capas, 4 carrosséis e prioridade<p class="nota">Avulso, R$2.508 só de vídeos e capas.</p></div>
+  </div>
+  <div class="regras">
+   <p><b>Só um vídeo?</b><br>Reel editado R$149. Animado curto R$249. Comercial de até 60s R$349. Capa R$60.</p>
+   <p><b>Edição ou animação?</b><br>Os planos são de edição, com o seu material. Vídeo animado do zero soma R$100 cada.</p>
+   <p><b>Como paga?</b><br>50% de entrada, no Pix. O restante a gente combina antes de começar.</p>
+  </div>
+ </div>
+</section>
+
+<section id="pedido" data-n="Seu pedido">
+ <div class="in">
+  <h2>Monte seu pedido e já veja o preço.</h2>
+  <div class="ped">
+   <form id="form">
+    <fieldset><label class="rot" for="ramo">Qual é o seu negócio?</label><input id="ramo" type="text" maxlength="60" placeholder="Ex.: barbearia, loja de roupa, oficina" autocomplete="off"></fieldset>
+    <fieldset><legend>Você já tem vídeos gravados?</legend><div class="ops">
+     <label><input type="radio" name="tipo" id="t-edi" value="edi" checked><span>Tenho, quero edição</span></label>
+     <label><input type="radio" name="tipo" id="t-ani" value="ani"><span>Não, quero animação do zero</span></label></div></fieldset>
+    <fieldset><legend>Quantos vídeos?</legend><div class="ops" id="qts"></div></fieldset>
+    <fieldset><legend>Qual estilo?</legend><div class="ops" id="ests"></div></fieldset>
+   </form>
+   <div class="res" aria-live="polite">
+    <div><span id="nome"></span><output id="total"></output></div>
+    <p id="ent"></p>
+    <p id="msg"></p>
+    <a class="bt" id="dm" href="https://ig.me/m/vitorantonio.edita" target="_blank" rel="noopener">Copiar pedido e abrir a DM</a>
+    <p class="nota" id="aviso">A mensagem é copiada. Na conversa do Instagram, é só colar e enviar.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="quem" data-n="Quem faz">
+ <div class="in quem">
+  <img src="midia/vitor.jpg" width="800" height="1000" loading="lazy" alt="Vitor Antonio, de óculos e blazer escuro, em frente a telas de edição">
+  <div class="txt">
+   <h2>Oi, eu sou o Vitor.</h2>
+   <p class="lead">Eu edito e animo vídeos para negócios que precisam aparecer no celular do cliente. Você fala direto comigo, do primeiro oi até o arquivo final.</p>
+   <p class="lead">Estou começando este perfil agora. Por isso, aqui não tem depoimento nem número inventado: tem exemplo identificado como exemplo e um piloto para você julgar o trabalho.</p>
+  </div>
+ </div>
+</section>
+
+<section id="duvidas" data-n="Dúvidas">
+ <div class="in">
+  <h2>Antes de você perguntar</h2>
+  <details open><summary>Preciso aparecer no vídeo?</summary><p>Não. Dá para usar imagens do produto, do serviço ou do lugar. Se não tiver nada gravado, eu faço animação do zero.</p></details>
+  <details><summary>Você vai até aí filmar?</summary><p>Não, o atendimento é todo online. Você grava com o celular e eu explico o que filmar e como.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 2 rodadas de ajuste. Junte tudo o que quer mudar e mande de uma vez, que assim fica pronto mais rápido.</p></details>
+  <details><summary>Você garante que vai viralizar?</summary><p>Não, e desconfie de quem garante. O que eu entrego é um vídeo com começo forte, texto legível e uma chamada clara.</p></details>
+ </div>
+</section>
+
+<section id="fim" data-n="Fim">
+ <div class="in"><h2>Seu próximo cliente está rolando a tela agora.</h2><a class="bt" href="#pedido">Pedir orçamento</a></div>
+</section>
+</main>
+<footer><div class="in"><svg viewBox="0 0 1000 560" fill="#7A36FF" aria-hidden="true"><use href="#va"/></svg><span>Edição e animação de vídeos. Atendimento online em todo o Brasil.</span><a href="https://www.instagram.com/vitorantonio.edita/" target="_blank" rel="noopener">@vitorantonio.edita</a></div></footer>
+<nav id="linha" aria-label="Seções do site"><div></div></nav>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ESTILOS=[['servico','Serviço','Mostra o problema e o resultado. Bom para oficina, estética e limpeza.'],['premium','Premium','Calmo e elegante. Bom para joia, clínica e marca autoral.'],['produto','Produto','O produto vira a estrela. Bom para loja e lançamento.'],['promocao','Promoção','Grita a oferta sem confundir. Bom para mercado e data especial.'],['pixel','Pixel','Cara de videogame. Bom para falar com público jovem.']];
+const QTS=[[1,'1 vídeo'],[2,'2, para testar'],[4,'4 por mês'],[8,'8 por mês'],[12,'12 por mês']];
+const PRECO={1:149,2:297,4:697,8:1197,12:1897},NOME={1:'Vídeo avulso',2:'Piloto',4:'Plano Essencial',8:'Plano Crescimento',12:'Plano Dominante'};
+
+/* videos: tocam so quando visiveis; o botao respeita a escolha da pessoa */
+const PAUSA='<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>',TOCA='<svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>';
+const vis=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');v.vis=e.isIntersecting;v.vis&&!v.parou?v.play().catch(()=>{}):v.pause()}),{threshold:.2});
+$$('.cel').forEach(c=>{const v=c.querySelector('video'),b=document.createElement('button');v.parou=calmo;b.className='pp';b.type='button';c.append(b);
+ const pinta=()=>{b.innerHTML=v.paused?TOCA:PAUSA;b.setAttribute('aria-label',v.paused?'Tocar vídeo':'Pausar vídeo')};
+ v.onplay=v.onpause=pinta;pinta();b.onclick=()=>{v.parou=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()};vis.observe(c)});
+
+/* cru x editado: um video so, com os dois lados, desenhado em duas metades */
+const tela=$('#tela'),ctx=tela.getContext('2d'),vc=$('#v-comp'),corte=$('#corte'),capa=new Image;
+const desenha=()=>{const f=vc.readyState>1?vc:capa,x=Math.round(corte.value*5.4);
+ if(f===vc||capa.complete&&capa.naturalWidth){if(x)ctx.drawImage(f,0,0,x,960,0,0,x,960);if(x<540)ctx.drawImage(f,540+x,0,540-x,960,x,0,540-x,960)}
+ $('#fio').style.left=corte.value+'%'};
+capa.onload=desenha;capa.src='midia/antes-depois.jpg';corte.oninput=desenha;
+const roda=()=>{if(!vc.paused){desenha();requestAnimationFrame(roda)}};vc.addEventListener('playing',roda);vc.addEventListener('seeked',desenha);
+
+/* estilos */
+const ve=$('#v-estilo');let atual=0;
+$('#abas').innerHTML=ESTILOS.map((e,i)=>`<button type="button" id="aba-${e[0]}" data-i="${i}"><b>${e[1]}</b><span>${e[2]}</span></button>`).join('');
+const troca=i=>{atual=i;const e=ESTILOS[i];$('#desc').textContent=e[2];ve.poster=`midia/${e[0]}.jpg`;ve.src=`midia/${e[0]}.mp4`;ve.setAttribute('aria-label',`Exemplo fictício no estilo ${e[1]}`);
+ $$('#abas button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(ve.vis&&!ve.parou)ve.play().catch(()=>{})};
+$('#abas').onclick=e=>{const b=e.target.closest('button');if(b)troca(+b.dataset.i)};troca(0);
+$('#quero').onclick=()=>{$('#e-'+ESTILOS[atual][0]).checked=true;$('#t-ani').checked=true;conta()};
+
+/* pedido */
+$('#qts').innerHTML=QTS.map(q=>`<label><input type="radio" name="qt" id="q-${q[0]}" value="${q[0]}"${q[0]===2?' checked':''}><span>${q[1]}</span></label>`).join('');
+$('#ests').innerHTML=[['ajuda','Me ajude a escolher'],...ESTILOS].map((e,i)=>`<label><input type="radio" name="est" id="e-${e[0]}" value="${e[1]}"${i?'':' checked'}><span>${e[1]}</span></label>`).join('');
+const rs=n=>'R$'+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0});
+const conta=()=>{const g=n=>$(`[name=${n}]:checked`).value,q=+g('qt'),an=g('tipo')==='ani',mes=q>2;
+ const t=an&&q<3?249*q:PRECO[q]+(an?100*q:0),nome=an&&q===2?'2 vídeos animados':NOME[q],est=g('est'),ramo=$('#ramo').value.trim();
+ $('#nome').textContent=nome+(an&&q!==2?' com animação':'');$('#total').textContent=rs(t);
+ $('#ent').textContent=(mes?'por mês. ':'')+'Entrada de '+rs(t/2)+' no Pix.';
+ $('#msg').textContent=`Oi, Vitor! Vim pelo site.\n${ramo?'Meu negócio: '+ramo+'\n':''}Quero: ${q} ${q>1?'vídeos':'vídeo'}${mes?' por mês':''}, ${an?'animação do zero':'edição com meu material'}\nEstilo: ${est==='Me ajude a escolher'?'quero ajuda para escolher':est}\nValor no site: ${rs(t)}${mes?' por mês':''}`};
+$('#form').oninput=conta;$('#form').onsubmit=e=>e.preventDefault();conta();
+$('#dm').onclick=()=>{const ok=()=>$('#aviso').textContent='Pedido copiado. Cole na conversa e envie.',nao=()=>$('#aviso').textContent='Não consegui copiar sozinho. Segure o dedo na mensagem acima para copiar.';
+ try{navigator.clipboard.writeText($('#msg').textContent).then(ok,nao)}catch{nao()}};
+
+/* linha do tempo: cada secao e um clipe do tamanho da propria altura */
+const secs=$$('main section'),trilho=$('#linha div');
+trilho.innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.n}">${s.dataset.n}</a>`).join('')+'<i id="agulha"></i>';
+const clipes=[...trilho.querySelectorAll('a')],agulha=$('#agulha');let pede=0;
+const mede=()=>{pede=0;const y=scrollY+innerHeight*.4,fim=scrollY+innerHeight>=document.documentElement.scrollHeight-4;let k=secs.findIndex(s=>y<s.offsetTop+s.offsetHeight);if(k<0||fim)k=secs.length-1;
+ clipes.forEach((c,i)=>{c.classList.toggle('on',i===k);i===k?c.setAttribute('aria-current','true'):c.removeAttribute('aria-current')});
+ const s=secs[k],p=fim?1:scrollY<4?0:Math.min(1,Math.max(0,(y-s.offsetTop)/s.offsetHeight));
+ agulha.style.transform=`translateX(${clipes[k].offsetLeft+p*(clipes[k].offsetWidth-3)}px)`};
+const chama=()=>{pede||=requestAnimationFrame(mede)};
+const tam=new ResizeObserver(()=>{secs.forEach((s,i)=>clipes[i].style.flexGrow=s.offsetHeight);chama()});tam.observe($('main'));
+addEventListener('scroll',chama,{passive:true});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
