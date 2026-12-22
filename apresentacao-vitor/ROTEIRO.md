@@ -28,7 +28,7 @@
 | Trilha (3 trechos: energético, elegante, cinematográfico) | ElevenLabs Music, gerada na conta do Vitor | Uso conforme os termos do ElevenLabs Music para o plano Creator |
 | Efeitos sonoros | Sintetizados por código (`audio.py`) | Originais |
 | Clipes 4596, 40265, 40276 (boxe), 805, 51651, 5220 (moda e anéis), 796 (café) | Mixkit | Mixkit Stock Video Free License |
-| Logo VA (`../identidade/logo-va.png`) | Fornecida pelo Vitor | Marca do Vitor |
+| Logo VA (`../identidade/`) | Fornecida pelo Vitor | Marca do Vitor |
 | Ilustrações, montanhas 3D e interface | Desenhadas por código | Originais |
 
 Pizzaria, cafeteria, loja, produtos e preços são fictícios e aparecem marcados como exemplo de portfólio.

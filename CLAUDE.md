@@ -3,8 +3,11 @@
 Responda sempre em português (Brasil).
 
 ## Identidade oficial de @vitorantonio.edita (obrigatória em vídeos e prompts da marca)
-- **Logo:** "VA ligadas", arquivo `identidade/logo-va.png`. Usar o arquivo: não redesenhar, não distorcer, não trocar as cores.
-  Sobre fundo claro, roxo ou imagem, colocar numa plaquinha preta. Marca d'água pequena no canto superior direito.
+- **Logo:** "VA ligadas", cantos arredondados. Usar sempre os arquivos de `identidade/`: não redesenhar, não distorcer, não trocar as cores.
+  - `logo-com-nome-fundo-escuro.png`: tela final e assinaturas sobre preto (transparente, nome em branco)
+  - `logo-com-nome-fundo-claro.png`: sobre branco ou bege (transparente, nome em preto)
+  - `perfil-fundo-roxo.png` / `perfil-fundo-preto.png`: foto de perfil, avatar, cartela cheia. Sobre roxo, o VA é preto.
+  - `simbolo-transparente.png` / `simbolo.svg`: marca d'água. Sobre imagem, vai numa plaquinha preta no canto superior direito.
 - **Preto** `#0B0A10` (fundo) · **Roxo** `#7A36FF` (cor principal, é ele que manda) · **Branco** `#F5F5F0` (texto)
 - **Amarelo** `#FFD60A` só em detalhe pequeno: preço/desconto, um ponto do CTA, playhead. Nunca dominando a cena.
 - **Títulos:** Montserrat ExtraBold.

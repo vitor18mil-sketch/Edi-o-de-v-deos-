@@ -1,6 +1,6 @@
 import*as B from'./base.js';import{W,H,P,A,K,WH,cl,lerp,pr,E,spr,mix,rnd,S,img,clip,rr,box,txt,tw,fit,play,cursor,handles,seal,tag,rise,layer}from'./base.js';
 import{cine}from'./cinema.js';
-const beat=t=>Math.exp(-((t%.5+.5)%.5)*9);const PI=Math.PI;const VIT='assets/vitor.png',LOGO='assets/logo-va.png';
+const beat=t=>Math.exp(-((t%.5+.5)%.5)*9);const PI=Math.PI;const VIT='assets/vitor.png',LOGO='assets/logo-nome.png';
 const grid=(al=.05,ox=0,oy=0)=>S(()=>{B.g.strokeStyle=`rgba(255,255,255,${al})`;B.g.lineWidth=2;B.g.beginPath();for(let x=ox%108;x<W;x+=108){B.g.moveTo(x,0);B.g.lineTo(x,H)}for(let y=oy%108;y<H;y+=108){B.g.moveTo(0,y);B.g.lineTo(W,y)}B.g.stroke()});
 const bg=c=>{B.g.fillStyle=c;B.g.fillRect(-2,-2,W+4,H+4)};
 const tc=t=>{const f=Math.floor(t*60);const z=n=>String(n).padStart(2,'0');return`00:${z(Math.floor(f/3600))}:${z(Math.floor(f/60)%60)}:${z(f%60)}`};
@@ -218,12 +218,12 @@ function fim(t){const g=B.g,u=t-31,v=img(VIT);bg(K);const gl=pr(u,.5,1);grid(.05
   // o play cai e vira o ponto final
   if(u>=2.12){const d=pr(u,2.12,2.5),bx=65+tw('O DEDO',sD)+72,by=yd+sD*.365-58;const yy=u<2.5?lerp(-200,by,d*d):by-Math.abs(Math.sin((u-2.5)*11))*70*Math.exp(-(u-2.5)*7);const q=u>=2.5?.35*Math.exp(-(u-2.5)*12)*Math.cos((u-2.5)*30):-.15;S(()=>{g.translate(bx,yy+58);g.scale(1+q,1-q);play(0,-60,68,u<2.5?(1-d)*-6:0,P,.16)});
    if(u>=2.5){const r=pr(u,2.5,3);g.globalAlpha=(1-r)*.9;g.strokeStyle=P;g.lineWidth=14*(1-r);g.beginPath();g.arc(bx,by,60+E.out(r)*620,0,7);g.stroke();g.globalAlpha=1}}});
- // lockup: logo oficial (arquivo do cliente, sem redesenho)
- const lg=img(LOGO),lw=430,lh=lw*lg.height/lg.width,ly=1040,e=spr(u-2.5,2,7);if(e>0){
-  S(()=>{g.translate(64+lw/2,ly+lh/2);const k=e*(1+.03*Math.exp(-Math.max(0,u-3)*8));g.scale(k,k);g.drawImage(lg,-lw/2,-lh/2,lw,lh)});
-  const X=64+lw+50,sN=fit('antonio',1016-X);S(()=>{g.beginPath();g.rect(X-10,900,620,460);g.clip();const o=k=>(1-E.expo(pr(u,2.6+k*.09,3.0+k*.09)))*560;txt('vitor',X-o(0),ly+lh/2-14,sN,{a:'left'});txt('antonio',X-o(1),ly+lh/2-14+sN*.93,sN,{a:'left'})});
-  rise('@vitorantonio.edita',64,ly+lh+92,50,u-2.75,{f:'IN',w:700,a:'left'});
-  const b=spr(u-2.9,2.4,9);if(b>0)S(()=>{const w=952,h=136,yb=ly+lh+136;g.translate(540,yb+h/2);g.scale(b,b);box(-w/2,-h/2,w,h,28,P);const q=60,tx='Orçamento na DM',t0=tw(tx,q);txt(tx,-18,21,q);g.beginPath();g.arc(-18+t0/2+34,6+0,13*(1+.35*beat(u)),0,7);g.fillStyle=A;g.fill()})}}
+ // lockup: logo oficial com nome (arquivo do cliente, sem redesenho)
+ const lg=img(LOGO),lw=952,k=lw/lg.width,lh=lg.height*k,ly=1068,sx=lg.width*.27,e=spr(u-2.5,2,7);if(e>0){
+  S(()=>{const w=sx*k;g.translate(64+w/2,ly+lh/2);g.scale(e,e);g.drawImage(lg,0,0,sx,lg.height,-w/2,-lh/2,w,lh)});
+  const p=E.expo(pr(u,2.65,3.1));if(p>0)S(()=>{const x=64+sx*k,w=(lg.width-sx)*k;g.beginPath();g.rect(x,ly-20,w+10,lh+40);g.clip();g.drawImage(lg,sx,0,lg.width-sx,lg.height,x-(1-p)*w,ly,w,lh)});
+  rise('@vitorantonio.edita',540,ly+lh+104,54,u-2.8,{f:'IN',w:700});
+  const b=spr(u-2.9,2.4,9);if(b>0)S(()=>{const w=952,h=140,yb=ly+lh+158;g.translate(540,yb+h/2);g.scale(b,b);box(-w/2,-h/2,w,h,28,P);const q=60,tx='Orçamento na DM',t0=tw(tx,q);txt(tx,-18,21,q);g.beginPath();g.arc(-18+t0/2+34,6,13*(1+.35*beat(u)),0,7);g.fillStyle=A;g.fill()})}}
 
 // ---------- CINEMA (webgl) + texto de apoio
 function c5(t){const g=B.g,u=t-23;g.drawImage(cine(u),0,0);seal('05','CINEMA',u-.35);}
