@@ -29,13 +29,14 @@ while True:
             for tx,ts,col in ps:
                 if t>=ts:
                     k=min(1,(t-ts)/.12); sz=66
-                    while F(sz).getlength(tx)>400:sz-=2
+                    while F(sz).getlength(tx)>285:sz-=2
                     ft=F(max(8,int(sz*(1.25-.25*k)))); l=ft.getlength(tx)
-                    d.rounded_rectangle((W/2-l/2-20,yy,W/2+l/2+20,yy+sz*1.32),12,fill='#7A36FF' if tx in('PASSADO','NA HORA','CHEGA ANTES','QUENTINHO','VOCÊ') else '#0B0A10')
-                    d.text((W/2,yy+sz*.66),tx,font=ft,fill=col,anchor='mm')
+                    cx=W-40-F(sz).getlength(tx)/2
+                    d.rounded_rectangle((cx-l/2-20,yy,cx+l/2+20,yy+sz*1.32),12,fill='#7A36FF' if tx in('PASSADO','NA HORA','CHEGA ANTES','QUENTINHO','VOCÊ') else '#0B0A10')
+                    d.text((cx,yy+sz*.66),tx,font=ft,fill=col,anchor='mm')
                 yy+=98
     if t>=8.4:
-        k=min(1,(t-8.4)/.15); ft=F(int(52*(1.2-.2*k))); l=ft.getlength('PEÇA O SEU')
-        d.rounded_rectangle((W/2-l/2-34,630,W/2+l/2+34,730),50,fill='#FFD60A'); d.text((W/2,680),'PEÇA O SEU',font=ft,fill='#0B0A10',anchor='mm')
+        k=min(1,(t-8.4)/.15); ft=F(int(40*(1.2-.2*k))); l=ft.getlength('PEÇA O SEU')
+        cx=W-54-F(40).getlength('PEÇA O SEU')/2; d.rounded_rectangle((cx-l/2-34,636,cx+l/2+34,724),44,fill='#FFD60A'); d.text((cx,680),'PEÇA O SEU',font=ft,fill='#0B0A10',anchor='mm')
     r=Image.fromarray(a).resize((W,H),Image.LANCZOS); s=Image.new('RGB',(W*2,H)); s.paste(r,(0,0)); s.paste(e,(W,0)); o.stdin.write(s.tobytes()); i+=1
 o.stdin.close();o.wait();print(i)
