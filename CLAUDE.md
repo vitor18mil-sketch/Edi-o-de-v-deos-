@@ -20,6 +20,7 @@ Responda sempre em português (Brasil).
 
 ## Vídeos prontos e onde estão
 - `apresentacao-vitor/`: vídeo 1 (showreel, aprovado). `video-2-estilos/`: vídeo 2 (5 estilos de animação, personagem com ossos).
+- `video-2-estilos-v2/`: versão nova do vídeo 2 (27 s, sem narração, entregue em 22/12/2026, aguardando aprovação). O Vitor **não gostou dele em vetor**: o vetorial é sem personagem. Sem tatuagem em nenhum estilo. O personagem não anda: usa poses desenhadas, sem deformar.
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
 - Reaproveitar `video-2-estilos/boneco.js` para fazer o personagem andar, correr, pular e acenar.
 - Antes de entregar: olhar quadros em tamanho real (contorno do personagem), conferir LUFS, buracos na trilha, voz igual à original e transcrição do MP4 final.
