@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vitor Antonio, edição e animação</title>
-<meta name="claude:search" content="Site de uma página que vende edição e animação de vídeos curtos para negócios. A pessoa arrasta um comparador entre vídeo cru e editado, troca entre cinco estilos de vídeo num celular, vê preços e monta um pedido com valor e mensagem prontos. Visual roxo e preto, com uma linha do tempo de edição no rodapé que acompanha a rolagem. Portfólio, landing page, orçamento.">
+<meta name="claude:search" content="Site de uma página que vende edição e animação de vídeos curtos para negócios. A pessoa arrasta um comparador entre vídeo cru e editado, assiste a exemplos por tipo de negócio, troca entre cinco estilos de vídeo num celular, vê preços e monta um pedido com valor e mensagem prontos. Visual roxo e preto, com uma linha do tempo de edição no rodapé que acompanha a rolagem. Portfólio, landing page, orçamento.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vídeos animados e edição para negócios, com atendimento online para todo o Brasil. Veja exemplos, preços e monte seu pedido.">
 <meta name="theme-color" content="#7A36FF">
@@ -63,6 +63,14 @@ section,footer{padding:clamp(60px,8vw,112px) max(5vw,20px)}
 #fio::after{content:"‹ ›";position:absolute;top:44%;left:-24px;width:52px;height:52px;border-radius:50%;background:var(--amarelo);color:var(--preto);font:800 24px/48px Arial;text-align:center}
 .tag{position:absolute;top:18px;padding:5px 11px;border-radius:7px;font-size:14px;font-weight:800;background:var(--preto);pointer-events:none}
 .tag.d{right:14px;background:var(--roxo)}.tag.e{left:14px}
+/* exemplos */
+#exemplos{background:var(--roxo)}#exemplos h2{margin-bottom:10px}#exemplos .nota{color:#fff}
+.fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:30px 0 22px}
+.fila figure{margin:0}.fila figcaption{font-weight:800;font-size:20px;margin-top:12px}
+.fila button{display:block;position:relative;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--preto);cursor:pointer;aspect-ratio:9/16}
+.fila video{width:100%;height:100%;object-fit:cover}
+.fila i{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center}
+.fila i svg{width:24px;margin-left:4px;fill:var(--preto)}.fila .toca i{display:none}
 /* estilos */
 #estilos{background:var(--branco);color:var(--preto)}
 .est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);gap:7vw;align-items:center;margin-top:36px}
@@ -144,6 +152,8 @@ footer svg{width:64px}
 #agulha::before{content:"";position:absolute;top:0;left:-6px;border:7.5px solid transparent;border-top:10px solid var(--amarelo)}
 @media(min-width:900px){#linha a{color:var(--suave)}}
 @media(max-width:800px){
+.fila{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px;scrollbar-width:none}
+.fila figure{flex:0 0 68%;scroll-snap-align:start}
 .duo,.est,.ped,.quem{grid-template-columns:minmax(0,1fr);gap:34px}
 #comp,.est .cel{max-width:320px}
 .duo,.est{gap:20px}.duo .txt,.est>div:first-child{display:contents}
@@ -181,22 +191,31 @@ footer svg{width:64px}
 <section id="prova" data-n="A prova">
  <div class="in duo">
   <div class="txt">
-   <h2>O mesmo café. Outro vídeo.</h2>
-   <p class="lead">Arraste a agulha amarela. De um lado, o vídeo cru. Do outro, o mesmo vídeo depois da edição.</p>
+   <h2>A mesma pizza. Outra fome.</h2>
+   <p class="lead">Arraste a agulha amarela. De um lado, as gravações como chegaram. Do outro, as mesmas gravações depois da edição.</p>
    <ul>
-    <li><b>Corte e zoom</b>A imagem muda antes de o olho cansar.</li>
-    <li><b>Cor</b>O café volta a ter cara de café.</li>
-    <li><b>Texto grande</b>Dá para entender com o som desligado.</li>
+    <li><b>Corte na batida</b>Cada troca de imagem cai no tempo da música.</li>
+    <li><b>Cor</b>A massa, o molho e o queijo voltam a dar fome.</li>
+    <li><b>Texto em movimento</b>Dá para entender com o som desligado.</li>
     <li><b>Uma chamada só</b>Quem assistiu sabe o que fazer depois.</li>
    </ul>
-   <p class="nota">Exemplo demonstrativo, não é trabalho de cliente. Imagens de Los Muertos Crew, via Pexels. A versão crua teve a cor apagada e ganhou ruído para simular uma gravação de celular.</p>
+   <p class="nota">Exemplo demonstrativo, não é trabalho de cliente. Gravações do banco de vídeos Mixkit. O lado cru está com a cor original, sem retoque, só com o recorte vertical.</p>
   </div>
   <div class="cel" id="comp">
-   <canvas id="tela" width="540" height="960"></canvas>
+   <canvas id="tela" width="720" height="1280"></canvas>
    <video id="v-comp" src="midia/antes-depois.mp4" muted loop playsinline preload="none" style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none" aria-hidden="true"></video>
    <span class="tag e">Cru</span><span class="tag d">Editado</span><div id="fio"></div>
    <input id="corte" type="range" min="0" max="100" value="33" aria-label="Comparar vídeo cru e editado">
   </div>
+ </div>
+</section>
+
+<section id="exemplos" data-n="Exemplos">
+ <div class="in">
+  <h2>Já pensou no seu negócio assim?</h2>
+  <p class="lead">Toque para assistir com som.</p>
+  <div class="fila" id="fila" tabindex="0" aria-label="Vídeos de exemplo por tipo de negócio"></div>
+  <p class="nota">Vídeos demonstrativos, não são trabalhos de clientes. Gravações do banco Mixkit e trilhas livres do Freesound, editadas por mim.</p>
  </div>
 </section>
 
@@ -318,10 +337,18 @@ $$('.cel').forEach(c=>{const v=c.querySelector('video'),b=document.createElement
  const pinta=()=>{b.innerHTML=v.paused?TOCA:PAUSA;b.setAttribute('aria-label',v.paused?'Tocar vídeo':'Pausar vídeo')};
  v.onplay=v.onpause=pinta;pinta();b.onclick=()=>{v.parou=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()};vis.observe(c)});
 
+/* exemplos: so carregam e tocam quando a pessoa toca, um por vez */
+$('#fila').innerHTML=[['barbearia','Barbearia'],['oficina','Oficina de motos'],['pizzaria','Pizzaria'],['petshop','Pet shop']].map(e=>`<figure><button type="button" id="ex-${e[0]}" aria-label="Tocar o exemplo de ${e[1]}"><video src="midia/ex-${e[0]}.mp4" poster="midia/ex-${e[0]}.jpg" playsinline loop preload="none"></video><i>${TOCA}</i></button><figcaption>${e[1]}</figcaption></figure>`).join('');
+const exs=$$('#fila button'),sai=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)e.target.querySelector('video').pause()}),{threshold:.3});
+exs.forEach(b=>{const v=b.querySelector('video');sai.observe(b);
+ v.onplay=()=>{b.classList.add('toca');exs.forEach(o=>{if(o!==b)o.querySelector('video').pause()})};v.onpause=()=>b.classList.remove('toca');
+ b.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause()});
+$('#fila').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();$('#fila').scrollBy({left:d*280,behavior:calmo?'auto':'smooth'})}};
+
 /* cru x editado: um video so, com os dois lados, desenhado em duas metades */
 const tela=$('#tela'),ctx=tela.getContext('2d'),vc=$('#v-comp'),corte=$('#corte'),capa=new Image;
-const desenha=()=>{const f=vc.readyState>1?vc:capa,x=Math.round(corte.value*5.4);
- if(f===vc||capa.complete&&capa.naturalWidth){if(x)ctx.drawImage(f,0,0,x,960,0,0,x,960);if(x<540)ctx.drawImage(f,540+x,0,540-x,960,x,0,540-x,960)}
+const desenha=()=>{const f=vc.readyState>1?vc:capa,x=Math.round(corte.value*7.2);
+ if(f===vc||capa.complete&&capa.naturalWidth){if(x)ctx.drawImage(f,0,0,x,1280,0,0,x,1280);if(x<720)ctx.drawImage(f,720+x,0,720-x,1280,x,0,720-x,1280)}
  $('#fio').style.left=corte.value+'%'};
 capa.onload=desenha;capa.src='midia/antes-depois.jpg';corte.oninput=desenha;
 const roda=()=>{if(!vc.paused){desenha();requestAnimationFrame(roda)}};vc.addEventListener('playing',roda);vc.addEventListener('seeked',desenha);
