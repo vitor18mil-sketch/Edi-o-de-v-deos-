@@ -86,9 +86,12 @@ section,footer{padding:clamp(60px,8vw,112px) max(5vw,20px)}
 .piloto p{max-width:50ch;margin-top:10px}
 .val{font-weight:800;font-size:clamp(52px,8vw,96px);line-height:1;letter-spacing:-.05em;color:var(--amarelo);white-space:nowrap}
 .val small{font-size:.38em;letter-spacing:0;margin-right:.15em}
+.cred{grid-column:1/-1;background:var(--preto);border-radius:14px;padding:22px 26px}
+.cred strong{display:block;color:var(--amarelo);font-size:clamp(30px,5vw,60px);line-height:1.05;letter-spacing:-.035em}
+.conta{margin:16px 0 0;font-size:15px}.conta div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid #3a3646}.conta dd{margin:0;white-space:nowrap}.conta .tot{font-weight:800}.conta s{font-weight:400}
 .planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.planos div{padding:28px 26px;border-left:1px solid #3a3646}
-.planos div:first-child{border:0;padding-left:0}
+.planos>div{padding:28px 26px;border-left:1px solid #3a3646}
+.planos>div:first-child{border:0;padding-left:0}
 .planos strong{display:block;font-size:36px;letter-spacing:-.03em;margin:8px 0}
 .planos strong small{font-weight:400;font-size:16px;letter-spacing:0}
 .planos .nota{margin-top:10px}
@@ -112,6 +115,7 @@ legend,.rot{font-weight:800;padding:0;margin-bottom:10px;display:block}
 .quem{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:7vw;align-items:center}
 .quem img{border-radius:22px;width:100%}
 .quem .txt{display:grid;gap:20px}
+.prom{list-style:none;margin:0;padding:0}.prom li{padding:13px 0 13px 30px;border-top:1px solid #3a3646;position:relative}.prom li::before{content:"";position:absolute;left:2px;top:19px;border:7px solid transparent;border-left:12px solid var(--amarelo);border-right:0}
 /* faq */
 #duvidas{padding-top:0}
 details{border-top:1px solid #3a3646}details:last-child{border-bottom:1px solid #3a3646}
@@ -147,7 +151,7 @@ footer svg{width:64px}
 #abas{display:flex;flex-wrap:wrap;gap:8px}#abas button,#abas button[aria-pressed=true]{width:auto;min-height:44px;padding:8px 14px;border:2px solid #c9c6d4;border-radius:10px}#abas button[aria-pressed=true]{border-color:var(--roxo)}#abas b{font-size:16px;letter-spacing:0}#abas span{display:none}
 .faixas li{width:88%}.faixas li:nth-child(n){margin-left:0}.faixas li:nth-child(2){margin-left:4%}.faixas li:nth-child(3){margin-left:8%}.faixas li:nth-child(4){margin-left:12%}
 .prazos,.regras,.planos,.piloto{grid-template-columns:minmax(0,1fr)}
-.planos div,.planos div:first-child{padding:24px 0;border:0;border-top:1px solid #3a3646}.planos div:first-child{border:0}
+.planos>div,.planos>div:first-child{padding:24px 0;border:0;border-top:1px solid #3a3646}.planos>div:first-child{border:0}
 .quem img{max-width:340px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -227,11 +231,12 @@ footer svg{width:64px}
  <div class="in">
   <h2>Preço na tela, sem “chama pra saber”.</h2>
   <div class="piloto">
-   <div><h3>Comece pelo piloto: 2 vídeos editados</h3><p>Você manda o material e testa meu trabalho antes de assinar qualquer plano. Se fechar um mensal em até 7 dias, <b>R$150 viram crédito</b> na primeira mensalidade.</p></div>
+   <div><h3>Comece pelo piloto: 2 vídeos editados</h3><p>Você manda o material e testa meu trabalho antes de assinar qualquer plano.</p></div>
    <div class="val"><small>R$</small>297</div>
+   <div class="cred"><strong>R$150 viram crédito</strong><p>Fechou um plano mensal em até 7 dias? Esse valor é descontado da primeira mensalidade.</p></div>
   </div>
   <div class="planos">
-   <div><h3>Essencial</h3><strong>R$697 <small>por mês</small></strong>4 vídeos editados com capas<p class="nota">Avulso, o mesmo sairia R$836.</p></div>
+   <div><h3>Essencial</h3><strong>R$697 <small>por mês</small></strong>4 vídeos editados com capas<dl class="conta"><div><dt>4 vídeos avulsos</dt><dd>R$596</dd></div><div><dt>4 capas avulsas</dt><dd>R$240</dd></div><div><dt>Separado</dt><dd><s>R$836</s></dd></div><div class="tot"><dt>No plano, você economiza</dt><dd>R$139</dd></div></dl></div>
    <div><h3>Crescimento</h3><strong>R$1.197 <small>por mês</small></strong>8 vídeos editados com capas e 2 carrosséis<p class="nota">Avulso, R$1.672 só de vídeos e capas.</p></div>
    <div><h3>Dominante</h3><strong>R$1.897 <small>por mês</small></strong>12 vídeos editados com capas, 4 carrosséis e prioridade<p class="nota">Avulso, R$2.508 só de vídeos e capas.</p></div>
   </div>
@@ -271,8 +276,9 @@ footer svg{width:64px}
   <img src="midia/vitor.jpg" width="800" height="1000" loading="lazy" alt="Vitor Antonio, de óculos e blazer escuro, em frente a telas de edição">
   <div class="txt">
    <h2>Oi, eu sou o Vitor.</h2>
-   <p class="lead">Eu edito e animo vídeos para negócios que precisam aparecer no celular do cliente. Você fala direto comigo, do primeiro oi até o arquivo final.</p>
-   <p class="lead">Estou começando este perfil agora. Por isso, aqui não tem depoimento nem número inventado: tem exemplo identificado como exemplo e um piloto para você julgar o trabalho.</p>
+   <p class="lead">Eu edito e animo vídeos para negócios que precisam aparecer no celular do cliente. Estou começando este perfil agora, então aqui não tem depoimento inventado: tem exemplo identificado como exemplo.</p>
+   <h3>O que eu prometo cumprir</h3>
+   <ul class="prom"><li>O prazo combinado, contado a partir do material completo e da entrada.</li><li>2 rodadas de ajuste, sem cobrar a mais.</li><li>O preço que você viu aqui, sem surpresa no final.</li><li>Conversa direto comigo, do primeiro oi ao arquivo final.</li></ul>
   </div>
  </div>
 </section>
