@@ -3,6 +3,8 @@
 Ferramentas para montar vídeos verticais (9:16) de luxo/lifestyle para TikTok e Instagram,
 com cortes sincronizados à música.
 
+Edições da marca pessoal Vitor Antonio (VA): siga o [`PADRAO-DE-EDICAO.md`](PADRAO-DE-EDICAO.md).
+
 ## Programas
 
 | Arquivo | O que faz |
