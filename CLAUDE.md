@@ -17,3 +17,9 @@ Responda sempre em português (Brasil).
 ## Cuidados
 - Cortes de narração sempre no silêncio entre frases (o `audio.py` da apresentação confere e para se não for).
 - Repositório público: não enviar foto, voz, música, clipes de terceiros nem vídeos prontos.
+
+## Vídeos prontos e onde estão
+- `apresentacao-vitor/`: vídeo 1 (showreel, aprovado). `video-2-estilos/`: vídeo 2 (5 estilos de animação, personagem com ossos).
+- Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
+- Reaproveitar `video-2-estilos/boneco.js` para fazer o personagem andar, correr, pular e acenar.
+- Antes de entregar: olhar quadros em tamanho real (contorno do personagem), conferir LUFS, buracos na trilha, voz igual à original e transcrição do MP4 final.

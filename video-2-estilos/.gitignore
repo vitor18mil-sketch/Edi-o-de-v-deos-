@@ -1,0 +1,7 @@
+# repositório público: a arte do personagem, voz, música e vídeos ficam de fora
+assets/*.png
+assets/bon/*.png
+audio/
+*.mp4
+capa-*.png
+teste.html
