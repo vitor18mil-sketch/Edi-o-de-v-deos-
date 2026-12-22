@@ -67,9 +67,17 @@ put(fx,riser(1.3),32.2,.42);put(fx,boom(2.6,36),33.5,1.15);W(33.5,.5,300,8000,.5
 V=load("audio/narracao-original.mp3").mean(1);V=flt(V,85,"high");V=V+.35*flt(V,3200,"high",1)
 env=np.sqrt(np.convolve(V**2,np.ones(441)/441,"same"))+1e-6;ref=np.percentile(env,85);V*=np.minimum(1,(env/ref)**-.35)
 V=V/np.sqrt((V[env>ref*.3]**2).mean())*.17
-vo=np.zeros((N,2));FR=[(0,2.06,.08),(2.10,4.95,2.02),(4.98,6.24,4.68),(6.27,10.01,5.93),(10.01,15.32,9.94),(15.33,19.38,15.46),(19.37,25.30,20.65),(25.31,26.98,29.1),(26.98,28.3,34.1)]
+vo=np.zeros((N,2))
+# (início, fim, onde toca): cortes SEMPRE no meio de uma pausa real da gravação
+FR=[(0,2.03,.08),(2.03,4.80,1.98),(4.80,6.25,4.62),(6.25,9.85,5.93),(9.85,15.12,9.80),(15.12,19.13,15.26),(19.13,25.12,20.02),(25.12,26.87,28.95),(26.87,28.3,34.0)]
+def nivel(t):a=V[max(0,int((t-.02)*sr)):int((t+.02)*sr)];return 20*np.log10(np.sqrt((a**2).mean())+1e-7)
+quieto=lambda x:x if x in(0,28.3) else float(min(np.arange(x-.12,x+.12,.005),key=nivel))
+FR=[(quieto(a),quieto(b),t+quieto(a)-a) for a,b,t in FR];print('cortes:',[(round(a,2),round(nivel(a)) if a else '-') for a,_,_ in FR])
+for a,b,_ in FR:
+    for x in(a,b):assert x in(0,28.3) or nivel(x)<-50,f"corte em cima da voz: {x}s ({nivel(x):.0f} dB)"
+assert all(FR[n][1]==FR[n+1][0] for n in range(len(FR)-1)) and all(p[2]+p[1]-p[0]<=q[2]+.15 for p,q in zip(FR,FR[1:]))
 act=np.zeros(N)
-for a,b,t in FR:put(vo,fade(np.stack([V[int(a*sr):int(b*sr)]]*2,1),.006,.03),t);act[int((t-.08)*sr):int((t+b-a)*sr)]=1
+for a,b,t in FR:put(vo,fade(np.stack([V[int(a*sr):int(b*sr)]]*2,1),.01,.02),t);act[int((t-.08)*sr):int((t+b-a)*sr)]=1
 ir=np.random.default_rng(1).standard_normal((int(.25*sr),2))*np.exp(-T(.25)*26)[:,None];ir/=np.sqrt((ir**2).sum());vo+=.05*np.stack([fftconvolve(vo[:,c],ir[:,c])[:N] for c in(0,1)],1)
 k=np.ones(int(.16*sr))/int(.16*sr);du=np.convolve(np.convolve(act,k,"same"),k,"same")
 mid=flt(mus,np.array([350,4500]),"band",1)
@@ -82,6 +90,11 @@ def w(f,x):
 w("audio/mix.wav",mix/np.abs(mix).max()*.9)
 v=20*np.log10(np.sqrt((vo[act>0]**2).mean())*1.25);m=20*np.log10(np.sqrt((mus2[act>0]**2).mean())*.95);print("voz acima da musica: %.1f dB"%(v-m))
 import json
-r=subprocess.run(["ffmpeg","-i","audio/mix.wav","-af","loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json","-f","null","-"],capture_output=True,text=True).stderr;j=json.loads(r[r.rindex("{"):r.rindex("}")+1])
-subprocess.run(["ffmpeg","-v","error","-y","-i","audio/mix.wav","-af",f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}","-ar","48000","audio/final.wav"],check=True)
+w("audio/voz.wav",vo/np.abs(vo).max()*.8);w("audio/musica.wav",mus2/np.abs(mus2).max()*.8)
+def lufs(f):
+    r=subprocess.run(["ffmpeg","-nostats","-i",f,"-af","ebur128","-f","null","-"],capture_output=True,text=True).stderr;return float(r[r.rindex("I:")+2:].split()[0])
+g=-14-lufs("audio/mix.wav")
+for _ in range(3):
+    subprocess.run(["ffmpeg","-v","error","-y","-i","audio/mix.wav","-af",f"volume={g}dB,aresample=192000,alimiter=limit=0.76:level=false:attack=4:release=80,aresample=48000","audio/final.wav"],check=True);g+=-14-lufs("audio/final.wav")
+print("ganho",round(g,2))
 print(subprocess.run("ffmpeg -i audio/final.wav -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E 'I:|Peak:|LRA:'",shell=True,capture_output=True,text=True).stdout)
