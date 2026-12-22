@@ -15,7 +15,12 @@ os desenhos nem os cenários dele.
 | Amarelo | `#FFD60A` | Só detalhe: palavra ativa da legenda, contorno e CTA |
 | Branco | `#F5F5F0` | Texto geral |
 
-Logo: VA (arquivo ainda não recebido).
+Logo: usar sempre os arquivos de `identidade/`, sem redesenhar, distorcer ou trocar as cores.
+Sobre fundo escuro, `logo-com-nome-fundo-escuro.png`; sobre claro, `logo-com-nome-fundo-claro.png`.
+
+Títulos: Montserrat ExtraBold ou Black. Tela final: logo, @vitorantonio.edita e "Orçamento na DM".
+
+Exemplo pronto das técnicas: `teste-camadas-va/`.
 
 ## Regras
 
