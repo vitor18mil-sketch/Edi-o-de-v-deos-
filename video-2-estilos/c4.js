@@ -23,8 +23,8 @@ export function c4(t){const g=B.g,u=t-22;bg(P);
  // balão
  const b=spr(u-.55,2.8,8)*(1-pr(u,5.35,5.5));if(b>0)S(()=>{g.translate(214,462);g.scale(b*.84,b*.84);g.rotate(-.05+.02*Math.sin(t*9));g.fillStyle=WH;g.strokeStyle=K;g.lineWidth=11;g.lineJoin='round';g.beginPath();g.ellipse(0,0,176,96,0,.42,PI*2+.12);g.lineTo(252,62);g.closePath();g.fill();g.stroke();gib('CORRE!',-2,36,104,{c:RS,lw:.09,pr3:.03})});
  // ele
- const F=1088,HH=720,X=455;const e=chegada(u,X,F,HH,.36),s=saida(u,X,F,HH),f=t*2*PI*1.9;let po=andar('comic-pop',f,{corre:1,A:.92,K:1.1});po.rel.bE1=.35*Math.cos(f);po.rel.bE2=.2*Math.cos(f);const hit=u>2?Math.exp(-(u-2)*6):0;po.rel.bD1=.07*Math.sin(f)-.1*hit;po.rel.cabeca=.03*Math.sin(f*2);
- const o=e||s;if(o&&(o.no||e))fig('comic-pop',o.h,{x:o.x,y:o.y,pose:po});else{const b=s?s.ag:0;const y=F-Math.abs(Math.sin(f))*26;g.fillStyle='rgba(11,10,16,.9)';g.beginPath();g.ellipse(X,F+4,190,15,0,0,7);g.fill();fig('comic-pop',HH,{x:X,y,pose:po,sx:1+.03*Math.cos(f*2)+.05*b,sy:1-.03*Math.cos(f*2)-.1*b});
+ const F=1088,HH=720,X=455;const e=chegada(u,X,F,HH,.36),s=saida(u,X,F,HH),f=t*2*PI*1.9;let po=andar('comic-pop',f,{corre:1,A:.84,K:1.1});po.rel.bE1=.35*Math.cos(f);po.rel.bE2=.2*Math.cos(f);const hit=u>2?Math.exp(-(u-2)*6):0;po.rel.bD1=.07*Math.sin(f)-.1*hit;po.rel.cabeca=.03*Math.sin(f*2);
+ const o=e||s;if(o&&(o.no||e))fig('comic-pop',o.h,{x:o.x,y:o.y,pose:po});else{const b=s?s.ag:0;const y=F-Math.abs(Math.sin(f))*16;g.fillStyle='rgba(11,10,16,.9)';g.beginPath();g.ellipse(X,F+4,190,15,0,0,7);g.fill();fig('comic-pop',HH,{x:X,y,pose:po,perna:585,suav:.8*pr(u,.36,.7)*(1-pr(u,5.0,5.4)),sx:1+.03*Math.cos(f*2)+.05*b,sy:1-.03*Math.cos(f*2)-.1*b});
   // poeirinha
   for(let i=0;i<5;i++){const q=((u*3+i*.2)%1);g.fillStyle=WH;g.strokeStyle=K;g.lineWidth=5;g.beginPath();g.arc(X-150-q*260-i*8,F-14-q*36,(34-10*rnd(i))*Math.sin(Math.min(1,q+.2)*PI),0,7);g.fill();g.stroke()}}
  // POW na ponta do dedo
