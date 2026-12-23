@@ -81,8 +81,8 @@ Vídeo vertical, celular parado, luz no rosto, pessoa longe da parede. Mãos vis
 | Nicho | Fonte das frases | Por quê |
 |---|---|---|
 | Estética automotiva | Archivo Expanded Bold | larga e polida, como emblema de carro |
-| Oficina mecânica (proposta) | Saira Extra Condensed Bold | alta e firme, como placa de oficina |
-| Salão / mechas (proposta) | Cormorant Garamond | fina e elegante, como revista de beleza |
+| Oficina mecânica | Saira Extra Condensed Bold | alta e firme, como placa de oficina |
+| Salão / mechas | Cormorant Garamond | fina e elegante, como revista de beleza |
 
 - A fonte muda com o nicho; a marca VA não. Assinatura, @ e selo sempre em Montserrat.
 - Cor: preto profundo, pele natural, luz fria puxada para o violeta. Cada nicho pode ter seu tom principal.
