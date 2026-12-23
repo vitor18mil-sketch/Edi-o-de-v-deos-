@@ -101,7 +101,7 @@ async function quadro(f){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.filter='n
   for(const[a,d]of[[0,54],[1.05,56],[2.1,58]])traco([...Array(8)].map((_,i)=>[110+Math.cos(a)*mix(-44,44,i/7),1010+Math.sin(a)*mix(-44,44,i/7)]),rampa(t,d,d+4),AM,12,sd);
   if(t>56)estrela(620,960,brilhoAte(t,56,26)*230);x.font='600 23px J';x.textAlign='left';x.fillStyle='#4a4554';x.fillText('efeito simulado na edição',560,259)}
  else final(f);
- if(f>=225&&f<315||f<90){px.filter='brightness(.72) contrast(1.7) blur(9px)';px.drawImage(c,0,0,270,480);x.globalCompositeOperation='lighter';x.globalAlpha=.16;x.drawImage(peq,0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+ if(f>=225&&f<315||f<74){px.filter='brightness(.72) contrast(1.7) blur(9px)';px.drawImage(c,0,0,270,480);x.globalCompositeOperation='lighter';x.globalAlpha=.16;x.drawImage(peq,0,0,W,H);x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  for(const k of CORTES){const d=f-k,g=k>315&&k<375;if(d>=(g?0:-3)&&d<(g?2:4)){const s=d<0?(d+4)*.05:(4-d)*(g?.02:.05);tx.globalCompositeOperation='source-over';tx.globalAlpha=1;tx.drawImage(c,0,0);for(let i=1;i<=6;i++){const e=1+s*i/2;x.globalAlpha=1/(i+1);x.drawImage(tmp,540-540*e,860-860*e,W*e,H*e)}x.globalAlpha=1;if(d>=0&&!g){x.fillStyle=`rgba(230,220,255,${.4-.12*d})`;x.fillRect(0,0,W,H)}}}
  if(f<465)selo()}
 window.jpg=async f=>{await quadro(f);return c.toDataURL('image/jpeg',.96).split(',')[1]};window.pronto=true;
