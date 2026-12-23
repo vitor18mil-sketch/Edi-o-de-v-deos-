@@ -28,7 +28,7 @@ Responda sempre em português (Brasil).
 - `portfolio/`: pacote de portfólio, 3 nichos (estética automotiva, oficina, salão) × 4 peças (animado, real editado, carrossel, comercial narrado). Uma peça por vez, só avança com o ok do Vitor. Marcas fictícias, com "projeto demonstrativo • marca fictícia" legível o tempo todo.
   - `1b-garagem-espelho-3d/`: estética animado, 22 s, todo em 3D no Blender (entregue em 23/12/2026; ele mandou continuar). O Vitor **não quer o carrossel**.
   - `1a-metade-do-capo/`: estética real editado, 21 s, clipes do Pexels e fita roxa (**aprovado** em 23/12/2026). Antes e depois simulado, com aviso na tela.
-  - Próximo nicho: oficina (ele pediu para ir direto em 23/12/2026; o comercial narrado da estética ficou para trás, confirmar com ele se ainda quer).
+  - Ordem atual (23/12/2026): 2B oficina animado (em produção) → 1C comercial narrado da estética (ele quer, só o carrossel saiu) → 2A oficina real → 2C oficina narrado → salão. Carrossel fora em todos os nichos, salvo se ele pedir.
   - O Vitor exige nível profissional: nada chapado ou básico, referências para tudo e um agente inspetor revisando o vídeo antes da entrega.
 - **Lanchonete:** seguir o estilo de `referencias/lanchonete-motion.md` (referência que o Vitor pediu em 23/12/2026).
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
