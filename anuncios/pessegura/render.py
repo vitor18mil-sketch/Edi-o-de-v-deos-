@@ -92,13 +92,67 @@ def real(d,i,cx,cy,w):
         f=f.astype(np.float32)
     else: f=f.astype(np.float32)*np.float32([1.0,1.04,1.08])
     return f
+BG=cv2.imread('bg.png').astype(np.float32);BGb=cv2.GaussianBlur(BG,(0,0),40)
+PCH=cv2.imread('peach.png',-1).astype(np.float32);PCH[...,:3]*=PCH[...,3:]/255
+@lru_cache(12)
+def mraw(d,j): return cv2.imread(f'm{d}/{j:04d}.png',0)
+def matte(d,j,lo,hi):
+    j=min(max(j,lo),hi);m=mraw(d,j).astype(np.float32)/255
+    q=[mraw(d,k).astype(np.float32)/255 for k in range(max(lo,j-6),min(hi,j+6)+1,2)]
+    med=np.median(np.stack(q),0);m=.35*m+.65*med       # estabiliza a borda no tempo
+    m=np.clip((m-.30)/.50,0,1)
+    h,w=m.shape;b=(m>.5).astype(np.uint8)                # fecha furos (tampa/pêssego dourado)
+    k=max(9,w//24)|1;bb=cv2.morphologyEx(cv2.copyMakeBorder(b,k,k,k,k,cv2.BORDER_REPLICATE),cv2.MORPH_CLOSE,np.ones((k,3),np.uint8))[k:-k,k:-k]
+    c,hh=cv2.findContours(bb,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);f=np.zeros_like(bb)
+    c=[x for x in c if cv2.contourArea(x)>w*h*.01];cv2.drawContours(f,c,-1,1,-1)
+    return np.maximum(m*f,cv2.GaussianBlur(cv2.erode(f,np.ones((5,5),np.uint8)).astype(np.float32),(0,0),1.2))
+def comp(d,i,cx,cy,w,lo,hi,hor,bx,bz=1.,peach=None):
+    n={'A':359,'B':448}[d];j=int(np.floor(i));fr=i-j;rd=lambda j:cv2.imread(f'{d}/{min(max(j,1),n):04d}.jpg')
+    im=rd(j);m=matte(d,j,lo,hi)
+    if fr>.05: im=cv2.addWeighted(im,1-fr,rd(j+1),fr,0);m=m*(1-fr)+matte(d,j+1,lo,hi)*fr
+    h0,w0=im.shape[:2];ww=w*w0;h=ww*16/9;big=w>1
+    if big: cx*=w0;cy*=h0
+    else: cx=min(max(cx*w0,ww/2),w0-ww/2);cy=min(max(cy*h0,h/2),h0-h/2)
+    s=W/ww;A=np.float32([[s,0,W/2-s*cx],[0,s,H/2-s*cy]])
+    f=cv2.warpAffine(im,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    a=np.clip(cv2.warpAffine(m,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_CONSTANT if big else cv2.BORDER_REPLICATE),0,1)
+    f=cv2.addWeighted(f,1.6,cv2.GaussianBlur(f,(0,0),s*1.1),-.6,0);f=cv2.LUT(f,lut).astype(np.float32)
+    # fundo: horizonte da mesa em y=hor
+    BM=np.float32([[bz,0,W/2-bz*bx],[0,bz,hor-bz*1235]])
+    bg=cv2.warpAffine(BG,BM,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);bb=cv2.warpAffine(BGb,BM,(W,H),borderMode=cv2.BORDER_REPLICATE)
+    # frasco: líquido mais luminoso, tampa recebe a cor do ambiente
+    b_,g_,r_=f[...,0],f[...,1],f[...,2];mx=f.max(2);sat=(mx-f.min(2))/np.maximum(mx,1)
+    liq=np.clip((sat-.42)/.2,0,1);dk=np.clip((185-r_)/130,0,1)*liq;dk=cv2.GaussianBlur(dk,(0,0),5)[...,None]
+    f=f*(1+dk*np.float32([.05,.42,.62]))+dk*np.float32([0,6,18])
+    lq=cv2.GaussianBlur(liq,(0,0),3)[...,None];f=f*(1-lq)+lq*(255*np.power(np.clip(f/255,0,1),np.float32([1.35,1.14,.98])))*np.float32([.92,1.03,1.03])
+    cap=cv2.GaussianBlur(np.clip((.30-sat)/.14,0,1)*np.clip((225-mx)/60,0,1),(0,0),4)[...,None]
+    f=f*(1-.50*cap)+bb*.50*cap*1.12
+    f=np.minimum(f,255)
+    # contorno inferior -> reflexo e sombra
+    rows=(a>.5);has=rows.any(0);bot=np.where(has,H-1-np.argmax(rows[::-1],0),-400).astype(np.float32)
+    ok=bot<H-3;bs=cv2.GaussianBlur(bot[None],(0,0),2.5)[0];bs=np.where(has,np.minimum(bs,bot),-400)
+    dy=yy-bs[None];my=(bs[None]-dy).astype(np.float32)
+    rf=cv2.remap(f,xx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);ra=cv2.remap(a,xx,my,cv2.INTER_LINEAR,borderValue=0)
+    ra=ra*(dy>-2)*np.exp(-np.clip(dy,0,None)/120)*.42*(ok&has)[None]
+    P_=cv2.GaussianBlur(np.dstack([rf*ra[...,None],ra]),(0,0),7)
+    base=((dy<6)&(dy>-34)&has[None]&ok[None]).astype(np.float32)
+    sh=np.clip(.62*cv2.GaussianBlur(base,(0,0),9)+1.0*cv2.GaussianBlur(base,(0,0),42),0,.72)[...,None]
+    o=bg*(1-P_[...,3:])+P_[...,:3];o=o*(1-sh*np.float32([.95,.88,.78]))
+    al=cv2.GaussianBlur(a,(0,0),.8)[...,None];wr=np.clip(1-cv2.GaussianBlur(a,(0,0),9)[...,None],0,1)*.45
+    f=f*(1-wr)+bb*1.08*wr
+    o=o*(1-al)+f*al
+    if peach is not None:
+        x0,y0,sc=peach;M_=np.float32([[sc,0,x0],[0,sc,y0]])
+        s_=np.exp(-((xx-(x0+165*sc))/(170*sc))**2-((yy-(y0+318*sc))/(24*sc))**2)*.5;o*=1-s_[...,None]*np.float32([.95,.88,.78])
+        p=cv2.warpAffine(PCH,M_,(W,H),flags=cv2.INTER_LINEAR);p=cv2.GaussianBlur(p,(0,0),2.2);o=o*(1-p[...,3:]/255)+p[...,:3]
+    return o
 def relight(f,cx,cy,rx,ry,k=.62):
     d=np.sqrt(((xx-cx)/rx)**2+((yy-cy)/ry)**2);m=np.clip((d-.75)/.7,0,1)[...,None];m=m*m*(3-2*m)
     lum=f.mean(2,keepdims=True)
     tint=np.float32([92,130,190])*(.28+lum/255*.75)
     return f*(1-m*k)+tint*m*k
 def grad(f,y0,y1,k,top=False):
-    g=np.clip((yy-y0)/(y1-y0),0,1);g=(1-g if top else g);g=(g*g*(3-2*g)*k)[...,None];f*=1-g;f+=np.float32([12,30,66])*g
+    g=np.clip((yy-y0)/(y1-y0),0,1);g=(1-g if top else g);g=(g*g*(3-2*g)*k)[...,None];f*=1-g;f+=np.float32([16,40,92])*g
 rng=np.random.default_rng(5)
 def cloud(seed):
     r=np.random.default_rng(seed);o=np.zeros((480,480),np.float32)
@@ -138,10 +192,10 @@ def price(f,t,t0,y,sc=1,al=1):
 def scene(k,t):
     u=t/2.4
     if k==0:
-        f=real('B',18+t*42,.545+.01*u,.62,.82-.08*ss(u));f=relight(f,540,860,500,1150,.82)
-        grad(f,1080,1600,.74);mist(f,t+3,.35)
-        line(f,'“Que cheiro bom','G',116,0,CR,1290,t,-.9,out=2.2)
-        line(f,'é esse?”','G',116,0,CR,1420,t,-.6,out=2.2)
+        f=comp('B',4+t*14,.545+.01*u,.62,.82-.08*ss(u),1,40,1050-25*u,585+12*u,1.0+.02*u,(796,1330,1.0+.03*u))
+        grad(f,1080,1560,.46);mist(f,t+3,.35)
+        line(f,'“Que cheiro bom','G',116,0,CR,1290,t,-.9,out=2.2,sh=200)
+        line(f,'é esse?”','G',116,0,CR,1420,t,-.6,out=2.2,sh=200)
     elif k==1:
         f=heroF(*cam(W/2,H/2+20*(1-u),1.10-.055*eo(u*1.1)),-9+16*u,sweep=-.1+1.0*ss((t-.5)/1.6))
         mist(f,t,.8,1)
@@ -157,20 +211,20 @@ def scene(k,t):
         line(f,'Pêssego maduro,','G',118,0,CR,330,t,.0)
         line(f,'suculento','S',190,0,CR,440,t,.5,wipe=True)
     elif k==3:
-        f=real('B',262-172*ss(t/2.15),.56,.62,.86-.05*u);f=relight(f,560,860,480,1150,.82)
-        grad(f,1080,1600,.76);mist(f,t+11,.3)
-        line(f,'Floral frutado com','G',100,0,CR,1300,t,.1)
-        line(f,'toque aveludado','S',160,0,CR,1395,t,.5,wipe=True)
+        f=comp('B',262-172*ss(t/2.15),.555,.66,.725-.035*u,84,267,960-20*u,600-12*u,1.12+.02*u,(800,1330,1.05+.02*u))
+        grad(f,1080,1560,.46);mist(f,t+11,.3)
+        line(f,'Floral frutado com','G',100,0,CR,1300,t,.1,sh=200)
+        line(f,'toque aveludado','S',160,0,CR,1395,t,.5,wipe=True,sh=200)
     elif k==4:
-        q=ss(t/1.5);f=real('B',78+t*14,.555,.27+.47*q,.60);f=relight(f,560,960,560,1200,.7)
-        grad(f,200,760,.8*ss((t-.6)/.5),True);mist(f,t+15,.5)
+        q=ss(t/1.5);f=comp('B',2+t*13,.555,.30+.44*q,.60,1,40,2050-1000*q,650,1.12)
+        grad(f,200,760,.62*ss((t-.6)/.5),True);mist(f,t+15,.5)
         line(f,'200 ml','G',150,0,CR,290,t,.95)
         line(f,'perfeito para depois do banho','M',46,600,CR,475,t,1.1)
     elif k==5:
-        f=real('A',122+t*48,.47,.60,.93-.03*u);f=relight(f,500,900,540,1150,.92)
-        grad(f,1080,1600,.80);mist(f,t+19,.3)
-        line(f,'E tem só','G',100,0,CR,1335,t,.05)
-        line(f,'2 unidades','G',150,0,PE,1430,t,.3)
+        f=comp('A',240+t*36,.505,.366+.003*u,1.26-.03*u,112,343,1090,560+26*u,1.0+.015*u)
+        grad(f,120,560,.40,True);mist(f,t+19,.3)
+        line(f,'E tem só','G',88,0,CR,120,t,.05,sh=200)
+        line(f,'2 unidades','G',146,0,CR,205,t,.3,sh=200)
     else:
         T=t; f=heroF(*cam(W/2,H/2,1.045+.03*ss(T/7.2)),7-14*T/7.2,sweep=(-.1+1.0*ss((T-.3)/1.7)) if T<3 else -.1+1.0*ss((T-4.9)/1.7))
         grad(f,150,620,.34,True);mist(f,T+23,.7,.55)

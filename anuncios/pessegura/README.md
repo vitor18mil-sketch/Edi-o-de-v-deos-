@@ -9,3 +9,9 @@ Créditos: música Mixkit 105 e vídeo Mixkit 3861 (licença gratuita); sons Fre
 536407 (spray), 701104 e 802465 (whoosh), 879797 e 880768 (brilho).
 Fontes: Gilda Display, Sacramento, Montserrat (Google Fonts).
 Mídias do cliente e vídeos finais não são versionados.
+
+## v2: fundo trocado
+Ordem: `preparar_arte.py` → `cenario.py` (gera `bg.png` e `peach.png` a partir da arte) →
+`recortar_frascos.py 0..3` (4 processos; gera `mA/` e `mB/`) → `render.py`.
+Recorte com o modelo ISNet (`mod/isn.onnx`, `isnet-general-use.onnx` dos releases do rembg) via `onnxruntime`.
+`comp()` em `render.py` junta cenário, sombra de contato, reflexo e frascos reais.
