@@ -18,7 +18,7 @@ Responda sempre em português (Brasil).
 - **Sem cidade nos vídeos** (nada de Curitiba ou São José dos Pinhais): usar "Atendo online • todo o Brasil". Falar "negócio", não "comércio local".
 - **Sem preço no vídeo dos 5 estilos**, nem fictício. Não citar R$ 297: o Vitor não aprovou.
 - Zona segura do Reels: texto importante entre y 220 e 1500; botões longe da borda direita.
-- Música do ElevenLabs (plano Creator): só post normal. Para anúncio pago ou vídeo de cliente, usar outra trilha.
+- Música do ElevenLabs (plano Creator, termo de 09/10/2026 lido na fonte em 23/12/2026): pode em post e em anúncio pago na internet, sem crédito; não pode em TV, rádio e cinema. Plano "só para uso individual": para vídeo entregue a cliente o termo não é claro, usar outra trilha ou confirmar com o ElevenLabs.
 - Cortes de narração sempre no silêncio entre frases (o `audio.py` da apresentação confere e para se não for).
 - Repositório público: não enviar foto, voz, música, clipes de terceiros nem vídeos prontos.
 
@@ -30,11 +30,11 @@ Responda sempre em português (Brasil).
   - `1a-metade-do-capo/`: estética real editado, 21 s, clipes do Pexels e fita roxa (**aprovado** em 23/12/2026). Antes e depois simulado, com aviso na tela.
   - `2b-freio-explodido/`: oficina animado, 17 s, freio desmontando em 3D, marca fictícia Oficina Ponto Certo (**aprovado** em 23/12/2026).
   - `2ac-oficina-real-e-narrado/`: oficina real (22 s) e comercial narrado (30 s, voz 2 "Lucas", escolhida pelo Vitor), feitos com urgência em 23/12/2026 para um cliente de oficina (**aprovados** em 23/12/2026). O 1C da estética ficou pausado e volta depois deles.
-  - `1c-comercial-narrado-estetica/`: comercial narrado da estética, 37 s, voz "Moretti" (entregue em 23/12/2026, aguardando ok).
+  - `1c-comercial-narrado-estetica/`: comercial narrado da estética, 37 s, voz "Moretti" (entregue em 23/12/2026, aguardando ok). 37 s serve de comercial completo; para prospecção fria, usar os de 21 e 22 s. Versão de WhatsApp: mirar ~5 MB.
   - Ordem atual (23/12/2026): salão animado (em produção: cabelo 3D de costas, sem personagem em vetor) → salão real → salão narrado (oferecer vozes antes). Oficina completa. Carrossel fora em todos os nichos, salvo se ele pedir.
   - O Vitor exige nível profissional: nada chapado ou básico, referências para tudo e um agente inspetor revisando o vídeo antes da entrega.
 - **Efeitos sonoros (o Vitor reclamou em 23/12/2026: "amador", "sons estranhos"):** nunca sintetizar efeito por código. Usar gravação real ou ElevenLabs (`ferramentas-som/gerar_efeitos.py`), gerar 4 opções de cada, escolher com `ferramentas-som/ouvir.py` (CLAP) e pôr o pico no quadro exato do impacto. Poucos efeitos, só onde algo acontece na tela. Conferir o equilíbrio acima de 300 Hz (celular).
-  - Som da estética (1A e 1B) refeito e **aprovado** em 23/12/2026: seguir esse padrão de som nos próximos. Mixagem em `ferramentas-som/mesa.py`: texturas niveladas contra a música, impacto no tempo exato. Música do ElevenLabs: não serve para anúncio pago.
+  - Som da estética (1A e 1B) refeito e **aprovado** em 23/12/2026: seguir esse padrão de som nos próximos. Mixagem em `ferramentas-som/mesa.py`: texturas niveladas contra a música, impacto no tempo exato. Regra da música: ver Cuidados.
 - Antes de entregar, um agente avalia o vídeo como **cliente do nicho decidindo se paga** (pedido dele em 23/12/2026).
 - **Lanchonete:** seguir o estilo de `referencias/lanchonete-motion.md` (referência que o Vitor pediu em 23/12/2026).
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
