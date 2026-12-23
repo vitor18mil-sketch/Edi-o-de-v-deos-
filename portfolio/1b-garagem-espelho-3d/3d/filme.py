@@ -1,12 +1,36 @@
 import sys,os,time,math,random;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import dentro as D;from dentro import *;import anim as A
+from mathutils import Euler
+def arc(x):return sqrt(max(0,3.85**2-x*x))
+def ylA(x,z):
+    r=np.maximum(3.85,np.hypot(x,z));y=-1.02-.24*np.exp(-((r-3.9)/1.55)**2);y=y+.055*np.maximum(0,z-1.5)**1.75
+    return y-.075*np.exp(-((z-3.15-.035*x)/.45)**2)*smoothA((r-3.9)/2.6)
+def ybA(x,z):
+    c=math.cos(radians(14));X=np.clip(np.abs(x/2.3),0,1);Y=np.clip((z-3.2)/c/3.1,-1,1);b=np.clip(1-X**6-np.abs(Y)**(6*3.1/2.3),0,1)**.45
+    d=.42*b+.46*np.exp(-((X-.80)/.15)**2)*(1-.35*np.clip(Y,0,1)**3)*b+.085*(X<.6);return .75+(z-3.2)*math.tan(radians(14))-d/c
+_B={}
+_R={}
+def risco(X,H):# riscos finos deixados pela luva (-1..1)
+    if 'r' not in _R:
+        from scipy.ndimage import gaussian_filter
+        q=np.random.default_rng(11).random(X.shape);a=gaussian_filter(q,(3,46));a=(a-a.mean())/a.std();c=gaussian_filter(q[::-1],(22,34));c=(c-c.mean())/c.std();_R['r']=np.clip(.32*a+.30*c,-1,1)
+    return _R['r']
+def molda(P,x,z,ry,rz,esc,sup,folga=.07):# pano acompanha a superfície
+    R=np.array(Euler((0,ry,rz)).to_matrix());P.location=P.rotation_euler=(0,0,0);P.scale=(1,1,1)
+    for o in P.children:
+        a=o.data.position_data if o.type=='CURVES' else o.data.vertices;c='vector' if o.type=='CURVES' else 'co';ch=(o.type,o.name,len(a))
+        if ch not in _B:q=np.empty(len(a)*3,np.float32);a.foreach_get(c,q);_B[ch]=q.reshape(-1,3)
+        l=_B[ch]*esc;q=l@R.T;X,Z=q[:,0]+x,q[:,2]+z
+        y=np.min([sup(X+i,Z+j) for i in(-.1,0,.1) for j in(-.1,0,.1)],0)-folga+.35*l[:,1]
+        a.foreach_set(c,np.stack([X,y,Z],-1).astype(np.float32).ravel());o.data.update_tag()
+        if o.type=='MESH':o.data.update()
 FPS=30
 # cena: (inicio, fim)
 CENAS=dict(A=(0,2.0),B=(2.0,3.5),C=(3.5,4.5),D=(4.5,6.0),E=(6.0,7.5),F=(7.5,9.0),G=(9.0,10.5),H=(10.5,12.0),I=(12.0,13.25),J=(13.25,14.5),K=(14.5,15.5),L=(15.5,16.5),L2=(16.5,17.25),M=(17.25,19.0),N=(19.0,22.0))
 VELHO=dict(A=(0,2.0),C=(2.0,3.2),D=(3.2,4.98),L=(5.0,6.58),L2=(6.6,7.75),M=(8.0,9.97),N=(10.0,13.0))
 def acha(t):return next(k for k,(a,b) in CENAS.items() if a<=t<b)
 def fora_():
-    MASC.update(x0=-7.,x1=7.,z0=-3.6,z1=6.4);D._Z=None;Q.IM.clear();M=A.montar();P,M['dob']=pincel(1.0);M['pin']=P;M['luva']=luva();M['toa']=toalha();return M
+    MASC.update(x0=-7.,x1=7.,z0=-3.6,z1=6.4);D._Z=None;Q.IM.clear();M=A.montar();P,M['dob']=pincel(1.0);M['pin']=P;M['luva']=luva();M['toa']=toalha();q=bpy.data.materials['toalha_f'].node_tree.nodes['Principled BSDF'];q.inputs['Base Color'].default_value=(.60,.40,.82,1);return M
 def some(P,s):
     for o in [P]+list(P.children_recursive):o.hide_render=s
 def chega(p,al,h,rx,rz=0):# apoia peça felpuda na lataria (face -y local para fora)
@@ -23,18 +47,18 @@ def fora(M,k,t,cam):
         me=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(me)
     M['agua']=[]
     if k=='B':# pincel gira em volta do aro
-        n=int(u*70);pt=[cB(i/70) for i in range(n+1)];grava(R=traco(pt,.40),G=.95*traco(pt[max(0,0):],.47,.2,.5));x,z=cB(u);x2,z2=cB(u+.01);dx,dz=x2-x,z2-z;q=max(1e-6,sqrt(dx*dx+dz*dz));P=M['pin'];some(P,False);P.location=(x,-1.16+.04*sin(u*90),z);P.rotation_euler=(radians(52),radians(14*sin(u*46)),radians(-34 if x<.6 else 28));M['dob'](-.30*dx/q,.0,.16)
+        n=int(u*70);pt=[cB(i/70) for i in range(n+1)];grava(R=traco(pt,.40),G=.95*traco(pt[max(0,0):],.47,.2,.5));x,z=cB(u);x2,z2=cB(u+.01);dx,dz=x2-x,z2-z;q=max(1e-6,sqrt(dx*dx+dz*dz));P=M['pin'];some(P,False);P.location=(x,-1.16+.04*sin(u*90),z);P.rotation_euler=(radians(52),radians(14*sin(u*46)),radians(lerp(-34,28,smooth((x+1.0)/2.4))));M['dob'](-.30*dx/q,.0,.16)
         return mix((-3.6,-10.2,2.2),(-2.8,-9.5,1.8),u),(.15,-1,.35),58,1.5,(x,-1.1,z)
     for m in bpy.data.materials:
         if m.use_nodes and 'MOLH' in m.node_tree.nodes:m.node_tree.nodes['MOLH'].outputs[0].default_value=1.
     if k=='E':
-        n=int(u*70);pt=[cE(i/70) for i in range(n+1)];grava(G=.95*traco(pt,.95,.3,.8));x,z=cE(u);x2,_=cE(u+.01);P=M['luva'];some(P,False);P.location=(x,yl(x,z)-.42,z);P.rotation_euler=(radians(-4)-.05*max(0,z-2.5),0,.16*(1 if x2>x else -1)+.05*sin(u*40));P.scale=(1,.8+.05*sin(u*31),1)
+        n=int(u*70);pt=[cE(i/70) for i in range(n+1)];X,H,_=grade();grava(G=(.88+.34*risco(X,H))*traco(pt,.95,.35,.8)*(np.hypot(X,H)>3.86));x,z=cE(u);x2,_=cE(u+.01);s=math.tanh((x2-x)/.10);P=M['luva'];some(P,False);P.location=(x,yl(x,z)-.42,z);P.rotation_euler=(radians(-4)-.05*max(0,z-2.5),0,.16*s+.05*sin(u*40));P.scale=(1,.8+.05*sin(u*31),1)
         return mix((-7.6,-8.6,3.0),(-6.6,-8.2,2.8),u),(-2.6,-1.2,3.0),46,1.5,(x,-1.6,z)
-    n=int(u*70);pt=[cF(i/70) for i in range(n+1)];pt=[(x,z+d) for x,z in pt for d in(-.5,0,.5)];grava(B=traco(pt,.62,.15,.2));x,z=cF(u);x2,_=cF(u+.01);P=M['toa'];some(P,False);P.location=(x,yl(x,z)-.17,z);P.rotation_euler=(radians(-5)-.05*max(0,z-2.5),radians(8),.12*(1 if x2>x else -1))
+    n=int(u*70);pt=[cF(i/70) for i in range(n+1)];pt=[(x,z+d) for x,z in pt for d in(-.5,0,.5)];grava(B=traco(pt,.62,.15,.2));x,z=cF(u);x2,_=cF(u+.01);s=math.tanh((x2-x)/.10);P=M['toa'];some(P,False);molda(P,x,z,radians(8),.12*s,1.,ylA,.10)
     return mix((-6.2,-9.4,2.6),(-6.9,-8.9,2.9),u),(-2.3,-1.2,3.1),46,1.5,(x,-1.5,z)
 def cB(u):a=radians(205)-u*2*pi*1.02;r=2.36+.16*sin(u*2*pi*7);return r*cos(a),r*sin(a)
-def cE(u):q=u*3.05;f=q%1;s=io(f);x=lerp(-5.0,-.2,s if int(q)%2==0 else 1-s);return x,4.95-.62*q*1.02+.16*sin(u*30)
-def cF(u):q=u*2.05;f=q%1;s=io(f);x=lerp(-5.4,1.2,s if int(q)%2==0 else 1-s);return x,4.55-1.05*(int(q)+io((f-.8)/.2))
+def cE(u):q=u*3.05;f=q%1;s=io(f);x=lerp(-5.0,-.2,s if int(q)%2==0 else 1-s);return x,max(4.95-.62*q*1.02+.16*sin(u*30),arc(x)+.9)
+def cF(u):q=u*2.05;f=q%1;s=io(f);x=lerp(-5.4,1.2,s if int(q)%2==0 else 1-s);return x,max(4.55-1.05*(int(q)+io((f-.8)/.2)),arc(x)+.85)
 _h={}
 def yl(x,z):
     r=max(3.85,sqrt(x*x+z*z));y=-1.02-.24*math.exp(-((r-3.9)/1.55)**2);y+=.055*max(0,z-1.5)**1.75;y-=.075*math.exp(-((z-3.15-.035*x)/.45)**2)*smooth((r-3.9)/2.6);return y
@@ -49,7 +73,7 @@ def dentro_(k):
     M['P'],M['dob']=pincel(.60);M['toa']=toalha();M['toa'].scale=(.62,.62,.62);return M
 def yb(z):return .75-.0+(z-3.2)*math.tan(radians(14))-.47   # superfície do encosto
 def cI(u):return -.95+1.75*u+.36*cos(u*2*pi*4.2),4.30-.35*u+.34*sin(u*2*pi*4.2)
-def cJ(u):q=u*2.02;f=q%1;s=io(f);return lerp(-1.5,1.35,s if int(q)%2==0 else 1-s),4.55-.95*(int(q)+io((f-.8)/.2))
+def cJ(u):q=u*2.02;f=q%1;s=io(f);return lerp(-1.1,1.1,s if int(q)%2==0 else 1-s),4.55-.95*(int(q)+io((f-.8)/.2))
 def dentro(M,k,t):
     a,b=CENAS[k];u=(t-a)/(b-a)
     if k=='G':
@@ -62,7 +86,7 @@ def dentro(M,k,t):
             ps.append(((x,y,z),e))
         motas(ps,0,0,0,(.42,.27,.14));return mix((-1.5,y0*.7-3.5,3.3),(-1.1,y0*.7-3.0,3.0),u),(.42,y0*.85+.25,.2),44,1.6,(.45,y0-.1,.15)
     if k=='H':
-        c=lambda v:(-2.55+1.75*sin(v*2*pi*1.6-1.2),.78*cos(v*2*pi*.8+.2)+.05*sin(v*50));n=int(u*80);pt=[c(i/80) for i in range(n+1)];grava(R=traco(pt,.42,.25,.5));x,z=c(u);x2,z2=c(u+.01);P=M['P'];P.location=(x,-.10,z);s=1 if x2>x else -1;P.rotation_euler=(radians(64),radians(-14*s),radians(-18));M['dob'](-.32*s,0,.12);ps=[]
+        c=lambda v:(-2.35+1.45*sin(v*2*pi*1.6-1.2),.78*cos(v*2*pi*.8+.2)+.05*sin(v*50));n=int(u*80);pt=[c(i/80) for i in range(n+1)];grava(R=traco(pt,.50,.25,.3));x,z=c(u);x2,z2=c(u+.01);P=M['P'];P.location=(x,-.10,z);s=math.tanh((x2-x)/.05);P.rotation_euler=(radians(64),radians(-14*s),radians(-18));M['dob'](-.32*s,0,.12);ps=[]
         for i in range(900):
             r=random.Random(i);t0=r.random();q=(u-t0)*(b-a)
             if q<0 or q>.9:continue
@@ -73,7 +97,7 @@ def dentro(M,k,t):
     if k=='I':
         n=int(u*90);pt=[cI(i/90) for i in range(n+1)];grava(R=.8*traco(pt,.24),G=.95*traco(pt,.34,.2,.35));x,z=cI(u);x2,z2=cI(u+.008);dx,dz=x2-x,z2-z;q=max(1e-6,sqrt(dx*dx+dz*dz));P=M['P'];some(P,False);P.location=(x,yb(z)-.02,z);P.rotation_euler=(radians(58),radians(14),radians(-20));M['dob'](-.3*dx/q,0,.15);return mix((-2.6,-5.0,4.7),(-2.2,-4.6,4.5),u),(-.1,.2,3.95),50,1.6,(x,yb(z),z)
     if k=='J':
-        n=int(u*80);pt=[cJ(i/80) for i in range(n+1)];pt=[(x,z+d) for x,z in pt for d in(-.33,0,.33)];R=traco(pt,.52,.12,.12);an=[cI(i/90) for i in range(91)];grava(R=np.maximum(R,.8*traco(an,.24)),G=.95*traco(an,.34,.2,.35)*(1-R));x,z=cJ(u);x2,_=cJ(u+.01);P=M['toa'];some(P,False);P.location=(x,yb(z)-.12,z);P.rotation_euler=(radians(-14),radians(6),.10*(1 if x2>x else -1));return mix((-1.9,-5.4,4.4),(-2.6,-5.2,4.6),u),(-.05,.2,3.9),50,1.6,(x,yb(z),z)
+        n=int(u*80);pt=[cJ(i/80) for i in range(n+1)];pt=[(x,z+d) for x,z in pt for d in(-.33,0,.33)];R=traco(pt,.60,.12,.12);an=[cI(i/90) for i in range(91)];grava(R=np.maximum(R,.8*traco(an,.24)),G=.95*traco(an,.34,.2,.35)*(1-R));x,z=cJ(u);x2,_=cJ(u+.01);s=math.tanh((x2-x)/.10);P=M['toa'];some(P,False);molda(P,x,z,radians(6),.10*s,.62,ybA);return mix((-1.9,-5.4,4.4),(-2.6,-5.2,4.6),u),(-.05,.2,3.9),50,1.6,(x,yb(z),z)
     grava(R=1);v=M['v'];v.hide_render=False;v.location=(lerp(-11,9,io(u)),-7,5.5);v.rotation_euler=(V((0,0,3.2))-v.location).to_track_quat('-Z','Y').to_euler();return mix((-3.2,-8.6,5.4),(-2.4,-9.4,5.1),io(u)*.5+u*.5),(0,.2,3.85),52,2.2,(0,0,3.6)
 if __name__=='__main__':
     pasta,w,h,am=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);qs=[]

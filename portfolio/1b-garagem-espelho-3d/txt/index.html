@@ -18,7 +18,7 @@ const PASSOS=[[2.0,3.5,'1','POR FORA','RODAS','pincel só delas, para não risca
 const X=76;
 window.desenha=t=>{g.clearRect(0,0,1080,1920);g.textBaseline='alphabetic';g.textAlign='left';
  if(t<2){sombra(.45);const s=1.78;linha([['SEU'],['CARRO']],X,410,114,t-.05,{sai:s});linha([['TÁ'],['ASSIM?',A]],X,535,114,t-.20,{sai:s-.15})}
- const p=PASSOS.find(q=>t>=q[0]&&t<q[1]);if(p){const u=t-p[0],d=p[1]-p[0],s=d-.17,cont=p[0]==13.25,ant=p[0]==12;sombra(p[3]=='POR DENTRO'?.86:.58);chapa(p[2],p[3],X,262,cont?9:u+.0,ant?99:cont?99:s);if(cont){chapa(p[2],p[3],X,262,1,1+s-u>1?9:1-(u-s))}
+ const p=PASSOS.find(q=>t>=q[0]&&t<q[1]);if(p){const u=t-p[0],d=p[1]-p[0],s=d-.17,cont=p[0]==13.25,ant=p[0]==12;sombra(p[3]=='POR DENTRO'?.86:p[2]=='2'||p[2]=='3'?.80:.58);chapa(p[2],p[3],X,262,cont?9:u+.0,ant?99:cont?99:s);if(cont){chapa(p[2],p[3],X,262,1,1+s-u>1?9:1-(u-s))}
   F(150,900,'expanded');let z=150;while(g.measureText(p[4]).width>860&&z>80){z-=4;F(z,900,'expanded')}
   linha([[p[4]]],X,344+z*.80+26,z,cont?u+1:u-.05,{sai:ant?0:cont?s+1:s});sub(p[5],X+4,344+z*.80+26+70,u-.04,{sai:s});
   // andamento

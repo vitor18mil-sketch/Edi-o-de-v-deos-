@@ -121,7 +121,7 @@ def saidas():
         for i in range(7):x=lerp(-W+.3,W-.3,i/6);S=[[(c+x+a,.62+b,z) for a,b in((-.02,0),(.02,0),(.02,.3),(-.02,.3))] for z in(-H,H)];v,f=loft(S);mesh('aletav',v,f,M['al'],sm=False)
         o=lathe('pega',[(0,-.12),(.09,-.12),(.11,-.10),(.11,.08)],M['cr'],seg=48);o.location=(c,0,.0)
     # painel com vãos: grade com furo
-    NX,NZ=420,220;xs=np.linspace(-8,8,NX);zs=np.linspace(-3.6,5,NZ);X,Z=np.meshgrid(xs,zs);Y=.06+.16*smoothA((Z-1.75)/.5)*0+np.where(Z>1.9,.5*(1-np.sqrt(np.clip(1-((Z-1.9)/3.2)**2,0,1)))*4.,0)-.10*np.exp(-((Z-1.75)/.18)**2)*0+.35*smoothA((-Z-1.5)/.4)
+    NX,NZ=420,300;xs=np.linspace(-8,8,NX);zs=np.linspace(-7,5,NZ);X,Z=np.meshgrid(xs,zs);Y=.06+.16*smoothA((Z-1.75)/.5)*0+np.where(Z>1.9,.5*(1-np.sqrt(np.clip(1-((Z-1.9)/3.2)**2,0,1)))*4.,0)-.10*np.exp(-((Z-1.75)/.18)**2)*0+.35*smoothA((-Z-1.5)/.4)
     v=np.stack([X,Y,Z],-1).reshape(-1,3);ii=np.arange(NX*NZ).reshape(NZ,NX);q=np.stack([ii[:-1,:-1],ii[:-1,1:],ii[1:,1:],ii[1:,:-1]],-1).reshape(-1,4);cen=v[q].mean(1);fora=np.ones(len(q),bool)
     for c in cx:fora&=~((np.abs(cen[:,0]-c)<W)&(np.abs(cen[:,2])<H))
     mesh('painelc',v.tolist(),q[fora].tolist(),M['pa']);va=[];fa=[]
@@ -135,9 +135,9 @@ def saidas():
         x+=.15
     mesh('linhap',va,fa,M['li']);S=[[(x,.02+.03*cos(b),-1.42+.03*sin(b)) for b in np.linspace(0,2*pi,9)[:-1]] for x in(-8,8)];v,f=loft(S);mesh('led',v,f,M['led']);return M
 # ---- carpete
-def carpete(n=330000):
-    rd=np.random.default_rng(5);A=np.stack([rd.uniform(-4.2,4.2,n),rd.uniform(-3.2,6.5,n)],-1);m=mat('fibra',(.20,.185,.25),0,.60);t,N,L,b=nos(m)
-    base=mat('base',(.012,.011,.015),0,.9);mesh('base',[(-9,-9,0),(9,-9,0),(9,12,0),(-9,12,0)],[(0,1,2,3)],base);h=.15*(.8+.4*rd.random(n));j=rd.normal(0,.035,(n,2));k=4;u=np.linspace(0,1,k)
+def carpete(n=440000):
+    rd=np.random.default_rng(5);A=np.stack([rd.uniform(-4.2,4.2,n),rd.uniform(-6,6.5,n)],-1);m=mat('fibra',(.20,.185,.25),0,.60);t,N,L,b=nos(m)
+    base=mat('base',(.085,.078,.105),0,.9);mesh('base',[(-9,-9,0),(9,-9,0),(9,12,0),(-9,12,0)],[(0,1,2,3)],base);h=.15*(.8+.4*rd.random(n));j=rd.normal(0,.035,(n,2));k=4;u=np.linspace(0,1,k)
     lado=np.where((np.floor((A[:,0]+4.2)/1.05)%2)==0,1,-1).astype(float)
     def pos(limpo):# limpo 0..1 por fio: penteado em listras
         dx=j[:,0]*(1-.5*limpo);dy=j[:,1]*(1-.5*limpo)+lado*.10*limpo;hh=h*(.62+.38*limpo);P=np.empty((n,k,3))
@@ -148,7 +148,7 @@ def aspirador():
     P=vazio('ASP');m=mat('bocal',(.014,.014,.017),0,.25,Coat_Weight=1.,Coat_Roughness=.06);cr=mat('tuboc',(.75,.75,.79),1,.14);rx=mat('anelr',ROXO,.3,.25,Coat_Weight=1.)
     def an(wx,wy,z,y0=0,n=40,e=3.2):return [(math.copysign(abs(cos(a))**(2/e),cos(a))*wx,y0+math.copysign(abs(sin(a))**(2/e),sin(a))*wy,z) for a in np.linspace(0,2*pi,n+1)[:-1]]
     S=[an(1.0,.24,.0),an(1.04,.28,.03),an(1.04,.28,.20),an(.98,.27,.30),an(.72,.26,.75,.10),an(.40,.27,1.25,.28,e=2.4),an(.30,.29,1.6,.42,e=2),an(.30,.30,1.75,.48,e=2)];v,f=loft(S);o=mesh('bocal',v,f,m,ang=45);o.parent=P
-    S=[an(.33,.33,1.72+.0*i+.10*i,.47+.04*i,e=2) for i in(0,1,2)];v,f=loft(S);o=mesh('anelr',v,f,rx,ang=40);o.parent=P;S=[an(.26,.26,1.9+3.4*i,.55+1.5*i,e=2) for i in np.linspace(0,1,6)];v,f=loft(S);o=mesh('tuboc',v,f,cr,ang=40);o.parent=P;return P
+    S=[an(.33,.33,1.72+.0*i+.10*i,.47+.04*i,e=2) for i in(0,1,2)];v,f=loft(S);o=mesh('anelr',v,f,rx,ang=40);o.parent=P;S=[an(.26,.26,1.9+8*i,.55+3.53*i,e=2) for i in np.linspace(0,1,6)];v,f=loft(S);o=mesh('tuboc',v,f,cr,ang=40);o.parent=P;return P
 
 # ---- máscara pintada pelo caminho da ferramenta
 _Z=None
@@ -179,7 +179,7 @@ def toalha():return felpudo('toalha',1.55,1.15,.055,110000,.13,.0075,(.36,.022,.
 def motas(pts,raio,n,seed,cor=(.62,.52,.40)):# partículas de pó
     v,f=[],[];
     for (p,e) in pts:
-        k=len(v);v+=[(p[0]+e,p[1],p[2]),(p[0]-e,p[1],p[2]),(p[0],p[1]+e,p[2]),(p[0],p[1]-e,p[2]),(p[0],p[1],p[2]+e),(p[0],p[1],p[2]-e)];f+=[(k,k+2,k+4),(k+2,k+1,k+4),(k+1,k+3,k+4),(k+3,k,k+4),(k+2,k,k+5),(k+1,k+2,k+5),(k+3,k+1,k+5),(k,k+3,k+5)]
+        k=len(v);h=(p[0]*7919.3+e*104729)%1;a,b_,c_=e*(.7+.7*h),e*(.6+.8*((h*13.7)%1)),e*(.5+.6*((h*29.3)%1));v+=[(p[0]+a,p[1]+b_*.4,p[2]),(p[0]-a,p[1],p[2]+c_*.5),(p[0]+a*.3,p[1]+b_,p[2]),(p[0],p[1]-b_,p[2]-c_*.3),(p[0]-a*.4,p[1],p[2]+c_),(p[0],p[1]+b_*.3,p[2]-c_)];0 and [(p[0]+e,p[1],p[2]),(p[0]-e,p[1],p[2]),(p[0],p[1]+e,p[2]),(p[0],p[1]-e,p[2]),(p[0],p[1],p[2]+e),(p[0],p[1],p[2]-e)];f+=[(k,k+2,k+4),(k+2,k+1,k+4),(k+1,k+3,k+4),(k+3,k,k+4),(k+2,k,k+5),(k+1,k+2,k+5),(k+3,k+1,k+5),(k,k+3,k+5)]
     if 'MOTAS' in bpy.data.objects:o=bpy.data.objects['MOTAS'];me=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(me)
     if f:
-        m=bpy.data.materials.get('mota') or mat('mota',cor,0,.8,Emission_Color=(*cor,1),Emission_Strength=.10);o=mesh('MOTAS',v,f,m);o.name='MOTAS';o.visible_shadow=False
+        m=bpy.data.materials.get('mota') or mat('mota',cor,0,.8,Emission_Color=(*cor,1),Emission_Strength=.10);o=mesh('MOTAS',v,f,m,sm=False);o.name='MOTAS';o.visible_shadow=False

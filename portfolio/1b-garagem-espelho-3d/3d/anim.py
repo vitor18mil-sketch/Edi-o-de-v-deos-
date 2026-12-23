@@ -43,6 +43,7 @@ def espuma(M):
             e=o.evaluated_get(dg).to_mesh();k=len(vs);mw=o.matrix_world;vs+=[mw@v.co for v in e.vertices];fs+=[tuple(i+k for i in p.vertices) for p in e.polygons]
     bv=BVHTree.FromPolygons(vs,fs);m=mat('espuma',(.88,.87,.94),0,.40,Subsurface_Weight=.4,Subsurface_Scale=.25);T,N,L,b=nos(m);b.inputs['Subsurface Radius'].default_value=(.3,.28,.34)
     g=N.new('ShaderNodeNewGeometry');vo=N.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=12;L.new(g.outputs['Position'],vo.inputs[0]);bp=N.new('ShaderNodeBump');bp.invert=True;bp.inputs['Strength'].default_value=.35;bp.inputs['Distance'].default_value=.03;L.new(vo.outputs['Distance'],bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
+    at=N.new('ShaderNodeAttribute');at.attribute_name='cobre';gt=N.new('ShaderNodeMath');gt.operation='GREATER_THAN';L.new(at.outputs['Fac'],gt.inputs[0]);gt.inputs[1].default_value=.015;tr=N.new('ShaderNodeBsdfTransparent');ms=N.new('ShaderNodeMixShader');L.new(gt.outputs[0],ms.inputs[0]);L.new(tr.outputs[0],ms.inputs[1]);L.new(b.outputs[0],ms.inputs[2]);L.new(ms.outputs[0],[n for n in N if n.type=='OUTPUT_MATERIAL'][0].inputs[0])
     from scipy.ndimage import minimum_filter,gaussian_filter,zoom
     P=.042;xs=np.arange(-6.6,6.6,P);zs=np.arange(-3.34,5.3,P);nx,nz=len(xs),len(zs);y=np.full((nz,nx),np.nan)
     for a,z in enumerate(zs):
@@ -77,10 +78,10 @@ def cobre(M,t,J):
     baixo=np.clip(F['st']-.45,0,1)*np.clip((t-2.5)*.5,0,.6)*(F['d']>3.3);g=np.minimum(g+baixo*.35,che*1.4)
     fr=J+ .5*(S(F['n2'])-.5)*2;g=np.minimum(g,(F['X']-fr)*1.1)
     cr=np.sqrt(np.clip(g,0,1));th=cr*(.035+.34*S(F['b1'])+.62*S(F['b2']))*(.45+.65*ond)
-    y=F['env']-th+.02;y[g<=0]=(F['env']+.10)[g<=0]
-    v=np.stack([F['X'],y,F['Z']],-1).reshape(-1,3);q=F['q'];q=q[(g.reshape(-1)[q]>0).all(1)]
+    y=F['env']-th+.02
+    v=np.stack([F['X'],y,F['Z']],-1).reshape(-1,3);q=F['q'];q=q[(g.reshape(-1)[q]>0).any(1)]
     if not len(q):return
-    me=bpy.data.meshes.new('esp');me.vertices.add(len(v));me.vertices.foreach_set('co',v.astype(np.float32).ravel());me.loops.add(q.size);me.loops.foreach_set('vertex_index',q.astype(np.int32).ravel());me.polygons.add(len(q));me.polygons.foreach_set('loop_start',np.arange(0,q.size,4,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.ones(len(q),bool));me.update(calc_edges=True);me.materials.append(F['m']);o=bpy.data.objects.new('esp',me);bpy.context.collection.objects.link(o);F['o']=o
+    me=bpy.data.meshes.new('esp');me.vertices.add(len(v));me.vertices.foreach_set('co',v.astype(np.float32).ravel());me.loops.add(q.size);me.loops.foreach_set('vertex_index',q.astype(np.int32).ravel());me.polygons.add(len(q));me.polygons.foreach_set('loop_start',np.arange(0,q.size,4,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.ones(len(q),bool));me.update(calc_edges=True);at=me.attributes.new('cobre','FLOAT','POINT');at.data.foreach_set('value',g.astype(np.float32).ravel());me.materials.append(F['m']);o=bpy.data.objects.new('esp',me);bpy.context.collection.objects.link(o);F['o']=o
 def agua(M):
     def mt(n,cor,em,al,emf=0):
         m=bpy.data.materials.new(n);m.use_nodes=True;N,L=m.node_tree.nodes,m.node_tree.links;N.clear();o=N.new('ShaderNodeOutputMaterial');g=N.new('ShaderNodeBsdfPrincipled');g.inputs['Base Color'].default_value=(*cor,1);g.inputs['Roughness'].default_value=.08;g.inputs['Emission Color'].default_value=(*cor,1);g.inputs['Emission Strength'].default_value=em;t=N.new('ShaderNodeBsdfTransparent');x=N.new('ShaderNodeMixShader');x.inputs[0].default_value=al;L.new(t.outputs[0],x.inputs[1]);L.new(g.outputs[0],x.inputs[2]);L.new(x.outputs[0],o.inputs[0]);return m,N,L,x

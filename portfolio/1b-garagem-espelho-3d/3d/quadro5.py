@@ -15,11 +15,14 @@ def masc_no(N,L,X,H):# R = sujeira removida, G = espuma fina, B = seco
     c=N.new('ShaderNodeCombineXYZ')
     for k,(s_,a,b) in enumerate(((X,MASC['x0'],MASC['x1']),(H,MASC['z0'],MASC['z1']))):q=N.new('ShaderNodeMath');q.operation='MULTIPLY_ADD';L.new(s_,q.inputs[0]);q.inputs[1].default_value=1/(b-a);q.inputs[2].default_value=-a/(b-a);L.new(q.outputs[0],c.inputs[k])
     t=N.new('ShaderNodeTexImage');t.image=masc_img();t.extension='EXTEND';L.new(c.outputs[0],t.inputs[0]);sp=N.new('ShaderNodeSeparateColor');L.new(t.outputs[0],sp.inputs[0]);return sp.outputs
-def espuminha(N,L,P,G,src):# película de espuma com bolhas
+def espuminha(N,L,P,G,src,fina=False):# película de espuma com bolhas
     d=N.new('ShaderNodeBsdfPrincipled');d.inputs['Base Color'].default_value=(.86,.85,.93,1);d.inputs['Roughness'].default_value=.35;d.inputs['Subsurface Weight'].default_value=.3;d.inputs['Subsurface Scale'].default_value=.1;d.inputs['Coat Weight'].default_value=.4
     v=N.new('ShaderNodeTexVoronoi');v.inputs['Scale'].default_value=17;L.new(P,v.inputs['Vector']);z=N.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=5;z.inputs['Detail'].default_value=7;L.new(P,z.inputs[0])
     a=N.new('ShaderNodeMath');a.operation='MULTIPLY_ADD';L.new(v.outputs['Distance'],a.inputs[0]);a.inputs[1].default_value=-.8;L.new(z.outputs[0],a.inputs[2]);b=N.new('ShaderNodeBump');b.inputs['Strength'].default_value=.7;b.inputs['Distance'].default_value=.08;L.new(a.outputs[0],b.inputs['Height']);L.new(b.outputs[0],d.inputs['Normal'])
     e=N.new('ShaderNodeMath');e.operation='MULTIPLY_ADD';L.new(z.outputs[0],e.inputs[0]);e.inputs[1].default_value=.7;e.inputs[2].default_value=-.18;v2=N.new('ShaderNodeTexVoronoi');v2.inputs['Scale'].default_value=9;L.new(P,v2.inputs['Vector']);mm=N.new('ShaderNodeMath');mm.operation='MULTIPLY_ADD';L.new(v2.outputs['Distance'],mm.inputs[0]);mm.inputs[1].default_value=-.62;L.new(e.outputs[0],mm.inputs[2]);f=N.new('ShaderNodeMath');f.operation='ADD';L.new(G,f.inputs[0]);L.new(mm.outputs[0],f.inputs[1]);r_=N.new('ShaderNodeMapRange');r_.interpolation_type='SMOOTHSTEP';L.new(f.outputs[0],r_.inputs[0]);r_.inputs[1].default_value=.40;r_.inputs[2].default_value=.56
+    if fina:# na pintura: bolhas miúdas de tamanhos diferentes, película meio transparente e riscos da luva
+        v.inputs['Scale'].default_value=30;v2.inputs['Scale'].default_value=24;v2.inputs['Randomness'].default_value=1;mm.inputs[1].default_value=-.50;b.inputs['Distance'].default_value=.06;b.inputs['Strength'].default_value=.9
+        r_.inputs[1].default_value=.30;r_.inputs[2].default_value=.86;d.inputs['Roughness'].default_value=.22
     m=N.new('ShaderNodeMath');m.operation='MULTIPLY';g=N.new('ShaderNodeMath');g.operation='GREATER_THAN';L.new(G,g.inputs[0]);g.inputs[1].default_value=.02;L.new(r_.outputs[0],m.inputs[0]);L.new(g.outputs[0],m.inputs[1]);x=N.new('ShaderNodeMixShader');L.new(m.outputs[0],x.inputs[0]);L.new(src,x.inputs[1]);L.new(d.outputs[0],x.inputs[2]);return x.outputs[0]
 def sujar(m,forca=1.,escala=1.):
     corpo_=m.name=='pintura';chao=m.name=='piso'
@@ -81,7 +84,7 @@ def sujar(m,forca=1.,escala=1.):
         mx=N.new('ShaderNodeMixShader');L.new(M('MULTIPLY',fac,w),mx.inputs[0]);L.new(src,mx.inputs[1]);L.new(sh.outputs[0],mx.inputs[2]);src=mx.outputs[0]
     if es is not None:
         mx=N.new('ShaderNodeMixShader');L.new(es,mx.inputs[0]);L.new(src,mx.inputs[1]);L.new(ed.outputs[0],mx.inputs[2]);src=mx.outputs[0]
-    if not chao:src=espuminha(N,L,P,mG,src)
+    if not chao:src=espuminha(N,L,P,mG,src,corpo_)
     L.new(src,out.inputs[0]);return m
 roda.sujar=sujar
 def painel(n,loc,alvo,tam,cor,forca,pot=1.6):# softbox com degradê nas bordas
