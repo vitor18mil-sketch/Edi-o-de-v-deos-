@@ -6,7 +6,7 @@ TEXTOS: ESSA PEÇA CHEGOU AQUI HOJE. / OLHA QUANTO MATERIAL JÁ FOI EMBORA. / É
 {com}
 FONTES
 Vídeos: {' '.join(L+'video/'+i+'/' for i in('8470304','8987301','7564880','4489872'))}
-Fotos: {' '.join(L+'photo/'+i+'/' for i in('8651900','6870299','30470930','34277926'))}
+Fotos: {' '.join(L+'photo/'+i+'/' for i in('6870299','30470930','34277926'))}
 """)
 open('entrega/ficha_oficina_comercial.txt','w').write(f"""OFICINA COMERCIAL NARRADO: "Você aprova antes"
 Duração 30 s | 1080x1920 | 30 qps | H.264 | -14 LUFS
