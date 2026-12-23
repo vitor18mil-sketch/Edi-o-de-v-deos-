@@ -1,0 +1,28 @@
+FICHA: OFICINA, VÍDEO ANIMADO (2B)
+Arquivo: oficina_animado_17s.mp4
+Projeto demonstrativo. A Oficina Ponto Certo é uma marca fictícia. Não há cliente real por trás deste vídeo.
+
+FORMATO
+17 s | 1080x1920 (vertical) | 30 fps | 512 quadros | H.264, cerca de 14 Mbps
+Som: AAC 48 kHz, -14 LUFS, pico abaixo de -1,5 dB
+Versão leve para WhatsApp: 720x1280
+Funciona sem som: os textos contam tudo.
+
+TEXTOS DO VÍDEO
+0 a 2,6 s        SEU CARRO TÁ FALANDO COM VOCÊ.
+2,7 a 4,8 s      A GENTE ESCUTA. | E ABRE PRA OLHAR.
+4,8 a 6,5 s      PINÇA, PASTILHA, DISCO, CUBO
+6,7 a 7,9 s      ACHAMOS O BARULHO.
+8 a 11,2 s       OLHA A DIFERENÇA. | GASTA | NOVA | a gente te mostra a peça antes de trocar
+12 a 13,8 s      SÓ TROCA O QUE PRECISA.
+13,9 a 17 s      OFICINA PONTO CERTO | OUVIU UM BARULHO? | MANDA O BARULHO NA DM
+O tempo todo     projeto demonstrativo • marca fictícia
+Capa             QUE BARULHO É ESSE?
+
+DE ONDE VEM CADA COISA
+Roda, freio e pastilhas: modelados em 3D do zero para este vídeo, no Blender.
+Luz de estúdio: Poly Haven (studio small 08), licença CC0.
+Textos e transições: feitos do zero para este vídeo.
+Fontes: Archivo e Montserrat, licença OFL (uso comercial liberado).
+Música: gerada no ElevenLabs Music, na conta do Vitor (plano Creator). Usar só em post normal. Para anúncio pago ou vídeo de cliente, trocar a trilha.
+Efeitos sonoros: gerados no ElevenLabs, na conta do Vitor (plano Creator).
