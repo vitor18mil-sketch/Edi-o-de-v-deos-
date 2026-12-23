@@ -5,6 +5,7 @@ def cl(x):return max(0.,min(1.,x))
 def io(x):x=cl(x);return x*x*x*(x*(6*x-15)+10)
 def out(x):return 1-(1-cl(x))**4
 def mix(a,b,t):return tuple(lerp(p,q,t) for p,q in zip(a,b))
+FUNDO=-.30
 FPS=30;T2,T3,T4,T5,T6,T7,FIM=2.0,3.2,5.0,6.6,8.0,10.0,13.0
 J0,J1=3.30,4.45                                   # jato
 def Jx(t):return -50. if t<J0 else lerp(-7.6,8.2,((t-J0)/(J1-J0))*.85+.15*io((t-J0)/(J1-J0))) if t<J1 else 50.
@@ -36,21 +37,30 @@ def montar():
     M['R'],M['G'],M['C']=R,G,C
     congela()
     espuma(M);agua(M);return M
+def mat_espuma(k=1.):
+    m=mat('espuma',(.95,.94,.98),0,.32,Subsurface_Weight=.55,Subsurface_Scale=.14,Emission_Color=(.90,.88,1,1),Emission_Strength=.075);T,N,L,b=nos(m);b.inputs['Subsurface Radius'].default_value=(.3,.28,.34)
+    g=N.new('ShaderNodeNewGeometry');ant=None
+    for esc,fo,di in((5*k,.40,.10),(15*k,.38,.040),(36*k,.42,.020)):
+        vo=N.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=esc;L.new(g.outputs['Position'],vo.inputs[0]);bp=N.new('ShaderNodeBump');bp.invert=True;bp.inputs['Strength'].default_value=fo;bp.inputs['Distance'].default_value=di;L.new(vo.outputs['Distance'],bp.inputs['Height'])
+        if ant:L.new(ant.outputs[0],bp.inputs['Normal'])
+        ant=bp
+    L.new(ant.outputs[0],b.inputs['Normal'])
+    at=N.new('ShaderNodeAttribute');at.attribute_name='cobre';vb=N.new('ShaderNodeTexVoronoi');vb.inputs['Scale'].default_value=8.5*k;L.new(g.outputs['Position'],vb.inputs[0]);bu=N.new('ShaderNodeMath');bu.operation='SUBTRACT';bu.use_clamp=True;bu.inputs[0].default_value=.50;L.new(vb.outputs['Distance'],bu.inputs[1]);ga=N.new('ShaderNodeMath');ga.operation='MULTIPLY_ADD';L.new(at.outputs['Fac'],ga.inputs[0]);ga.inputs[1].default_value=2.6;ga.inputs[2].default_value=-.03
+    gt=N.new('ShaderNodeMath');gt.operation='GREATER_THAN';L.new(ga.outputs[0],gt.inputs[0]);L.new(bu.outputs[0],gt.inputs[1]);tr=N.new('ShaderNodeBsdfTransparent');ms=N.new('ShaderNodeMixShader');L.new(gt.outputs[0],ms.inputs[0]);L.new(tr.outputs[0],ms.inputs[1]);L.new(b.outputs[0],ms.inputs[2]);L.new(ms.outputs[0],[n for n in N if n.type=='OUTPUT_MATERIAL'][0].inputs[0])
+    return m
 def espuma(M):
     bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();vs=[];fs=[]
     for o in bpy.data.objects:
         if o.type=='MESH' and o.name.split('.')[0] in('pneu','labio','tambor','raio','cubo','tampa','disco','pinca','lataria','saia','caixa'):
             e=o.evaluated_get(dg).to_mesh();k=len(vs);mw=o.matrix_world;vs+=[mw@v.co for v in e.vertices];fs+=[tuple(i+k for i in p.vertices) for p in e.polygons]
-    bv=BVHTree.FromPolygons(vs,fs);m=mat('espuma',(.88,.87,.94),0,.40,Subsurface_Weight=.4,Subsurface_Scale=.25);T,N,L,b=nos(m);b.inputs['Subsurface Radius'].default_value=(.3,.28,.34)
-    g=N.new('ShaderNodeNewGeometry');vo=N.new('ShaderNodeTexVoronoi');vo.inputs['Scale'].default_value=12;L.new(g.outputs['Position'],vo.inputs[0]);bp=N.new('ShaderNodeBump');bp.invert=True;bp.inputs['Strength'].default_value=.35;bp.inputs['Distance'].default_value=.03;L.new(vo.outputs['Distance'],bp.inputs['Height']);L.new(bp.outputs[0],b.inputs['Normal'])
-    at=N.new('ShaderNodeAttribute');at.attribute_name='cobre';gt=N.new('ShaderNodeMath');gt.operation='GREATER_THAN';L.new(at.outputs['Fac'],gt.inputs[0]);gt.inputs[1].default_value=.015;tr=N.new('ShaderNodeBsdfTransparent');ms=N.new('ShaderNodeMixShader');L.new(gt.outputs[0],ms.inputs[0]);L.new(tr.outputs[0],ms.inputs[1]);L.new(b.outputs[0],ms.inputs[2]);L.new(ms.outputs[0],[n for n in N if n.type=='OUTPUT_MATERIAL'][0].inputs[0])
+    bv=BVHTree.FromPolygons(vs,fs);m=mat_espuma()
     from scipy.ndimage import minimum_filter,gaussian_filter,zoom
-    P=.042;xs=np.arange(-6.6,6.6,P);zs=np.arange(-3.34,5.3,P);nx,nz=len(xs),len(zs);y=np.full((nz,nx),np.nan)
+    P=.034;xs=np.arange(-6.6,6.6,P);zs=np.arange(-3.34,6.4,P);nx,nz=len(xs),len(zs);y=np.full((nz,nx),np.nan)
     for a,z in enumerate(zs):
         for c,x in enumerate(xs):
             h=bv.ray_cast(V((float(x),-6,float(z))),V((0,1,0)))
             if h[0] is not None:y[a,c]=h[0].y
-    y=np.where(np.isnan(y)|(y>.2),.2,y);yy,xx=np.mgrid[-3:4,-3:4];env=gaussian_filter(minimum_filter(y,footprint=xx**2+yy**2<=10),1.7)
+    cru=np.where(np.isnan(y),9.,y);y=np.where(np.isnan(y)|(y>.2),.2,y);yy,xx=np.mgrid[-3:4,-3:4];env=gaussian_filter(minimum_filter(y,footprint=xx**2+yy**2<=10),1.7)
     X,Z=np.meshgrid(xs,zs);rg=np.random.default_rng(4)
     def ruido(e,o=3):
         a=0;w=1;tw=0
@@ -61,7 +71,9 @@ def espuma(M):
         for _ in range(n):
             cz,cx=rg.random()*H.shape[0],rg.random()*nx;q=rg.uniform(r0,r1)/P;a,b,c,d=int(max(0,cz-q)),int(cz+q)+1,int(max(0,cx-q)),int(cx+q)+1;zz,xx=np.ogrid[a:min(b,H.shape[0]),c:min(d,nx)];h=np.sqrt(np.clip(1-((zz-cz)**2+(xx-cx)**2)/q**2,0,1))*q*P;S=H[a:b,c:d];S[:]=np.maximum(S,h)
         return gaussian_filter(H,1.1)
-    F=M['F']=dict(P=P,X=X,Z=Z,env=env,n1=ruido(1.5),n2=ruido(.45),st=np.tile(gaussian_filter(rg.random((1,nx)),(0,5)),(nz,1)),b1=bolas(520,.30,.62),b2=bolas(4200,.09,.20),nx=nx,nz=nz,m=m)
+    def ruido2():# sulcos verticais de quem escorre
+        n=gaussian_filter(rg.random((int(nz*1.4),nx)),(26,3.2));n=(n-n.mean())/n.std();return np.clip(.5+.28*n,0,1)
+    fundo=gaussian_filter(np.where(cru>FUNDO,1.,0.),1.3);F=M['F']=dict(fundo=fundo,esc=ruido2(),P=P,X=X,Z=Z,env=env,n1=ruido(1.5),n2=ruido(.45),n3=ruido(.95,2),st=np.tile(gaussian_filter(rg.random((1,nx)),(0,5)),(nz,1)),b1=bolas(520,.30,.62),b2=bolas(4200,.09,.20),nx=nx,nz=nz,m=m)
     st=F['st'];F['st']=(st-st.min())/(st.max()-st.min());F['d']=np.hypot(X,Z-.2)
     v=np.stack([X,env,Z],-1).reshape(-1,3);ii=np.arange(nx*nz).reshape(nz,nx);F['q']=np.stack([ii[:-1,:-1],ii[:-1,1:],ii[1:,1:],ii[1:,:-1]],-1).reshape(-1,4);F['o']=None
 def cobre(M,t,J):
@@ -71,14 +83,15 @@ def cobre(M,t,J):
     nz,nx,P=F['nz'],F['nx'],F['P'];sl=max(0,t-2.35)*.34;k=sl/P;a=int(k);f=k-a
     S=lambda n:n[a:a+nz]*(1-f)+n[a+1:a+1+nz]*f       # escorre para baixo
     ond=.78+.22*out((t-2.05)/.8)
-    per=F['d']/5.6;pat=.50*S(F['n1'])+.22*S(F['n2'])+2.5*np.clip(per-.62,0,2)+.18*per
+    per=F['d']/5.6;pat=.34*S(F['n1'])+.30*S(F['n2'])+.50*S(F['n3'])-.18+.9*np.clip(per-.60,0,2)+.62*np.clip(F['Z']-3.75,0,3)**1.2+.18*per+.34*(S(F['esc'])-.5)
     # onda entra pela direita (de onde vem o canhão de espuma)
     v_=np.clip((t-2.03)/.62,0,1.3);che=np.clip(v_*14.5-(5.2-F['X'])-1.1*S(F['n1'])-1.3*S(F['n2']),0,3.2)/3.2
     g=(ond*1.22-pat)*1.5;g=np.minimum(g,che*1.4)
     baixo=np.clip(F['st']-.45,0,1)*np.clip((t-2.5)*.5,0,.6)*(F['d']>3.3);g=np.minimum(g+baixo*.35,che*1.4)
     fr=J+ .5*(S(F['n2'])-.5)*2;g=np.minimum(g,(F['X']-fr)*1.1)
-    cr=np.sqrt(np.clip(g,0,1));th=cr*(.035+.34*S(F['b1'])+.62*S(F['b2']))*(.45+.65*ond)
-    y=F['env']-th+.02
+    g=np.minimum(g,1.1-2.4*F['fundo'])
+    cr=np.sqrt(np.clip((g-.10)/.9,0,1));th=.022*np.clip(g*12,0,1)+cr*(.05+.44*S(F['b1'])+.40*S(F['b2'])+.16*S(F['esc']))*(.45+.65*ond)
+    y=F['env']-th*(1-.55*np.clip((F['Z']-3.4)/1.8,0,1))+.02
     v=np.stack([F['X'],y,F['Z']],-1).reshape(-1,3);q=F['q'];q=q[(g.reshape(-1)[q]>0).any(1)]
     if not len(q):return
     me=bpy.data.meshes.new('esp');me.vertices.add(len(v));me.vertices.foreach_set('co',v.astype(np.float32).ravel());me.loops.add(q.size);me.loops.foreach_set('vertex_index',q.astype(np.int32).ravel());me.polygons.add(len(q));me.polygons.foreach_set('loop_start',np.arange(0,q.size,4,dtype=np.int32));me.polygons.foreach_set('use_smooth',np.ones(len(q),bool));me.update(calc_edges=True);at=me.attributes.new('cobre','FLOAT','POINT');at.data.foreach_set('value',g.astype(np.float32).ravel());me.materials.append(F['m']);o=bpy.data.objects.new('esp',me);bpy.context.collection.objects.link(o);F['o']=o

@@ -53,6 +53,10 @@ def banco():
     def almofada(n,W,H,prof,gomos,m,NX=360,NY=440):
         # superfície estofada: aba lateral alta, centro em gomos costurados
         xs=np.linspace(-1,1,NX);ys=np.linspace(-1,1,NY);X,Y=np.meshgrid(xs,ys);ce=.60
+        # encosta na borda arredondada os pontos que sobram (senão a borda fica serrilhada)
+        fo=lambda k:np.abs(X*k)**6+np.abs(Y*k)**(6*H/W);k0,k1=np.zeros_like(X),np.ones_like(X)
+        for _ in range(26):km=(k0+k1)/2;c_=fo(km)<.9985;k0,k1=np.where(c_,km,k0),np.where(c_,k1,km)
+        k_=np.where(fo(1.)<.9985,1.,k0);fora=fo(1.)>=.9985;X,Y=X*k_,Y*k_
         borda=np.clip(1-(np.abs(X)**6+np.abs(Y)**(6*H/W))**1.0,0,1)**.45
         aba=.46*np.exp(-((np.abs(X)-.80)/.15)**2)*(1-.35*np.clip(Y,0,1)**3);D=prof*borda+aba*borda
         dentro=np.abs(X)<ce;ax=X/ce;fx=np.abs(np.sin(ax*gomos*pi/2+pi/2*(gomos%2==0)))
@@ -61,7 +65,7 @@ def banco():
         faixa=np.exp(-((np.abs(X)-ce)/.012)**2);lim=smoothA((ce-np.abs(X))/.05)
         D=D+np.where(dentro,puf*lim,0)-.075*faixa-.02*np.exp(-((np.abs(X)-.965)/.010)**2)
         v=np.stack([X*W,-D,Y*H],-1).reshape(-1,3);ii=np.arange(NX*NY).reshape(NY,NX);q=np.stack([ii[:-1,:-1],ii[:-1,1:],ii[1:,1:],ii[1:,:-1]],-1).reshape(-1,4)
-        fx_=(np.abs(X)**6+np.abs(Y)**(6*H/W)).reshape(-1);o=mesh(n,v.tolist(),q[(fx_[q]<1.0).all(1)].tolist(),m);sd=o.modifiers.new('e','SOLIDIFY');sd.thickness=.05;sd.offset=-1
+        fx_=(np.abs(X)**6+np.abs(Y)**(6*H/W)).reshape(-1);o=mesh(n,v.tolist(),q[~fora.reshape(-1)[q].all(1)].tolist(),m);sd=o.modifiers.new('e','SOLIDIFY');sd.thickness=.05;sd.offset=-1
         def prof_(x,y):i,j=int((x+1)/2*(NX-1)),int((y+1)/2*(NY-1));return D[min(max(j,0),NY-1),min(max(i,0),NX-1)]
         # pontos de linha: cápsulas roxas ao lado das costuras retas e nos losangos
         pts=[]

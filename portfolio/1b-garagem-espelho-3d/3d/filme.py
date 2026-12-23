@@ -72,6 +72,19 @@ def dentro_(k):
     MASC.update(x0=-3.2,x1=3.2,z0=-.6,z1=8.4);M=banco();fundo_dark();M['t']=painel('t',(-2,-6,12),(0,0,3),(9,3),(1,.97,.93),26);M['k']=painel('k',(-9,-7,5),(0,0,3),(2.2,10),(1,.96,.92),24);luz('r',(7,1,6),(0,0,3),(1.2,8),(.55,.2,1),1100);luz('c',(-6,5,7),(0,0,4),(1,6),(.6,.3,1),900);M['v']=painel('v',(-9,-6,6),(0,0,3),(1.2,9),(1,.98,1),34);M['v'].hide_render=True
     M['P'],M['dob']=pincel(.60);M['toa']=toalha();M['toa'].scale=(.62,.62,.62);return M
 def yb(z):return .75-.0+(z-3.2)*math.tan(radians(14))-.47   # superfície do encosto
+def creme(M,G,R=0):# espuma com volume por cima do couro (cobre também as costuras)
+    from scipy.ndimage import gaussian_filter,zoom
+    o=M.pop('creme',None)
+    if o:me=o.data;bpy.data.objects.remove(o);bpy.data.meshes.remove(me)
+    if G is None:return
+    X,H,_=grade();p=max(1,int(.022/(X[0,1]-X[0,0])));X,H,g=X[::p,::p],H[::p,::p],G[::p,::p].astype(float)
+    if 'lump' not in M:
+        r=np.random.default_rng(8);n=X.shape
+        def q(k):a=zoom(r.random((k*3//2,k)),(n[0]/(k*3//2)+.01,n[1]/k+.01),order=3)[:n[0],:n[1]];return (a-a.min())/(a.max()-a.min())
+        M['lump']=.55*q(26)+.45*q(60);M['mc']=A.mat_espuma(2.1);M['mc'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=.02
+    cr=np.sqrt(np.clip((g-.12)/.8,0,1));sulco=np.asarray(R)[::p,::p] if np.ndim(R) else 0;y=ybA(X,H)+.03-cr*(.085+.13*M['lump'])*(1-.42*sulco);v=np.stack([X,y,H],-1).reshape(-1,3);nz,nx=X.shape;ii=np.arange(nx*nz).reshape(nz,nx);f=np.stack([ii[:-1,:-1],ii[:-1,1:],ii[1:,1:],ii[1:,:-1]],-1).reshape(-1,4);f=f[(g.reshape(-1)[f]>.01).any(1)]
+    if not len(f):return
+    o=mesh('creme',v.tolist(),f.tolist(),M['mc']);at=o.data.attributes.new('cobre','FLOAT','POINT');at.data.foreach_set('value',g.astype(np.float32).ravel());M['creme']=o
 def cI(u):return -.95+1.75*u+.36*cos(u*2*pi*4.2),4.30-.35*u+.34*sin(u*2*pi*4.2)
 def cJ(u):q=u*2.02;f=q%1;s=io(f);return lerp(-1.1,1.1,s if int(q)%2==0 else 1-s),4.55-.95*(int(q)+io((f-.8)/.2))
 def dentro(M,k,t):
@@ -95,10 +108,10 @@ def dentro(M,k,t):
     for n in('P','toa'):some(M[n],True)
     M['v'].hide_render=True
     if k=='I':
-        n=int(u*90);pt=[cI(i/90) for i in range(n+1)];grava(R=.8*traco(pt,.24),G=.95*traco(pt,.34,.2,.35));x,z=cI(u);x2,z2=cI(u+.008);dx,dz=x2-x,z2-z;q=max(1e-6,sqrt(dx*dx+dz*dz));P=M['P'];some(P,False);P.location=(x,yb(z)-.02,z);P.rotation_euler=(radians(58),radians(14),radians(-20));M['dob'](-.3*dx/q,0,.15);return mix((-2.6,-5.0,4.7),(-2.2,-4.6,4.5),u),(-.1,.2,3.95),50,1.6,(x,yb(z),z)
+        n=int(u*90);pt=[cI(i/90) for i in range(n+1)];G_=.95*traco(pt,.34,.2,.35);grava(R=.8*traco(pt,.24),G=G_);creme(M,G_,traco(pt,.13,.12,.1));x,z=cI(u);x2,z2=cI(u+.008);dx,dz=x2-x,z2-z;q=max(1e-6,sqrt(dx*dx+dz*dz));P=M['P'];some(P,False);P.location=(x,yb(z)-.02,z);P.rotation_euler=(radians(58),radians(14),radians(-20));M['dob'](-.3*dx/q,0,.15);return mix((-2.6,-5.0,4.7),(-2.2,-4.6,4.5),u),(-.1,.2,3.95),50,1.6,(x,yb(z),z)
     if k=='J':
-        n=int(u*80);pt=[cJ(i/80) for i in range(n+1)];pt=[(x,z+d) for x,z in pt for d in(-.33,0,.33)];R=traco(pt,.60,.12,.12);an=[cI(i/90) for i in range(91)];grava(R=np.maximum(R,.8*traco(an,.24)),G=.95*traco(an,.34,.2,.35)*(1-R));x,z=cJ(u);x2,_=cJ(u+.01);s=math.tanh((x2-x)/.10);P=M['toa'];some(P,False);molda(P,x,z,radians(6),.10*s,.62,ybA);return mix((-1.9,-5.4,4.4),(-2.6,-5.2,4.6),u),(-.05,.2,3.9),50,1.6,(x,yb(z),z)
-    grava(R=1);v=M['v'];v.hide_render=False;v.location=(lerp(-11,9,io(u)),-7,5.5);v.rotation_euler=(V((0,0,3.2))-v.location).to_track_quat('-Z','Y').to_euler();return mix((-3.2,-8.6,5.4),(-2.4,-9.4,5.1),io(u)*.5+u*.5),(0,.2,3.85),52,2.2,(0,0,3.6)
+        n=int(u*80);pt=[cJ(i/80) for i in range(n+1)];pt=[(x,z+d) for x,z in pt for d in(-.33,0,.33)];R=traco(pt,.60,.12,.12);an=[cI(i/90) for i in range(91)];G_=.95*traco(an,.34,.2,.35)*(1-R);grava(R=np.maximum(R,.8*traco(an,.24)),G=G_);creme(M,G_,traco(an,.13,.12,.1));x,z=cJ(u);x2,_=cJ(u+.01);s=math.tanh((x2-x)/.10);P=M['toa'];some(P,False);molda(P,x,z,radians(6),.10*s,.62,ybA);return mix((-1.9,-5.4,4.4),(-2.6,-5.2,4.6),u),(-.05,.2,3.9),50,1.6,(x,yb(z),z)
+    creme(M,None);grava(R=1);v=M['v'];v.hide_render=False;v.location=(lerp(-11,9,io(u)),-7,5.5);v.rotation_euler=(V((0,0,3.2))-v.location).to_track_quat('-Z','Y').to_euler();return mix((-3.2,-8.6,5.4),(-2.4,-9.4,5.1),io(u)*.5+u*.5),(0,.2,3.85),52,2.2,(0,0,3.6)
 if __name__=='__main__':
     pasta,w,h,am=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);qs=[]
     for a in sys.argv[5:]:

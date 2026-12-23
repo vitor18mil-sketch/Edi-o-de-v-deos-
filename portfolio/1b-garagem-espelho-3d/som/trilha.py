@@ -79,9 +79,10 @@ duck=np.ones(N);e=np.sqrt(np.convolve((fx**2).mean(0),np.ones(2400)/2400,'same')
 mix=mus*duck*.62+fx*1.15;mix[:,-int(.25*SR):]*=np.linspace(1,0,int(.25*SR))**1.3
 mix=Pedalboard([HighpassFilter(28),Compressor(-14,2,12,140)])(mix.astype(np.float32),SR);me=pyln.Meter(SR)
 from scipy.ndimage import minimum_filter1d,uniform_filter1d
+from scipy.signal import resample_poly
 def lim(x,teto):# limitador com antecipação
-    p=np.abs(x).max(0);g=np.minimum(1,teto/np.maximum(p,1e-9));g=uniform_filter1d(minimum_filter1d(g,481),481);return x*g
-base=mix.astype(float);g=0.
-for _ in range(6):mix=lim(base*10**(g/20),10**(-2.2/20));g+=-14.0-me.integrated_loudness(mix.T)
+    p=np.abs(resample_poly(x,4,1,axis=1)).max(0);p=p[:x.shape[1]*4].reshape(-1,4).max(1);g=np.minimum(1,teto/np.maximum(p,1e-9));g=uniform_filter1d(minimum_filter1d(g,481),481);return x*g
+base=Pedalboard([LowpassFilter(17500),LowpassFilter(17500)])(mix,SR).astype(float);g=0.
+for _ in range(6):mix=lim(base*10**(g/20),10**(-3.0/20));g+=-14.0-me.integrated_loudness(mix.T)
 wavfile.write('som/final.wav',SR,(np.clip(mix.T,-1,1)*32767).astype(np.int16));print('LUFS %.2f pico %.2f'%(me.integrated_loudness(mix.T),20*np.log10(abs(mix).max())))
 w=int(.05*SR);r=np.sqrt((mix.mean(0)[:N//w*w].reshape(-1,w)**2).mean(1));print('mais baixos',[(round(i*.05,2),round(20*np.log10(r[i]+1e-9))) for i in np.argsort(r[:430])[:5]])
