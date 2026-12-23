@@ -1,5 +1,5 @@
 import json,subprocess,time
-ids=dict(jato=852533,jato2=532823,aspira=266099,aspira2=154783,pano=540972,luva=97169,escova=564676,escova2=559696,impacto=504626,boom=157245,sub=59540,woosh=683096,woosh2=683101,lama=445968,gotas=543649,brilho=591131,riser=685256,espuma=367182)
+ids=dict(jato=852533,jato2=532823,aspira=266099,aspira2=154783,pano=540972,luva=97169,escova=564676,escova2=559696,impacto=504626,boom=157245,sub=59540,woosh=683096,woosh2=683101,lama=445968,gotas=543649,brilho=591131,riser=685256)
 ok=[]
 for n,i in ids.items():
     for _ in range(4):

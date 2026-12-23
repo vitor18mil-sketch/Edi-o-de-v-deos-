@@ -70,10 +70,10 @@ def cobre(M,t,J):
     if t<2.03 or t>J1+.1:return
     nz,nx,P=F['nz'],F['nx'],F['P'];sl=max(0,t-2.35)*.34;k=sl/P;a=int(k);f=k-a
     S=lambda n:n[a:a+nz]*(1-f)+n[a+1:a+1+nz]*f       # escorre para baixo
-    ond=sum(out((t-2.0-.36*i)/.55) for i in range(3))/3
+    ond=.78+.22*out((t-2.05)/.8)
     per=F['d']/5.6;pat=.50*S(F['n1'])+.22*S(F['n2'])+2.5*np.clip(per-.62,0,2)+.18*per
     # onda entra pela direita (de onde vem o canhão de espuma)
-    che=np.clip((t-2.0)*17-(4.6-F['X'])-2.2*S(F['n1'])-.8*S(F['n2']),0,2.4)/2.4
+    v_=np.clip((t-2.03)/.62,0,1.3);che=np.clip(v_*14.5-(5.2-F['X'])-1.1*S(F['n1'])-1.3*S(F['n2']),0,3.2)/3.2
     g=(ond*1.22-pat)*1.5;g=np.minimum(g,che*1.4)
     baixo=np.clip(F['st']-.45,0,1)*np.clip((t-2.5)*.5,0,.6)*(F['d']>3.3);g=np.minimum(g+baixo*.35,che*1.4)
     fr=J+ .5*(S(F['n2'])-.5)*2;g=np.minimum(g,(F['X']-fr)*1.1)
