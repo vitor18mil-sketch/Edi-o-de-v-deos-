@@ -65,3 +65,13 @@ versão possível, sem inventar cena.
 ## Material para gravar
 
 Vídeo vertical, celular parado, luz no rosto, pessoa longe da parede. Mãos visíveis para efeitos no dedo.
+
+## Aprendido com o retorno do Vitor (estética automotiva)
+
+- **Parecer comercial real, não infantil:** sem objetos 3D de desenho, letras recortadas, estrelas, contorno grosso ou espuma falsa em peça de cliente.
+- **Uma filmagem, uma luz, uma cor:** preferir clipes da mesma série em 2K ou 4K.
+- **Uma fonte limpa**, sem contorno, poucas palavras por cena.
+- **No máximo um efeito de camada por vídeo**, preso ao movimento do fundo.
+- **Som das ações em primeiro plano** e audível no celular, não só grave.
+- **Conferir o vídeo inteiro**, no mínimo a cada 5 quadros, antes de entregar.
+- Selo "Demonstração de técnica" discreto e textos entre y 220 e 1400.
