@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/699197924864/scratchpad/of
+v(){ f=entrega/$1.mp4; echo "== $1 $(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets,width,height,r_frame_rate -of csv=p=0 $f) $(ls -la $f | awk '{print int($5/1048576)"MB"}')"; ffmpeg -hide_banner -nostats -i $f -af ebur128=peak=true -f null - 2>&1 | grep -E "I:|Peak:" | tail -2 | tr '\n' ' '; ffmpeg -hide_banner -nostats -i $f -vf "scale=270:-2,blackdetect=d=0.1:pix_th=0.06,freezedetect=n=-55dB:d=0.4" -af silencedetect=n=-50dB:d=0.15 -f null - 2>&1 | grep -E "black_start|freeze_start|silence_start" ; echo; }
+export -f v; printf '%s\n' oficina_real_22s oficina_real_22s_whatsapp oficina_comercial_narrado_30s oficina_comercial_narrado_30s_whatsapp | xargs -P 4 -I{} bash -c 'v {}'

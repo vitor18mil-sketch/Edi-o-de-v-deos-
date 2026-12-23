@@ -29,6 +29,7 @@ Responda sempre em português (Brasil).
   - `1b-garagem-espelho-3d/`: estética animado, 22 s, todo em 3D no Blender (entregue em 23/12/2026; ele mandou continuar). O Vitor **não quer o carrossel**.
   - `1a-metade-do-capo/`: estética real editado, 21 s, clipes do Pexels e fita roxa (**aprovado** em 23/12/2026). Antes e depois simulado, com aviso na tela.
   - `2b-freio-explodido/`: oficina animado, 17 s, freio desmontando em 3D, marca fictícia Oficina Ponto Certo (**aprovado** em 23/12/2026).
+  - `2ac-oficina-real-e-narrado/`: oficina real (22 s) e comercial narrado (30 s, voz 2 "Lucas", escolhida pelo Vitor), feitos com urgência em 23/12/2026 para um cliente de oficina; aguardando ok. O 1C da estética ficou pausado e volta depois deles.
   - Ordem atual (23/12/2026): 1C comercial narrado da estética (em produção; voz aprovada em 23/12/2026: "Moretti", ElevenLabs v4) → 2A oficina real → 2C oficina narrado → salão. Carrossel fora em todos os nichos, salvo se ele pedir.
   - O Vitor exige nível profissional: nada chapado ou básico, referências para tudo e um agente inspetor revisando o vídeo antes da entrega.
 - **Efeitos sonoros (o Vitor reclamou em 23/12/2026: "amador", "sons estranhos"):** nunca sintetizar efeito por código. Usar gravação real ou ElevenLabs (`ferramentas-som/gerar_efeitos.py`), gerar 4 opções de cada, escolher com `ferramentas-som/ouvir.py` (CLAP) e pôr o pico no quadro exato do impacto. Poucos efeitos, só onde algo acontece na tela. Conferir o equilíbrio acima de 300 Hz (celular).
