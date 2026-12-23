@@ -4,7 +4,7 @@ pulso 529136, pulso2 529137, luz 486536, boom 268084, riser 715353, w10 648729, 
 botas 770085, jato 532823, spray 852533, vidro 272477, pano 269760, mov 391551, gotas 696438, caverna 553080."""
 import subprocess, sys, wave
 import numpy as np
-D, OUT = sys.argv[1:3]; SR = 48000; N = 660; mus = np.zeros((N * SR // 30, 2), np.float32); fx = mus.copy(); q = np.arange(len(mus)) / SR * 30
+D, OUT = sys.argv[1:3]; SR = 48000; N = 678; mus = np.zeros((N * SR // 30, 2), np.float32); fx = mus.copy(); q = np.arange(len(mus)) / SR * 30
 def le(n, ini=0, dur=None):
     a = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(ini)] + (["-t", str(dur)] if dur else []) + ["-i", f"{D}/{n}.mp3", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
     a = np.frombuffer(a, np.float32).reshape(-1, 2).copy(); return a / (np.abs(a).max() + 1e-9)
@@ -21,7 +21,7 @@ for k in range(3): poe(mus, "pulso", 12 + 288 * k, .50, fim=.02)
 for k in range(2): poe(mus, "pulso2", 228 + 288 * k, .34, ent=.3, fim=.02)
 poe(mus, "hat", 264, .20, dur=8.4)
 mus *= np.interp(q, [0, 186, 194, 226, 228, 516, 522, 572, 580, 588, 625, 658], [1, 1, .22, .10, 1.1, 1.1, .8, .8, .12, 1, .8, 0])[:, None]
-poe(fx, "caverna", 0, .10, dur=19.6, ent=.05, fim=1)
+poe(fx, "caverna", 0, .10, dur=20.5, ent=.05, fim=1)
 poe(fx, "luz", 12, .50, ini=.06); poe(fx, "luz", 16, .75, ini=.06); poe(fx, "boom", 16, .50, dur=3, fim=1.5)
 poe(fx, "mov", 88, .22, pico=True); poe(fx, "w15", 104, .16, pico=True)
 for i, f in enumerate((158, 176)): poe(fx, "botas", f, .26, ini=1.0 + i * .75, dur=.6, fim=.2)
@@ -34,7 +34,7 @@ poe(fx, "mov", 399, .34, pico=True); poe(fx, "w10", 408, .16, pico=True)
 for f, i in ((410, 1), (446, 5), (482, 9.5)): poe(fx, "pano", f, .24, ini=i, dur=1.1, ent=.05, fim=.3, corte=250)
 for f in (444, 480): poe(fx, "mov", f, .22, pico=True)
 poe(fx, "w15", 516, .30, pico=True, fim=1); poe(fx, "sub", 512, .20, dur=2.2, fim=.6)
-poe(fx, "luz", 578, .70, ini=.06); poe(fx, "boom", 588, .50, dur=2.4, fim=1.6); poe(fx, "gotas", 606, .12, ini=.8, dur=1.7, fim=.5)
+poe(fx, "luz", 578, .70, ini=.06); poe(fx, "boom", 588, .50, dur=2.4, fim=1.6); poe(fx, "luz", 588, .45, ini=.06); poe(fx, "w10", 600, .22, pico=True); poe(fx, "mov", 620, .22, pico=True); poe(fx, "gotas", 606, .12, ini=.8, dur=1.7, fim=.5)
 def alta(a, c):
     F = np.fft.rfft(a, axis=0); w = np.fft.rfftfreq(len(a), 1 / SR); return np.fft.irfft(F * (1 / (1 + (c / np.maximum(w, 1)) ** 4))[:, None], len(a), axis=0).astype(np.float32)
 # celular não toca grave: harmônicos do pulso e sons das ações em primeiro plano

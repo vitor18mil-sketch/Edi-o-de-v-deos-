@@ -75,3 +75,15 @@ Vídeo vertical, celular parado, luz no rosto, pessoa longe da parede. Mãos vis
 - **Som das ações em primeiro plano** e audível no celular, não só grave.
 - **Conferir o vídeo inteiro**, no mínimo a cada 5 quadros, antes de entregar.
 - Selo "Demonstração de técnica" discreto e textos entre y 220 e 1400.
+
+### Fonte e cor por nicho, assinatura fixa
+
+| Nicho | Fonte das frases | Por quê |
+|---|---|---|
+| Estética automotiva | Archivo Expanded Bold | larga e polida, como emblema de carro |
+| Oficina mecânica (proposta) | Saira Extra Condensed Bold | alta e firme, como placa de oficina |
+| Salão / mechas (proposta) | Cormorant Garamond | fina e elegante, como revista de beleza |
+
+- A fonte muda com o nicho; a marca VA não. Assinatura, @ e selo sempre em Montserrat.
+- Cor: preto profundo, pele natural, luz fria puxada para o violeta. Cada nicho pode ter seu tom principal.
+- Assinatura: triângulo acende, luz percorre o VA, símbolo encaixa, nome aparece, @ e "Orçamento na DM" em branco sobre caixa roxa.

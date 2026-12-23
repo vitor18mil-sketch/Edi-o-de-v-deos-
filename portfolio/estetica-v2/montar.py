@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Estética automotiva v2: comercial de 22 s, 1080x1920, 30 fps. Pulso da trilha a cada 72 quadros, a partir do 12.
+"""Estética automotiva v2: comercial de 22,6 s, 1080x1920, 30 fps. Pulso da trilha a cada 72 quadros, a partir do 12.
 Uso: python3 montar.py clipes modelo_rvm.onnx [nomes de planos]   /   ... quadros 40,120,... (testes em PNG)"""
 import subprocess, sys, os
 from multiprocessing import Pool
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
-AQ = os.path.dirname(os.path.abspath(__file__)); W, H, N = 1080, 1920, 660; X0 = 84
+AQ = os.path.dirname(os.path.abspath(__file__)); W, H, N = 1080, 1920, 678; X0 = 84
 CL, RVM = sys.argv[1:3]; cv2.setNumThreads(1)
 # nome, começo, fim, clipe, segundo inicial, altura de leitura, janela inicial e final (centro x, centro y, largura) em fração do clipe
 PL = [("farol", 0, 84, 6872070, 1.0, 2160, (.735, .50, .314), (.728, .505, .290)),
@@ -22,26 +22,29 @@ PL = [("farol", 0, 84, 6872070, 1.0, 2160, (.735, .50, .314), (.728, .505, .290)
       ("capo", 444, 480, 6872093, 1.45, 2160, (.52, .5, .316), (.49, .5, .305)),
       ("coluna", 480, 516, 6872071, 3.3, 2560, (.5, .5, .97), (.5, .49, .91)),
       ("frente", 516, 588, 6872070, 5.0, 2160, (.5, .5, .57), (.5, .5, .53)),
-      ("marca", 588, 660, None, 0, 0, None, None)]
-TX = [(26, 84, 104, 1230, "Tem carro limpo."),
-      (450, 480, 118, 1230, "Cada curva."), (486, 516, 118, 1230, "Cada reflexo."),
-      (524, 578, 84, 1262, "Seu trabalho merece"), (534, 578, 84, 1362, "aparecer assim.")]
+      ("marca", 588, 678, None, 0, 0, None, None)]
+# textos: começo, fim, largura máxima, altura da linha, frase (fonte do nicho: Archivo Expanded, lembra emblema de carro)
+TX = [(26, 84, 850, 1240, "Tem carro limpo."), (450, 480, 700, 1240, "Cada curva."), (486, 516, 780, 1240, "Cada reflexo."),
+      (524, 578, 860, 1262, "Seu trabalho merece"), (534, 578, 661, 1352, "aparecer assim.")]
 cl = lambda x: min(1., max(0., x)); sai = lambda t: 1 - (1 - cl(t)) ** 4; sua = lambda t: cl(t) ** 2 * (3 - 2 * cl(t))
 FT = {}
-def fonte(w, t): return FT.setdefault((w, t), ImageFont.truetype(f"{AQ}/assets/it{w}.ttf", t))
-def palavra(s, t, w=600, esp=-.022):
+def fonte(w, t): return FT.setdefault((w, t), ImageFont.truetype(f"{AQ}/assets/{w}.ttf", t))
+def palavra(s, t, w="frase", esp=-.012):
     """Máscara de uma palavra, com espaçamento entre letras ajustado."""
     f = fonte(w, t); x = 0; pos = []
     for i, c in enumerate(s): pos.append(x); x += (f.getlength(s[i:i + 2]) - f.getlength(s[i + 1:i + 2])) + t * esp
     m = Image.new("L", (int(x) + 80, int(t * 1.6) + 80)); d = ImageDraw.Draw(m)
     for c, p in zip(s, pos): d.text((40 + p, 40 + t), c, font=f, fill=255, anchor="ls")
     return np.asarray(m, np.float32) / 255, x
+def cabe(s, larg, w="frase", esp=-.012):
+    return int(100 * larg / sum(palavra(p, 100, w, esp)[1] + 26 for p in s.split()))
 def cola(im, m, x, y, a, cor=(1, 1, 1)):
     M = np.float32([[1, 0, x], [0, 1, y]]); q = cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR) * a
     return im * (1 - q[..., None]) + q[..., None] * np.float32(cor[::-1])
 def texto(im, f):
-    for a, b, t, y, s in TX:
+    for a, b, lg, y, s in TX:
         if not a <= f < b: continue
+        t = cabe(s, lg)
         x = X0; fim = 1 - sua((f - b + 7) / 7) if b in (578,) else 1
         for i, p in enumerate(s.split()):
             m, w = palavra(p, t); k = sai((f - a - i * 4) / 16)
@@ -49,18 +52,20 @@ def texto(im, f):
                 r = (1 - k) * 9; mm = cv2.GaussianBlur(m, (0, 0), r) if r > .4 else m
                 sb = cv2.GaussianBlur(m, (0, 0), 16); im = cola(im, sb, x - 40, y - 40 - t + 4, .45 * k * fim, (.02, .01, .04))
                 im = cola(im, mm, x - 40, y - 40 - t + (1 - k) * 22, k * fim, (.97, .965, .975))
-            x += w + t * .235
+            x += w + t * .26
     if f < 582:
-        m, _ = palavra("Demonstração de técnica", 26, 500, .012); im = cola(im, m, X0 - 40, 254 - 66, .62)
+        m, _ = palavra("Demonstração de técnica", 25, "m600", .02); im = cola(im, m, X0 - 40, 254 - 66, .62)
     return im
 def curva(im):
-    """Um só tratamento para todos os planos: abre o meio-tom, sombra levemente violeta, luz neutra e brilho suave."""
-    im = np.clip(im, 0, None) ** .80; im = im * 1.16; im = im / (1 + np.maximum(im - .72, 0) * .75)
-    im = np.clip(im, 0, 1); im = im * .72 + im * im * (3 - 2 * im) * .28
-    L = im @ np.float32([.114, .587, .299]); s = (1 - L)[..., None] ** 3
-    im = L[..., None] + (im - L[..., None]) * 1.06; im = im + s * np.float32([.020, .002, .010])
-    p = cv2.resize(np.maximum(im - .66, 0), (270, 480), interpolation=cv2.INTER_AREA)
-    return im + cv2.resize(cv2.GaussianBlur(p, (0, 0), 7) * .32 + cv2.GaussianBlur(p, (0, 0), 26) * .38, (W, H))
+    """Cor única: preto profundo, frios puxados para o violeta da marca, pele e esponja quentes, brilho suave."""
+    im = np.clip(im, 0, None) ** .80 * 1.40; L = im @ np.float32([.114, .587, .299])
+    n = np.where(L > .6, .6 + (1 - np.exp(-(L - .6) / .42)) * .40, L); n = n * .5 + .5 * n * n * (3 - 2 * n); n = np.maximum(n - .008, 0)
+    im = np.clip(im * (n / np.maximum(L, 1e-3))[..., None], 0, 1); l, a, b = cv2.split(cv2.cvtColor(im.astype(np.float32), cv2.COLOR_BGR2LAB))
+    frio = np.clip((3 - b) / 9, 0, 1) * np.clip((8 - a) / 8, 0, 1); som = np.exp(-((l - 26) / 24) ** 2); pele = np.clip((b - 6) / 12, 0, 1) * np.clip((40 - b) / 12, 0, 1)
+    a = a + frio * (2.5 + 7.2 * som + .28 * np.clip(-b, 0, 30)) + pele * 4.5 + np.clip((l - 55) / 25, 0, 1) * np.clip((4 - a) / 8, 0, 1) * 2.2; b = b - frio * (1.5 + 6.6 * som) + pele * 3
+    q = 1.2 * (1 - .25 * np.clip((a - 20) / 30, 0, 1)); im = cv2.cvtColor(cv2.merge([l, a * q, b * q]).astype(np.float32), cv2.COLOR_LAB2BGR)
+    p = cv2.resize(np.maximum(im - .70, 0), (270, 480), interpolation=cv2.INTER_AREA)
+    return im + cv2.resize(cv2.GaussianBlur(p, (0, 0), 7) * .30 + cv2.GaussianBlur(p, (0, 0), 26) * np.float32([.40, .30, .33]), (W, H))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 VIN = (1 - .30 * np.clip(((xx / W - .5) ** 2 * 1.5 + (yy / H - .48) ** 2 * 1.2) * 1.5, 0, 1))[..., None]
 BASE = (1 - .42 * np.clip((yy - 1000) / 500, 0, 1))[..., None]
@@ -77,15 +82,42 @@ def luz(f):
     if f < 12: return 0
     if f < 84: return {12: .75, 13: .9, 14: .25, 15: .12, 16: .7}.get(f, 1)
     return 1 if f < 578 else {578: .55, 579: .16, 580: .3}.get(f, 0)
+def png(n):
+    l = cv2.imread(f"{AQ}/assets/{n}", -1).astype(np.float32) / 255; l[..., :3] *= l[..., 3:]; return l
+def poe(l, larg, cx, cy):
+    """Arquivo da marca centralizado, sem distorcer."""
+    e = larg / l.shape[1]; l = cv2.GaussianBlur(l, (0, 0), .42 / e) if e < .8 else l
+    return cv2.warpAffine(l, np.float32([[e, 0, cx - larg / 2], [0, e, cy - l.shape[0] * e / 2]]), (W, H), flags=cv2.INTER_LINEAR)
+def caixa(al):
+    y, x = np.where(al > .5); return x.min(), x.max(), y.min(), y.max()
 def marca(f):
-    t = f - 588; im = np.zeros((H, W, 3), np.float32) + np.float32([.063, .039, .043])
-    g = np.exp(-(((xx - 540) / 520) ** 2 + ((yy - 880) / 420) ** 2))[..., None]; im += g * np.float32([.20, .042, .096]) * sua(t / 30)
-    l = cv2.imread(f"{AQ}/assets/logo-com-nome-fundo-escuro.png", -1).astype(np.float32) / 255; w = 780 * (1 + .02 * t / 72); h = w * l.shape[0] / l.shape[1]
-    k = sai(t / 22); l[..., :3] *= l[..., 3:]; e = w / l.shape[1]
-    l = cv2.GaussianBlur(l, (0, 0), max(.45 / e, (1 - k) * 26)); q = cv2.warpAffine(l, np.float32([[e, 0, 540 - w / 2], [0, e, 850 - h / 2]]), (W, H), flags=cv2.INTER_LINEAR)
-    im = im * (1 - q[..., 3:] * k) + q[..., :3] * k
-    for s, a, y, tm, wt, o in (("@vitorantonio.edita", 14, 1010, 42, 500, .92), ("Orçamento na DM", 22, 1078, 42, 600, 1)):
-        m, w = palavra(s, tm, wt, 0); k = sai((t - a) / 16); im = cola(im, m, 540 - w / 2 - 40, y - 40 - tm + (1 - k) * 16, k * o, (.96, .96, .94) if wt == 500 else (.70, .57, 1.))
+    """Assinatura: o triângulo acende como farol, a luz percorre o VA, o símbolo encaixa e o nome sai de trás dele."""
+    t = f - 588; im = np.zeros((H, W, 3), np.float32) + np.float32([.063, .039, .043]) * .8; ROXO = np.float32([1., .212, .478])
+    sb = png("simbolo-transparente.png"); lg = png("logo-com-nome-fundo-escuro.png"); al = lg[..., 3].max(0) > .5
+    vao = next(i for i in range(int(np.argmax(al)) + 60, len(al)) if not al[i:i + 12].any())     # espaço entre símbolo e nome
+    sx0, sx1, sy0, sy1 = caixa(lg[:, :vao, 3]); bx0, bx1, by0, by1 = caixa(sb[..., 3])
+    G = poe(sb, 4700 + 70 * t / 90, 900 - t * .7, 940)[..., 3]; lz = np.exp(-(((xx + (yy - 900) * .577 - (-500 + t * 34)) / 330) ** 2))   # VA gigante no fundo, só insinuado
+    im = im + (G * (.062 + .085 * lz) * sua(t / 14))[..., None] * ROXO
+    im = im + np.exp(-(((xx - 540) / 560) ** 2 + ((yy - 860) / 330) ** 2))[..., None] * ROXO * .13 * sua((t - 4) / 24)
+    LG = 830; e = LG / lg.shape[1]; k = sua((t - 24) / 16); Lb = (sx1 - sx0) * e                    # posição final do símbolo dentro do logo
+    fx, fy = 540 - LG / 2 + (sx0 + sx1) / 2 * e, 830 + ((sy0 + sy1) / 2 - lg.shape[0] / 2) * e
+    lb = 540 + (Lb - 540) * k; es = lb / (bx1 - bx0); px, py = 540 + (fx - 540) * k, 850 + (fy - 850) * k
+    q = poe(sb, es * sb.shape[1], px - ((bx0 + bx1) / 2 - sb.shape[1] / 2) * es, py - ((by0 + by1) / 2 - sb.shape[0] / 2) * es)
+    am = np.clip((q[..., 2] - q[..., 0]) * 3, 0, 1); d = xx + (yy - 850) * .577
+    liga = {0: .5, 1: .9, 2: .2, 3: .1, 4: .7}.get(t, 1.); fr = 150 + (t - 5) * 62; rev = np.clip((fr - d) / 130, 0, 1) if t < 24 else 1.
+    m = am * liga + (1 - am) * rev; borda = np.exp(-((d - fr + 60) / 70) ** 2) * (t > 5) * q[..., 3] * (1 - am)
+    im = im * (1 - (q[..., 3] * m)[..., None]) + q[..., :3] * m[..., None] + (borda * .75)[..., None]
+    br = cv2.resize(q[..., :3] * m[..., None] + borda[..., None] * .8, (270, 480), interpolation=cv2.INTER_AREA); fo = 1 + 1.6 * np.exp(-max(0, t - 4) / 7)
+    im = im + cv2.resize(cv2.GaussianBlur(br, (0, 0), 9) * .22 * fo + cv2.GaussianBlur(br, (0, 0), 34) * .42 * fo, (W, H)) * (1 - .45 * k)
+    if t > 39:                                                # nome do próprio arquivo do logo, revelado da esquerda para a direita
+        nm = lg.copy(); nm[:, :vao] = 0; j = sai((t - 40) / 18); x0 = 540 - LG / 2 + vao * e; w = poe(nm, LG, 540 - (1 - j) * 46, 830)
+        w = w * np.clip((x0 + (W - x0) * j * 1.15 - xx) / 90, 0, 1)[..., None] * np.clip((xx - x0 + 4) / 8, 0, 1)[..., None]; im = im * (1 - w[..., 3:]) + w[..., :3]
+    p, w = palavra("@vitorantonio.edita", 40, "m600", .004); j = sai((t - 44) / 16); im = cola(im, p, 540 - w / 2 - 40, 1010 - 80 + (1 - j) * 16, j * .95, (.961, .961, .941))
+    j = sai((t - 50) / 16)
+    if j > 0:                                                 # regra da marca: texto branco em caixa roxa
+        p, w = palavra("Orçamento na DM", 42, "m800", .002); y = 1118 + (1 - j) * 18; dx, dy = np.abs(xx - 540) - (w / 2 + 46 - 20), np.abs(yy - y) - (48 - 20)
+        r = np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) - 20; im = im + np.exp(-np.maximum(r, 0) / 46)[..., None] * ROXO * .12 * j; c = (np.clip(.5 - r, 0, 1) * j)[..., None]
+        im = im * (1 - c) + ROXO * c; im = cola(im, p, 540 - w / 2 - 40, y + 15 - 82, j, (.961, .961, .941))
     return im
 def plano(arg):
     p, so = arg; nome, a, b, c, t0, alt, j0, j1 = p; n = b - a; sf = f"{AQ}/saida/{nome}"
@@ -94,7 +126,7 @@ def plano(arg):
     rng = np.random.default_rng(a)
     if nome == "homem":
         import onnxruntime as ort; o = ort.SessionOptions(); o.intra_op_num_threads = 2; R = ort.InferenceSession(RVM, o); r = [np.zeros((1, 1, 1, 1), np.float32)] * 4; ac = np.zeros(2); ant = None
-        cuid, wc = palavra("cuidado", 262); cs, _ = palavra("E tem carro", 84)
+        tc = cabe("CUIDADO", 930); cuid, wc = palavra("CUIDADO", tc); cs, _ = palavra("E tem carro", 66)
     fr = le(c, t0, n, alt) if c else (None for _ in range(n)); ult = None
     for i in range(n):
         q = next(fr, ult); ult = q; f = a + i
@@ -124,8 +156,8 @@ def plano(arg):
                 k = sai((f - 102) / 22); al = al[0, 0]
                 if f > 88:
                     fundo = cv2.GaussianBlur(im, (0, 0), 5); m = cv2.GaussianBlur(cuid, (0, 0), max(.6, (1 - k) * 16))
-                    z = cv2.warpAffine(m, np.float32([[1, 0, 592 - wc / 2 - 40 + ac[0]], [0, 1, 672 - 302 + ac[1] + (1 - k) * 30]]), (W, H)) * k
-                    k2 = sai((f - 88) / 16); z = np.maximum(z, cv2.warpAffine(cs, np.float32([[1, 0, 592 - wc / 2 - 32 + ac[0]], [0, 1, 440 - 124 + ac[1] + (1 - k2) * 20]]), (W, H)) * k2) * (1 - al)
+                    z = cv2.warpAffine(m, np.float32([[1, 0, 585 - wc / 2 - 40 + ac[0]], [0, 1, 655 - 40 - tc + ac[1] + (1 - k) * 30]]), (W, H)) * k
+                    k2 = sai((f - 88) / 16); z = np.maximum(z, cv2.warpAffine(cs, np.float32([[1, 0, 585 - wc / 2 - 32 + ac[0]], [0, 1, 486 - 106 + ac[1] + (1 - k2) * 20]]), (W, H)) * k2) * (1 - al)
                     L = np.clip(fundo.mean(2, keepdims=True), 0, 1); cor = np.float32([.99, .95, .96]) * (.80 + .35 * L)
                     im = im * (1 - z[..., None] * .96) + cor * z[..., None] * .96
             if nome == "frente":                            # carro inteiro: as bordas do clipe somem no preto
