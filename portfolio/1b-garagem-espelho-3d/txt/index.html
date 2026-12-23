@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf8><style>
+@font-face{font-family:Arq;src:url(archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Mon;src:url(montserrat-latin-wght-normal.woff2);font-weight:100 900}
+html,body{margin:0;background:transparent}canvas{display:block}</style><canvas id=c width=1080 height=1920></canvas><script>
+const g=c.getContext('2d'),R='#7A36FF',W='#F5F5F0',A='#FFD60A',P='#0B0A10';
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const im={};const L=n=>new Promise(r=>{im[n]=new Image;im[n].onload=r;im[n].src=n+'.png'});
+const F=(s,w=900,st='expanded')=>{g.font=`${w} ${s}px Arq`;g.fontStretch=st;g.fontKerning='normal'},M=(s,w=700)=>{g.font=`${w} ${s}px Mon`;g.fontStretch='normal'};
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+// linha com máscara: cada palavra sobe de dentro da linha de base
+function linha(ws,x,y,s,t,o={}){const al=o.al||'left';F(s,900,o.st||'expanded');let sp=s*.22,tot=ws.reduce((a,w)=>a+g.measureText(w[0]).width,0)+sp*(ws.length-1),px=al=='center'?x-tot/2:x;
+ ws.forEach((w,i)=>{const wd=g.measureText(w[0]).width,k=out((t-i*.07)/.42),e=o.sai?io((t-o.sai-i*.03)/.20):0;if(t>i*.07&&e<1){g.save();g.beginPath();g.rect(px-20,y-s*1.02,wd+40,s*1.30);g.clip();g.shadowColor='rgba(5,3,12,.55)';g.shadowBlur=22;g.shadowOffsetY=5;g.fillStyle=w[1]||W;g.fillText(w[0],px,y+(1-k)*s*1.05-e*s*1.2);g.restore()}px+=wd+sp});return tot}
+function sub(tx,x,y,t,o={}){M(o.s||40,700);const k=out((t-.16)/.4),e=o.sai?io((t-o.sai)/.18):0,a=k*(1-e);if(a<=0)return;g.save();g.globalAlpha=a;g.textAlign=o.al||'left';g.shadowColor='rgba(5,3,12,.8)';g.shadowBlur=16;g.fillStyle=W;g.fillText(tx,x+(1-k)*-24*(o.al?0:1),y);g.restore()}
+function chapa(n,tx,x,y,t,sai){const k=out(t/.34),e=io((t-sai)/.18),a=k*(1-e);if(a<=0)return;g.save();g.globalAlpha=a;F(38,900,'expanded');const w1=66;M(30,800);const w2=g.measureText(tx).width+44;g.beginPath();g.rect(x,y,(w1+w2)*k,62);g.clip();g.fillStyle=R;rr(x,y,w1+16,62,14);g.fill();g.fillStyle=P;rr(x+w1,y,w2,62,14);g.fill();g.fillStyle=W;g.textBaseline='middle';g.textAlign='center';F(34,900,'expanded');g.fillText(n,x+w1/2,y+33);g.textAlign='left';M(28,800);g.fillText(tx,x+w1+22,y+33);g.restore()}
+function sombra(a,h=760){const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,`rgba(7,5,14,${a})`);q.addColorStop(.62,`rgba(7,5,14,${a*.62})`);q.addColorStop(1,'rgba(7,5,14,0)');g.fillStyle=q;g.fillRect(0,0,1080,h)}
+const PASSOS=[[2.0,3.5,'1','POR FORA','RODAS','pincel só delas, para não riscar'],[3.5,4.5,'2','POR FORA','ESPUMA','solta a sujeira antes do toque'],[4.5,6.0,'3','POR FORA','ENXÁGUE','leva a sujeira embora'],[6.0,7.5,'4','POR FORA','LUVA MACIA','dois baldes: sabão e enxágue'],[7.5,9.0,'5','POR FORA','SECAGEM','microfibra, sem marca de gota'],
+[9.0,10.5,'6','POR DENTRO','ASPIRAÇÃO','carpete limpo até o fundo'],[10.5,12.0,'7','POR DENTRO','SAÍDAS DE AR','pincel onde o pano não chega'],[12.0,13.25,'8','POR DENTRO','COURO','espuma e pincel macio'],[13.25,14.5,'8','POR DENTRO','COURO','a microfibra tira a sujeira'],[14.5,15.5,'9','POR DENTRO','HIDRATAÇÃO','couro protegido']];
+const X=76;
+window.desenha=t=>{g.clearRect(0,0,1080,1920);g.textBaseline='alphabetic';g.textAlign='left';
+ if(t<2){sombra(.45);const s=1.78;linha([['SEU'],['CARRO']],X,410,114,t-.05,{sai:s});linha([['TÁ'],['ASSIM?',A]],X,535,114,t-.20,{sai:s-.15})}
+ const p=PASSOS.find(q=>t>=q[0]&&t<q[1]);if(p){const u=t-p[0],d=p[1]-p[0],s=d-.17,cont=p[0]==13.25,ant=p[0]==12;sombra(p[3]=='POR DENTRO'?.86:.58);chapa(p[2],p[3],X,262,cont?9:u+.0,ant?99:cont?99:s);if(cont){chapa(p[2],p[3],X,262,1,1+s-u>1?9:1-(u-s))}
+  F(150,900,'expanded');let z=150;while(g.measureText(p[4]).width>860&&z>80){z-=4;F(z,900,'expanded')}
+  linha([[p[4]]],X,344+z*.80+26,z,cont?u+1:u-.05,{sai:ant?0:cont?s+1:s});sub(p[5],X+4,344+z*.80+26+70,u-.04,{sai:s});
+  // andamento
+  const n=+p[2];for(let i=1;i<=9;i++){const w=94,x=X+(i-1)*(w+9);g.fillStyle='rgba(245,245,240,.26)';rr(x,236,w,7,4);g.fill();const f=i<n?1:i>n?0:(p[0]==12?.5*u/d:cont?.5+.5*u/d:u/d);if(f>0){g.fillStyle=R;rr(x,236,w*f,7,4);g.fill()}}}
+ if(t>=15.5&&t<17.25){sombra(.50);linha([['FICA']],540,410,150,t-15.54,{al:'center',sai:1.52});linha([['ASSIM.']],540,560,150,t-15.64,{al:'center',sai:1.52})}
+ if(t>=17.25&&t<19){const u=t-17.25;sombra(.55);linha([['GARAGEM']],540,400,132,u-.04,{al:'center',sai:1.58});linha([['ESPELHO']],540,530,132,u-.14,{al:'center',sai:1.58});sub('Lavagem detalhada, por fora e por dentro.',540,606,u-.25,{al:'center',sai:1.55,s:38})}
+ if(t>=19){const u=t-19;sombra(.62,900);linha([['SEU'],['CARRO']],540,376,98,u-.05,{al:'center'});linha([['MERECE'],['ISSO.']],540,484,98,u-.15,{al:'center'});
+  const k=out((u-.35)/.45),b=1+.035*Math.sin(Math.PI*cl((u-1.3)/.32));if(k>0){g.save();g.translate(540,632+(1-k)*40);g.scale(b,b);g.globalAlpha=k;F(54,900,'expanded');const w=g.measureText('CHAMA NO WHATSAPP').width+100;g.shadowColor='rgba(122,54,255,.65)';g.shadowBlur=46;g.fillStyle=R;rr(-w/2,-58,w,116,58);g.fill();g.shadowBlur=0;g.fillStyle=W;g.textAlign='center';g.textBaseline='middle';g.fillText('CHAMA NO WHATSAPP',0,4);g.restore()}
+  const a=out((u-.7)/.5);g.save();g.globalAlpha=a;M(28,600);const q=im['logo-com-nome-fundo-escuro'],hh=60,ww=hh*q.width/q.height;g.textAlign='left';const tx='animação por';const w0=g.measureText(tx).width;const x0=540-(w0+18+ww)/2;g.fillStyle='rgba(245,245,240,.82)';g.textBaseline='middle';g.fillText(tx,x0,1370);g.drawImage(q,x0+w0+18,1370-hh/2,ww,hh);g.restore()}
+ // aviso
+ g.save();g.textBaseline='middle';g.textAlign='center';M(34,700);const tw=g.measureText('projeto demonstrativo • marca fictícia').width;g.globalAlpha=.94;g.fillStyle='rgba(11,10,16,.66)';rr(540-tw/2-28,1430,tw+56,62,31);g.fill();g.fillStyle=W;g.fillText('projeto demonstrativo • marca fictícia',540,1462);g.restore()}
+window.pronto=(async()=>{await Promise.all([document.fonts.load('900 100px Arq'),document.fonts.load('700 40px Mon'),L('logo-com-nome-fundo-escuro')]);return 1})()
+</script>
