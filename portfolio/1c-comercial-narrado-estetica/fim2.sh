@@ -1,5 +1,5 @@
 cd /tmp/claude-0/s/699197924864/scratchpad/pc; P=../pf/v/bin/python
-L=$(seq 140 171; seq 245 295; seq 440 499); for i in $L; do rm -f f/$(printf %04d $i).jpg; done
+L=$(seq 313 320; seq 366 373); for i in $L; do rm -f f/$(printf %04d $i).jpg; done
 echo $L | tr ' ' '\n' | awk '{print > "z_l" NR%4}'
 for j in 0 1 2 3; do $P monta.py f $(cat z_l$j) & done; wait; echo render $(date +%T); bash final_video.sh && echo exportou $(date +%T)
 N=entrega/estetica_comercial_narrado_37s

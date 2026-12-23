@@ -202,7 +202,7 @@ def quadro_final(f):
         im=A if f<57 else B if f>=78 else A*(1-bz[...,None])+B*bz[...,None]
         if 57<=f<80:g=np.exp(-(d/.035)**2)*.75+np.exp(-(d/.16)**2)*.28;im=im+(g*(.35+carro_mask(im)*.65))[...,None]*np.float32([1.,.95,.98])
         im=halo(im,.22,.75);im=vinheta(im,.30);im=grad_baixo(im,.42);av=SIM
-        im=legenda(im,[[('Você',3,0),('lembra',10,0)],[('de',22,0),('quando',25,0)]],f,33,t=112,y=1160);im=legenda(im,[[('seu',34,0),('carro',41,0)],[('brilhava',48,0)]],f,62,t=112,y=1160);im=legenda(im,[[('assim?',65,1)]],f,92,t=150,y=1230)
+        im=legenda(im,[[('Você',3,0),('lembra',10,0)],[('de',22,0),('quando',25,0)]],f,30,t=112,y=1160);im=legenda(im,[[('seu',34,0),('carro',41,0)],[('brilhava',48,0)]],f,61,t=112,y=1160);im=legenda(im,[[('assim?',65,1)]],f,92,t=150,y=1230)
         if f>=93:im=chicote(im,f-97,4,90,130)
     elif n=='tempo':
         im,M,q=cena(n,k,1.04+.04*u,.6,.5,liso=False);w=sm(Xg,.30,.42)*(1-sm(Xg,.72,.80));im=im*(1-w[...,None])+borra(im,90,46)*w[...,None];im=antes(im)*np.float32([.86,.98,1.06]);im=vinheta(im,.35);im=grad_baixo(im,.45);im=chicote(im,k,4,90,130);im=legenda(im,[[('O',97,0),('tempo,',99,0)]],f,121,t=112,y=1230)
@@ -214,7 +214,7 @@ def quadro_final(f):
         im,M,q=cena(n,k,1.02+.05*u);t=(f-176)/46;im=sem_letras(im,n,q,M);rz=mancha();km=np.clip((t*1.5-rz*.9-(Yg*.0))/.28,0,1).astype('f4');A=antes(fosco(im,n,q,M,1.));B=depois(brilhante(im),1.06,.95,.035,1.10);km=km[...,None];im=B*(1-km)+A*km
         im=halo(im,.2*(1-cl(t)),.75);e=1-.94*sm(np.float32(f),224,241);im=vinheta(im,.32+.3*cl((f-215)/20))*e;im=grad_baixo(im,.45);av=SIM
         ap=lambda f:1-.80*sm(np.float32(f),196,226) if f<228 else .2*(1-cl((f-228)/8))
-        im=legenda(im,[[('vão',172,0),('apagando',174,1)]],f,196,t=112,y=1160);im=legenda(im,[[('ele',196,0),('aos',200,0)],[('poucos.',206,0)]],f,238,t=112,y=1160,ap=lambda f:1-.85*sm(np.float32(f),212,234))
+        im=legenda(im,[[('vão',172,0),('apagando',174,1)]],f,193,t=112,y=1160);im=legenda(im,[[('ele',196,0),('aos',200,0)],[('poucos.',206,0)]],f,238,t=112,y=1160,ap=lambda f:1-.85*sm(np.float32(f),212,234))
     elif n=='garagem':
         im,M,q=cena(n,k,1.10-.06*sai(u),.5,.5);L=(1.35,.35,.12,1.2,.45,1.3,1.05)[k] if k<7 else 1.;im=cor(im,2.35*L,.55,.16*L,1.10);im=halo(im,.45,.7);im=vinheta(im,.35);im=grad_baixo(im,.55)
         im=legenda(im,[[('Aqui,',245,0)]],f,262,t=112,y=1230);im=legenda(im,[[('cada',266,0),('carro',277,0)],[('passa',289,0),('por',296,0)]],f,298,t=104,y=1160)
@@ -222,11 +222,11 @@ def quadro_final(f):
     elif n=='riscos':
         im,M,q=cena(n,k,1.06+.05*u,.55,.42);im=depois(im,1.12,.5,.08,1.15);im=halo(im,.3,.7);im=vinheta(im,.4);im=grad_baixo(im,.5);im=chicote(im,k,4,0,120)
         im=ret(im,735-10*u,650,k-6,'riscos finos',0,-112);im=ret(im,330-10*u,905,k-19,'marca de lavagem',0,112)
-        im=legenda(im,[[('por',296,0),('inspeção',301,1)]],f,316,t=104,y=1230);im=legenda(im,[[('antes',318,0),('de',327,0)],[('qualquer',334,0)]],f,343,t=104,y=1160)
+        im=legenda(im,[[('por',296,0),('inspeção',301,1)]],f,314,t=104,y=1230);im=legenda(im,[[('antes',318,0),('de',327,0)],[('qualquer',334,0)]],f,343,t=104,y=1160)
     elif n=='luz':
         im,M,q=cena(n,k,1.02+.05*u,.4,.6);x=-.15+1.3*io(u*1.05);v=np.exp(-((Xg+.22*Yg-.11-x)/.10)**2);gl=im@LUM;e=np.abs(cv2.Sobel(G(gl,1.6),5,1,0))+np.abs(cv2.Sobel(G(gl,1.6),5,0,1));im=depois(im,1.12,.45,.07,1.15)
         im=im*(1+.9*v[...,None])+(np.clip(e*1.3,0,1)*v)[...,None]*np.float32([1.,.32,.62])*1.3+(v*.10)[...,None]*ROXO;im=halo(im,.4,.7);im=vinheta(im,.4);im=grad_baixo(im,.5);im=soco(im,k,.07)
-        im=legenda(im,[[('produto',345,0)],[('encostar',359,0)]],f,370,t=104,y=1160);im=legenda(im,[[('na',371,0),('pintura.',374,0)]],f,386,t=104,y=1230)
+        im=legenda(im,[[('produto',345,0)],[('encostar',359,0)]],f,367,t=104,y=1160);im=legenda(im,[[('na',371,0),('pintura.',374,0)]],f,386,t=104,y=1230)
     elif n=='espuma':
         im,M,q=cena(n,k,1.04+.06*u,.4,.6,liso=False);h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV);v=G((((h[...,0]>40)&(h[...,0]<100)&(h[...,1]>.22)&(h[...,2]>.12)&(Yg<.42)&(Xg>.4)).astype('f4')),3);v=np.clip(cv2.dilate(v,np.ones((9,9)))*2,0,1)[...,None];im=inp(im,v[...,0])
         im=depois(im,.92,.55,.07,1.12);im=halo(im,.18,.8);im=vinheta(im,.38);im=grad_baixo(im,.45);im=clarao(soco(im,k,.14),k,.55,5);im=etapa(im,1,'ESPUMA',k-2,b-a-2)
@@ -239,7 +239,7 @@ def quadro_final(f):
         A=antes(fosco(im,n,q,M,1.));B=depois(brilhante(im),1.06,.95,.035,1.10);im=A*(1-bz[...,None])+B*bz[...,None]
         if 520<f<547:g=np.exp(-(d/.007)**2)*.95+np.exp(-(d/.05)**2)*.32;im=im+g[...,None]*np.float32([1.05,.72,.90])
         im=halo(im,.2,.75);im=vinheta(im,.3);im=grad_baixo(im,.45);im=soco(im,k,.08);av=SIM
-        im=legenda(im,[[('O',502,0),('resultado',512,0)]],f,521,t=108,y=1230);im=legenda(im,[[('não',524,0),('é',529,0)],[('milagre.',531,0)]],f,556,t=112,y=1160)
+        im=legenda(im,[[('O',502,0),('resultado',512,0)]],f,520,t=108,y=1230);im=legenda(im,[[('não',524,0),('é',529,0)],[('milagre.',531,0)]],f,556,t=112,y=1160)
     elif n=='polir':
         im,M,q=cena(n,k,1.03+.05*u,.6,.4,liso=False);im=depois(im,1.05,.8,.07,1.14);im=vinheta(im,.4);im=grad_baixo(im,.5);im=soco(im,k,.12);im=legenda(im,[[('É',560,0),('técnica,',564,1)]],f,593,t=112,y=1230)
     elif n in('pincel','duto'):
@@ -251,7 +251,7 @@ def quadro_final(f):
     elif n=='capo':
         im,M,q=cena(n,k,1.03+.06*u,liso=False);im=depois(im,1.1,.45,.09,1.16);im=halo(im,.45,.65);im=vinheta(im,.4);im=grad_baixo(im,.45);im=soco(im,k,.12);im=etapa(im,5,'ACABAMENTO',k-2,b-a-2)
     elif n=='chave':
-        im,M,q=cena(n,k,1.02+.05*u,.5,.3);im=im*np.float32([.93,.98,1.05]);im=depois(im,.84,.95,.04,1.12);im=vinheta(im,.45);im=grad_baixo(im,.6);im=soco(im,k,.07);im=legenda(im,[[('Você',755,0)],[('entrega',761,0)]],f,769,t=112,y=1160);im=legenda(im,[[('a',772,0),('chave,',775,0)]],f,792,t=112,y=1230)
+        im,M,q=cena(n,k,1.02+.05*u,.5,.3);im=im*np.float32([.93,.98,1.05]);im=depois(im,.84,.95,.04,1.12);im=vinheta(im,.45);im=grad_baixo(im,.6);im=soco(im,k,.07);im=legenda(im,[[('Você',755,0)],[('entrega',761,0)]],f,768,t=112,y=1160);im=legenda(im,[[('a',772,0),('chave,',775,0)]],f,792,t=112,y=1230)
     elif n=='pega':
         im,M,q=cena(n,k,1.04+.04*u,liso=False);im=im*np.float32([.90,.98,1.06]);im=depois(im,.80,.95,.04,1.16);im=vinheta(im,.45);im=grad_baixo(im,.6);im=soco(im,k,.09);im=legenda(im,[[('e',790,0),('busca',794,0)],[('o',804,0),('carro',809,0)]],f,822,t=112,y=1160)
     elif n=='farol':
