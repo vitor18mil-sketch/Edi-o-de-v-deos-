@@ -30,6 +30,8 @@ Responda sempre em português (Brasil).
   - `1a-metade-do-capo/`: estética real editado, 21 s, clipes do Pexels e fita roxa (**aprovado** em 23/12/2026). Antes e depois simulado, com aviso na tela.
   - Ordem atual (23/12/2026): 2B oficina animado (em produção) → 1C comercial narrado da estética (voz aprovada em 23/12/2026: "Moretti", ElevenLabs v4) → 2A oficina real → 2C oficina narrado → salão. Carrossel fora em todos os nichos, salvo se ele pedir.
   - O Vitor exige nível profissional: nada chapado ou básico, referências para tudo e um agente inspetor revisando o vídeo antes da entrega.
+- **Efeitos sonoros (o Vitor reclamou em 23/12/2026: "amador", "sons estranhos"):** nunca sintetizar efeito por código. Usar gravação real ou ElevenLabs (`ferramentas-som/gerar_efeitos.py`), gerar 4 opções de cada, escolher com `ferramentas-som/ouvir.py` (CLAP) e pôr o pico no quadro exato do impacto. Poucos efeitos, só onde algo acontece na tela. Conferir o equilíbrio acima de 300 Hz (celular).
+- Antes de entregar, um agente avalia o vídeo como **cliente do nicho decidindo se paga** (pedido dele em 23/12/2026).
 - **Lanchonete:** seguir o estilo de `referencias/lanchonete-motion.md` (referência que o Vitor pediu em 23/12/2026).
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
 - Reaproveitar `video-2-estilos/boneco.js` para fazer o personagem andar, correr, pular e acenar.
