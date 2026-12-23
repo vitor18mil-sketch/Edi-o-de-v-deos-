@@ -83,7 +83,10 @@ def simbolo(im,x,y,r,k,c1,c2):# porca sextavada com o "ponto certo" no meio
     cv2.fillPoly(o,[P(r)],1.,cv2.LINE_AA,3);im=im*(1-o[...,None])+c1*o[...,None];o[:]=0;cv2.circle(o,(int(x*8),int(y*8)),int(r*.40*q*8),1.,-1,cv2.LINE_AA,3);return im*(1-o[...,None])+c2*o[...,None]
 def quadro(f):
     s=[i for i in range(6) if CO[i]<=f][-1];k=f-CO[s];a,J=peca(f);im=fun(FU[s]);dy=44*(sai(k/20) if s==0 else 1-io(k/24) if s==1 else 0)
-    if dy>.5:a=cv2.warpAffine(a,np.float32([[1,0,0],[0,1,dy]]),(W,H));J={q:(v[0],v[1]+dy) for q,v in J.items()}
+    dx=0
+    if s==2:dx=40*io(k/14)*(1-io((k-50)/14));dy=-64*io((k-54)/20)        # disco longe da etiqueta; pastilha acima do aviso
+    if s==3 and k<7:u=(k+1)/8.;dy=-64*(1-(u*u*(3-2*u)*.35+.65*u**3))
+    if abs(dy)>.3 or abs(dx)>.3:a=cv2.warpAffine(a,np.float32([[1,0,dx],[0,1,dy]]),(W,H));J={q:(v[0]+dx,v[1]+dy) for q,v in J.items()}
     if s==0:
         fr=io((k-28)/10)*(1-io((k-64)/5));r=np.random.default_rng(f)
         if fr>0:
