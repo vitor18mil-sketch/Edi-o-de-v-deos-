@@ -26,8 +26,9 @@ Responda sempre em português (Brasil).
 - `apresentacao-vitor/`: vídeo 1 (showreel, aprovado). `video-2-estilos/`: vídeo 2 (5 estilos de animação, personagem com ossos).
 - `video-2-estilos-v2/`: versão nova do vídeo 2 (24 s, 30 fps, sem narração, entregue em 22/12/2026, aguardando aprovação). O Vitor **não gostou dele em vetor**: o vetorial é sem personagem. Sem tatuagem em nenhum estilo. O personagem não anda: usa poses desenhadas, sem deformar.
 - `portfolio/`: pacote de portfólio, 3 nichos (estética automotiva, oficina, salão) × 4 peças (animado, real editado, carrossel, comercial narrado). Uma peça por vez, só avança com o ok do Vitor. Marcas fictícias, com "projeto demonstrativo • marca fictícia" legível o tempo todo.
-  - `1b-garagem-espelho-3d/`: estética animado, 22 s, todo em 3D no Blender (entregue em 23/12/2026; ele mandou continuar). Próximas, depois do ok do 1A: 1D carrossel, 1C comercial narrado.
-  - `1a-metade-do-capo/`: estética real editado, 21 s, clipes do Pexels e fita roxa (entregue em 23/12/2026, aguardando o ok). Antes e depois simulado, com aviso na tela.
+  - `1b-garagem-espelho-3d/`: estética animado, 22 s, todo em 3D no Blender (entregue em 23/12/2026; ele mandou continuar). O Vitor **não quer o carrossel**.
+  - `1a-metade-do-capo/`: estética real editado, 21 s, clipes do Pexels e fita roxa (**aprovado** em 23/12/2026). Antes e depois simulado, com aviso na tela.
+  - Próximo nicho: oficina (ele pediu para ir direto em 23/12/2026; o comercial narrado da estética ficou para trás, confirmar com ele se ainda quer).
   - O Vitor exige nível profissional: nada chapado ou básico, referências para tudo e um agente inspetor revisando o vídeo antes da entrega.
 - **Lanchonete:** seguir o estilo de `referencias/lanchonete-motion.md` (referência que o Vitor pediu em 23/12/2026).
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.

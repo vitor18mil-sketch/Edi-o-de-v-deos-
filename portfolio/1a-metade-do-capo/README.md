@@ -1,6 +1,6 @@
 # 1A: estética automotiva, real editado ("Metade do capô")
 
-21 s, 1080x1920, 30 fps, 128,57 BPM (14 quadros por batida). Entregue em 23/12/2026, aguardando o ok do Vitor.
+21 s, 1080x1920, 30 fps, 128,57 BPM (14 quadros por batida). Entregue em 23/12/2026.
 
 - Linguagem gráfica: fita crepe roxa (etiquetas, transições, chamada final).
 - Filmagens: Pexels (links na `ficha.txt`). Não estão no repositório.
