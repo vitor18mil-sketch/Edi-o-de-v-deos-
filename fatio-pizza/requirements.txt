@@ -1,0 +1,8 @@
+skia-python==144.1
+opencv-python-headless
+numpy
+scipy
+soundfile
+# só para refazer o 3D ou os recortes:
+# bpy
+# onnxruntime

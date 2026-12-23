@@ -1,0 +1,9 @@
+import os,json,urllib.request as u,concurrent.futures as c
+H={"xi-api-key":os.environ["ELEVENLABS_API_KEY"],"Content-Type":"application/json"}
+def post(p,b,o):
+  try:open(o,'wb').write(u.urlopen(u.Request('https://api.elevenlabs.io'+p,json.dumps(b).encode(),H),timeout=110).read());print(o,os.path.getsize(o),flush=True)
+  except u.HTTPError as e:print(o,e.code,e.read()[:300],flush=True)
+M="Instrumental, high-energy fast food TV commercial, 126 BPM, funky Brazilian pop groove: punchy four-on-the-floor kick, tight claps, slap bass, bright brass stabs, cuica and pandeiro percussion, playful and appetizing. Starts immediately at full energy on the very first beat, no intro. Short drum break around 12 seconds, then even bigger. Clean final brass hit ending at 22 seconds. No vocals."
+S={'whoosh':("fast clean motion graphics whoosh, short, airy swipe",.7),'whoosh2':("deep fast cinematic whoosh transition with sub swell",1.0),'pop':("single cute bubble pop, UI motion graphics, dry, very short",.5),'splat':("juicy tomato splat burst impact, punchy, short",.8),'boom':("tight punchy sub impact hit, motion graphics, short tail",1.0),'sizzle':("hot oven pizza sizzling cheese bubbling close up",3.0),'stretch':("gooey melted cheese stretching, rubbery soft sticky stretch",1.5),'crunch':("very crispy pizza crust bite crunch, close up, single",.8),'fizz':("ice cubes clinking in glass and cold soda fizzing pour",1.8),'ding':("bright oven bell ding, single, clean",1.2),'slide':("quick paper card slides, series of fast swishes",.8)}
+J=[('/v1/music',{"prompt":M,"music_length_ms":25000},f'au/m{i}.mp3') for i in(1,2)]+[('/v1/sound-generation',{"text":t,"duration_seconds":max(.5,d),"prompt_influence":.6},f'au/{k}.mp3') for k,(t,d) in S.items()]
+with c.ThreadPoolExecutor(4) as e:list(e.map(lambda j:post(*j),J))

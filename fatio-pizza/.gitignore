@@ -1,0 +1,9 @@
+__pycache__/
+src/
+seg/
+seg*.log
+list.txt
+*.mp4
+*.wav
+r3/pull_*.jpg
+r3/mid_*.jpg

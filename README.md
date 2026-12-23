@@ -43,3 +43,7 @@ As fontes são Cinzel Bold (`f1.ttf`) e Montserrat Light, SemiBold e ExtraBold (
 ## Fontes das imagens
 
 Pexels (licença Pexels) e Mixkit (somente "Free License"). Uso gratuito, inclusive comercial, sem crédito obrigatório.
+
+## Outros projetos
+
+- [`fatio-pizza/`](fatio-pizza/README.md): vídeo animado de portfólio para pizzarias (marca fictícia FATIÔ), com guia para adaptar a cada cliente.
