@@ -1,7 +1,9 @@
-SALÃO ANIMADO: "A luz que acompanha o fio"
+SALÃO ANIMADO (versão 2): "A luz que acompanha o fio"
 Duração 15 s | 1080x1920 | 30 qps | H.264 | -14 LUFS
-TEXTOS: Seu cabelo perdeu a luz? / Fio a fio, no seu tom. / Luz sem deixar de ser você. / Studio Luz & Fio / MANDA “LUZ” NA DM / Descobre qual técnica combina com seu fio.
-Imagem: 3D próprio (cabelo, pincel, arco e luz feitos do zero). Não há foto nem pessoa real.
+TEXTOS: Seu cabelo perdeu a luz? / No seu tom. / A luz volta. / Luz sem deixar de ser você. / Studio Luz & Fio / MANDA “LUZ” NA DM / Descobre qual técnica combina com seu fio.
+Imagem: cabelo e pincel são filmagens reais do Pexels, vídeos 36707549, 3996898 e 3996899 (licença Pexels: uso comercial liberado, sem crédito obrigatório). Arco de luz, brilhos, cor e letras: animação própria.
+Efeito simulado: o cabelo apagado é tratamento de cor; a moça já é loira no clipe. O aviso "efeito de luz simulado" aparece na tela nessas cenas.
+A marca real que havia no cabo do pincel foi apagada. Nenhum rosto aparece. Não apresentar a moça como cliente.
 Letras: Playfair Display e Montserrat (licença aberta OFL, uso comercial liberado).
 Música e efeitos: ElevenLabs, plano Creator (termo de 09/10/2026): liberado para posts e anúncios pagos na internet; não vale para TV, rádio e cinema. Em vídeo entregue a cliente o termo não é claro: usar outra trilha ou confirmar com o ElevenLabs.
 Studio Luz & Fio é marca fictícia (projeto demonstrativo).

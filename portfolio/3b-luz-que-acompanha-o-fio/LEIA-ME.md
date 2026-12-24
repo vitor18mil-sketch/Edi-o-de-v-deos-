@@ -1,11 +1,12 @@
 # 3B: Salão animado, "A luz que acompanha o fio" (15 s)
-Cabelo em fios 3D (Blender/Cycles), mulher de costas, sem personagem em vetor. Marca fictícia Studio Luz & Fio.
-- `cabelo.py` gera os fios · `cena.py` material e corpo · `filme.py` luz, câmera e pincel (variável `SO`: `pincel`, `frente`, `fundo`, `cabelo`) · `lista.py` quadros-chave.
-- `monta.py` interpola, junta as camadas, corrige o tom e põe textos · `som_3b.py` mixagem · `final.sh` exporta e confere.
+Marca fictícia Studio Luz & Fio. **Versão 2: cabelo e pincel filmados de verdade** (Pexels 36707549, 3996898, 3996899); animação só no arco de luz, brilhos, cor e letras. A versão 1, em 3D, foi reprovada ("cabelo artificial", "pincel infantil") e está em `v1-reprovada-3d/`.
+Os clipes, a música e o vídeo pronto não ficam aqui (repositório público).
+- `prep.py` extrai os quadros e apaga a marca do cabo do pincel · `rvm.py` recorta o cabelo (Robust Video Matting) · `real.py` monta as cenas (usa funções de `monta.py`) · `roda.sh` renderiza em 4 processos · `capa2.py` capa · `som_3b2.py` mixagem · `final2.sh` exporta e confere · `anda.py` acha saltos e quadros parados.
 ## Lições
-- Renderizar mulher e cenário em **camadas separadas**: interpolar tudo junto deforma o arco. O cenário usa um movimento único (homografia).
-- Na borda do quadro, usar só o quadro-chave que tem imagem ali; repetir a borda "dobra" o cabelo.
-- Luz alta sobre a cabeça cria linha reta de brilho ("touca"): manter a luz baixa.
-- Laranja perto da raiz parece clareamento sem matização: puxar para mel/bege.
-- Pincel de mecha: chato, cerda reta, com produto na ponta. O redondo parece de maquiagem.
+- Cor de cabelo: manter a textura natural (gama e tom mel). Contraste local forte deixa com cara de peruca ou desenho.
+- RVM recorta fio fino muito bem, mas erra nas mangas e nos vãos entre as mechas. Braços: tirar dos dois lados em todas as cenas (`mangas`). Vãos com o cabelo aberto: manter só o que tem cor de fio (`vaos`). No fim, ficar só com a peça principal (`inteira`). Ponta de dedo na beirada: tirar pela cor rosada (`pele`) e alisar só o contorno (`lateral`).
+- Conferir o recorte em tamanho real nas bordas laterais, não só na folha de miniaturas: os dois defeitos graves passaram pela folha e só apareceram na revisão do agente.
+- Capa: escolher quadro sem borrão de movimento.
+- Câmera lenta a meia velocidade: fluxo óptico em posições .25/.75, para a nitidez não alternar.
+- Declarar na tela o efeito simulado (o cabelo apagado é tratamento de cor).
 - Chamada com a palavra entre aspas: MANDA “LUZ” NA DM.
