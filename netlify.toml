@@ -1,0 +1,5 @@
+# Site estático, sem etapa de build. Estas opções substituem as da tela da Netlify.
+[build]
+  base = "/"
+  publish = "site"
+  command = ""
