@@ -30,3 +30,20 @@ Endereço: `https://mixkit.co/free-stock-video/` + o número do vídeo na busca.
 | Efeitos | 60013, 60009, 440997, 445965, 737775, 737755, 147252, 583142, 177242, 447910 |
 
 **Letras:** Anton, Playfair Display, Barlow Condensed, Archivo Black, Baloo 2 e Montserrat (licença OFL).
+
+## Grade do site (v2, 24/12/2026)
+
+O site mostra seis peças, nesta ordem. Todas são projetos demonstrativos com marcas fictícias.
+
+| Arquivo em `site/midia/` | Peça | De onde vem |
+|---|---|---|
+| `ex-freio.mp4` | Oficina, freio explodido, 17 s | Drive; código e ficha no branch `claude/practical-ride-515de9`, `portfolio/2b-freio-explodido` |
+| `ex-fatio.mp4` | Pizzaria FATIÔ, 24 s | gerada de novo do branch `claude/hopeful-keller-9cxigj`, com selo aplicado na exportação |
+| `ex-espelho.mp4` | Garagem Espelho, comercial, 37 s | Drive; `portfolio/1c-comercial-narrado-estetica` |
+| `ex-pontocerto.mp4` | Oficina Ponto Certo, comercial, 30 s | Drive; `portfolio/2ac-oficina-real-e-narrado` |
+| `ex-salao.mp4` | Salão, "A luz volta", 15 s | Drive; `portfolio/3b-luz-que-acompanha-o-fio` |
+| `ex-barbearia.mp4` | Barbearia, "Sexta, 18h", 12 s | `projetos.py`, nesta pasta |
+
+Imagens: Pexels, Mixkit (licença livre) e 3D próprio. Voz, trilha e efeitos das cinco primeiras: ElevenLabs
+(plano Creator). Para vídeo entregue a cliente, usar outra trilha ou confirmar a licença.
+Letra de destaque do site: Playfair Display Bold Italic (OFL).

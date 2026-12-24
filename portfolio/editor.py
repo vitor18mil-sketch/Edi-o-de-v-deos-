@@ -234,7 +234,7 @@ class Filme:
                 masc = self.rec.pessoa(np.clip(im, 0, 1).astype(np.float32))
             im = poe(im, tx, masc if x.get('atras') else None, not x.get('atras') and not fundo)
         if not self.a.comparar:
-            im = poe(im, self.selo(1745 if fundo else 1560), None, False)
+            im = poe(im, self.selo(1745 if fundo else 1660), None, False)
         rng = np.random.default_rng(n)
         gr = cv2.resize(rng.normal(0, .02, (H // 2, W // 2)).astype(np.float32), (W, H))[..., None]
         im = np.clip(im + gr, 0, 1)
@@ -245,8 +245,12 @@ class Filme:
     def selo(self, y):
         if not hasattr(self, '_s'):
             c = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-            ImageDraw.Draw(c).text((W / 2, y), 'Exemplo de portfólio  ·  @vitorantonio.edita', anchor='mm',
-                                   font=ImageFont.truetype(f'{self.a.letras}/m600.ttf', 27), fill=(255, 255, 255, 175))
+            d = ImageDraw.Draw(c)
+            f = ImageFont.truetype(f'{self.a.letras}/m600.ttf', 30)
+            t = 'projeto demonstrativo  •  @vitorantonio.edita'
+            m = d.textlength(t, font=f) / 2 + 26
+            d.rounded_rectangle((W / 2 - m, y - 28, W / 2 + m, y + 28), 14, fill=(11, 10, 16, 190))
+            d.text((W / 2, y), t, anchor='mm', font=f, fill=(255, 255, 255, 255))
             x = np.asarray(c).astype(np.float32) / 255
             self._s = x[..., :3], x[..., 3:]
         return self._s
