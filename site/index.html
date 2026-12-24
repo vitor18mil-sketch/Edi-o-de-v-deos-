@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vitor Antonio, edição e animação</title>
-<meta name="claude:search" content="Site de uma página que vende edição e animação de vídeos curtos para negócios. A pessoa arrasta um comparador entre vídeo cru e editado, abre exemplos com som por tipo de negócio, troca entre cinco estilos num celular, vê preços e garantia e monta um pedido com valor e mensagem prontos. Todo preto com roxo, etapas em forma de linha do tempo de edição. Portfólio, landing page, orçamento.">
+<meta name="claude:search" content="Site de uma página que vende edição e animação de vídeos curtos para negócios. A pessoa arrasta um comparador entre vídeo cru e editado, abre exemplos com som por tipo de negócio, vê preços e garantia e monta um pedido com valor e mensagem prontos. Todo preto com roxo, etapas em forma de linha do tempo de edição. Portfólio, landing page, orçamento.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Vídeos animados e edição para negócios que querem transformar atenção em pedidos e agendamentos. Veja exemplos, preços e monte seu pedido.">
 <meta name="theme-color" content="#0B0A10">
@@ -94,15 +94,6 @@ h1 em{color:#9A66FF}
 #tocador video{height:min(82dvh,720px);aspect-ratio:9/16;border-radius:14px;background:#000}
 #tocador .tx{display:grid;gap:14px;justify-items:start}
 #fecha{position:absolute;z-index:2;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--cinza);color:#fff;font:400 26px/1 Arial;cursor:pointer}
-/* estilos */
-.est{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:24px 7vw;align-items:center}
-.est>div:first-child{display:grid;gap:24px}
-.est .cel{width:100%;max-width:330px;justify-self:center}
-#abas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-#abas button{grid-column:span 2;min-height:50px;padding:8px 6px;border:2px solid #4b4659;border-radius:10px;background:none;color:inherit;font:800 16px/1.2 Montserrat,Arial,sans-serif;cursor:pointer}
-#abas button:nth-child(n+4){grid-column:span 3}
-#abas button[aria-pressed=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
-#desc{font-size:19px;min-height:3.1em;max-width:40ch}
 /* etapas: linha do tempo de edicao */
 #tl{position:relative;padding-top:44px}
 #tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
@@ -179,12 +170,12 @@ header{position:sticky;top:0;z-index:9;background:var(--preto);border-bottom:1px
 #inicio{padding-top:48px}
 }
 @media(max-width:899px){
-.duo,.est,.ped,.quem,.hero,.par,.gar{grid-template-columns:minmax(0,1fr)}
-#comp,.est .cel{max-width:320px}
-.duo .txt,.est>div:first-child{display:contents}
+main section{padding-bottom:calc(48px + var(--menu))}
+#menu::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(#0B0A1000,var(--preto));pointer-events:none}
+.duo,.ped,.quem,.hero,.par,.gar{grid-template-columns:minmax(0,1fr)}
+#comp{max-width:320px}
+.duo .txt{display:contents}
 .duo ul,.duo .nota{order:2}#comp{order:1}
-.est .bt,.est .nota{order:2}.est .cel{order:1}
-#desc{min-height:3.1em;font-size:17px}
 .palco{justify-self:center;max-width:270px;margin-top:14px}
 #grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
 #grade figcaption{font-size:14px}#grade figcaption b{font-size:16px}#grade i{width:34px;height:34px;right:7px;bottom:7px}#grade i svg{width:14px}
@@ -195,7 +186,7 @@ header{position:sticky;top:0;z-index:9;background:var(--preto);border-bottom:1px
 .prazos,.regras,.planos,.piloto{grid-template-columns:minmax(0,1fr)}
 .planos>div,.planos>div:first-child{padding:24px 0;border:0;border-top:1px solid #3a3646}.planos>div:first-child{border:0;padding-top:0}
 .quem img{max-width:340px}
-#fim{padding-block:72px}
+#fim{padding-block:72px calc(72px + var(--menu))}
 #tocador .cx{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}#tocador video{height:auto;width:min(100%,calc(66dvh*9/16))}#tocador .tx{gap:8px;justify-self:stretch}#tocador .bt{justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -213,7 +204,7 @@ header{position:sticky;top:0;z-index:9;background:var(--preto);border-bottom:1px
    <div class="acoes"><a class="bt" href="#pedido">Pedir orçamento</a><a class="bt sec" href="#prova">Ver a diferença</a></div>
    <p class="nota">Piloto: 1 editado + 1 animado curto por R$&nbsp;297 • preço e prazo fechados antes de começar</p>
   </div>
-  <div class="palco"><div class="cel"><video id="v-abertura" src="midia/abertura.mp4" poster="midia/abertura.webp" muted loop playsinline preload="metadata" aria-label="Trechos de cinco estilos de vídeo animado, com exemplos fictícios"></video></div></div>
+  <div class="palco"><div class="cel"><video id="v-abertura" src="midia/abertura.mp4" poster="midia/abertura.webp" muted loop playsinline preload="metadata" aria-label="Vídeo animado de uma oficina, projeto demonstrativo com marca fictícia"></video></div></div>
  </div>
 </section>
 
@@ -248,18 +239,6 @@ header{position:sticky;top:0;z-index:9;background:var(--preto);border-bottom:1px
  </div>
 </section>
 
-<section id="estilos" data-m="prova">
- <div class="in">
-  <h2>Cinco jeitos de vender. Qual é o seu?</h2>
-  <div class="est">
-   <div><div id="abas"></div><p id="desc"></p>
-    <a class="bt" id="quero" href="#pedido">Quero um vídeo assim</a>
-    <p class="nota">Marcas e produtos fictícios, criados para mostrar cada estilo.</p></div>
-   <div class="cel"><video id="v-estilo" muted loop playsinline preload="none"></video></div>
-  </div>
- </div>
-</section>
-
 <section id="processo">
  <div class="in">
   <h2>Você cuida do negócio. O vídeo é <em>comigo.</em></h2>
@@ -282,7 +261,7 @@ header{position:sticky;top:0;z-index:9;background:var(--preto);border-bottom:1px
  <div class="in">
   <h2>Preço na tela, sem <em>“chama pra saber”.</em></h2>
   <div class="piloto">
-   <div><h3>Comece pelo piloto: 1 vídeo editado + 1 animado curto</h3><p>Você testa os dois serviços antes de assinar qualquer plano. O editado usa o seu material. O animado é curto e simples, no estilo Serviço ou Promoção.</p></div>
+   <div><h3>Comece pelo piloto: 1 vídeo editado + 1 animado curto</h3><p>Você testa os dois serviços antes de assinar qualquer plano. O editado usa o seu material. O animado é curto e simples, no estilo que você escolher.</p></div>
    <div><p class="sep">Avulsos: <s>R$&nbsp;398</s></p><div class="val"><small>R$</small>297</div></div>
    <div class="cred"><strong>R$&nbsp;150 viram crédito</strong><p>Fechou um plano mensal em até 7 dias? Esse valor é descontado da primeira mensalidade.</p></div>
   </div>
@@ -387,9 +366,8 @@ const EXEMPLOS=[
  ['pontocerto','Oficina, comercial completo','30 s','Responde ao medo de preço surpresa e de peça trocada à toa.','oficina mecânica'],
  ['salao','Salão de beleza','15 s','Faz a cliente imaginar o próprio cabelo e perguntar qual técnica combina.','salão de beleza'],
  ['barbearia','Barbearia','12 s','Lembra que ainda dá tempo de cortar na sexta e chama para agendar.','barbearia']];
-const ESTILOS=[['servico','Serviço','Mostra o problema e o resultado. Bom para oficina, estética e limpeza.'],['premium','Premium','Calmo e elegante. Bom para joia, clínica e marca autoral.'],['produto','Produto','O produto vira a estrela. Bom para loja e lançamento.'],['promocao','Promoção','Grita a oferta sem confundir. Bom para mercado e data especial.'],['pixel','Pixel','Cara de videogame. Bom para falar com público jovem.']];
+const ESTILOS=[['servico','Serviço'],['premium','Premium'],['produto','Produto'],['promocao','Promoção'],['pixel','Pixel']];
 const QTS=[[2,'Piloto: 1 editado + 1 animado'],[1,'1 vídeo'],[4,'4 por mês'],[8,'8 por mês'],[12,'12 por mês']];
-const PIL=['ajuda','servico','promocao'];
 const PRECO={1:149,2:297,4:697,8:1197,12:1897},NOME={1:'Vídeo avulso',2:'Piloto',4:'Plano Essencial',8:'Plano Crescimento',12:'Plano Dominante'};
 
 /* videos: tocam so quando visiveis; o botao respeita a escolha da pessoa */
@@ -416,13 +394,6 @@ capa.onload=desenha;capa.src='midia/antes-depois.jpg';corte.oninput=desenha;
 const roda=()=>{if(!vc.paused){desenha();requestAnimationFrame(roda)}};vc.addEventListener('playing',roda);vc.addEventListener('seeked',desenha);
 
 
-/* estilos */
-const ve=$('#v-estilo');let atual=0;
-$('#abas').innerHTML=ESTILOS.map((e,i)=>`<button type="button" id="aba-${e[0]}" data-i="${i}">${e[1]}</button>`).join('');
-const troca=i=>{atual=i;const e=ESTILOS[i];$('#desc').textContent=e[2];ve.poster=`midia/${e[0]}.webp`;ve.src=`midia/${e[0]}.mp4`;ve.setAttribute('aria-label',`Exemplo fictício no estilo ${e[1]}`);
- $$('#abas button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(ve.vis&&!ve.parou)ve.play().catch(()=>{})};
-$('#abas').onclick=e=>{const b=e.target.closest('button');if(b)troca(+b.dataset.i)};troca(0);
-$('#quero').onclick=()=>{$('#e-'+ESTILOS[atual][0]).checked=true;$('#t-ani').checked=true;if(!PIL.includes(ESTILOS[atual][0])&&$('#q-2').checked)$('#q-1').checked=true;conta()};
 $('#t-quero').onclick=()=>{if(!$('#ramo').value.trim())$('#ramo').value=ex[4];toc.close();conta()};
 
 /* contato: copia a mensagem e abre a DM, ou abre o WhatsApp ja preenchido */
@@ -438,7 +409,6 @@ $('#qts').innerHTML=QTS.map(q=>`<label><input type="radio" name="qt" id="q-${q[0
 $('#ests').innerHTML=[['ajuda','Me ajude a escolher'],...ESTILOS].map((e,i)=>`<label><input type="radio" name="est" id="e-${e[0]}" value="${e[1]}"${i?'':' checked'}><span>${e[1]}</span></label>`).join('');
 const rs=n=>'R$\u00a0'+n.toLocaleString('pt-BR',{minimumFractionDigits:n%1?2:0});
 const conta=()=>{const pil=$('#q-2').checked;$('#f-tipo').hidden=pil;$('#l-est').textContent=pil?'Estilo do vídeo animado':'Qual estilo?';
- $$('[name=est]').forEach(e=>{const fora=pil&&!PIL.includes(e.id.slice(2));e.parentNode.hidden=fora;if(fora&&e.checked)$('#e-ajuda').checked=true});
  const g=n=>$(`[name=${n}]:checked`).value,q=+g('qt'),an=!pil&&g('tipo')==='ani',mes=q>2;
  const t=an&&q===1?249:PRECO[q]+(an?100*q:0),nome=NOME[q],est=g('est'),ramo=$('#ramo').value.trim();
  $('#nome').textContent=nome+(an?' com animação':pil?': 1 editado + 1 animado curto':'');$('#total').textContent=rs(t);
