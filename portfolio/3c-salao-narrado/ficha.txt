@@ -7,3 +7,4 @@ Edição da imagem: a marca do salão original foi apagada da capa da cliente. N
 Letras: Playfair Display e Montserrat (licença aberta OFL, uso comercial liberado).
 Som: voz e música do ElevenLabs, plano Creator (termo de 09/10/2026): música liberada para posts e anúncios pagos na internet; não vale para TV, rádio e cinema. Em vídeo entregue a cliente o termo da música não é claro: usar outra trilha ou confirmar com o ElevenLabs. Secador (Freesound 272446): gravação real, domínio público (CC0).
 Studio Luz & Fio é marca fictícia (projeto demonstrativo).
+Rosto: aparecem pessoas reconhecíveis. O Pexels não garante autorização de imagem delas: usar como portfólio, não em anúncio pago, e nunca sugerir que são clientes, funcionários ou que recomendam o serviço.

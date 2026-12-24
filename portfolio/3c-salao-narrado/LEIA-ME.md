@@ -1,5 +1,5 @@
 # 3C: Salão narrado, "De volta à sua luz" (37 s)
-Marca fictícia Studio Luz & Fio. Voz "Bianca" (opção 2, escolhida pelo Vitor em 24/12/2026). Só filmagem real (Pexels; IDs na `ficha.txt`). Entregue em 24/12/2026, aguardando ok.
+Marca fictícia Studio Luz & Fio. Voz "Bianca" (opção 2, escolhida pelo Vitor em 24/12/2026). Só filmagem real (Pexels; IDs na `ficha.txt`). Entregue em 24/12/2026, **aprovado** em 24/12/2026.
 
 Clipes, voz, música e vídeo pronto não ficam aqui (repositório público).
 - `ext.sh` extrai os quadros · `voz_mapa.py` liga cada palavra ao quadro · `s3c.py` monta as cenas (`s3c.py PASTA q1 q2…` testa; `s3c.py PASTA p INICIO FIM` renderiza) · `roda.sh` renderiza em 4 processos · `mus3c.py` gera a música · `som_3c.py` mixagem (usa `ferramentas-som/mesa.py`) · `capa.py` capa · `final.sh` exporta e confere · `leve.sh` versão de WhatsApp de 5 MB em duas passadas · `anda.py` acha saltos e quadros parados.
