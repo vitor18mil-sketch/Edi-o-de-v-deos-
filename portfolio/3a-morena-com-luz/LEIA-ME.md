@@ -1,5 +1,5 @@
 # 3A: Salão real editado, "Morena com luz" (22 s)
-Marca fictícia Studio Luz & Fio. Só filmagem real (Pexels; IDs na `ficha.txt`). Entregue em 24/12/2026, aguardando ok.
+Marca fictícia Studio Luz & Fio. Só filmagem real (Pexels; IDs na `ficha.txt`). Entregue em 24/12/2026, **aprovado** em 24/12/2026.
 
 Os clipes, a música e o vídeo pronto não ficam aqui (repositório público).
 - `amplia.py` amplia os quadros da chapinha · `antes.py` simula o castanho sem luz · `s3a.py` monta as cenas (`s3a.py PASTA q1 q2…` testa quadros; `s3a.py PASTA p INICIO FIM` renderiza) · `roda.sh` renderiza em 4 processos · `capa.py` capa · `som_3a.py` mixagem (usa `ferramentas-som/mesa.py`) · `esc_3a.py` e `mus3a.py` escolha de efeitos e música · `final.sh` exporta e confere · `anda.py` acha saltos e quadros parados · `pisca.py` acha piscadas.
