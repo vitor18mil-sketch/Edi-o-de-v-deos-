@@ -1,5 +1,5 @@
 # 3B: Salão animado, "A luz que acompanha o fio" (15 s)
-Marca fictícia Studio Luz & Fio. **Versão 3: filmagem inteira, sem recorte** (Pexels 36707549, 3996898, 3996899). Animação só no arco de luz, brilhos, cor e letras. Entregue em 24/12/2026, aguardando ok.
+Marca fictícia Studio Luz & Fio. **Versão 3: filmagem inteira, sem recorte** (Pexels 36707549, 3996898, 3996899). Animação só no arco de luz, brilhos, cor e letras. Entregue em 24/12/2026; o Vitor respondeu "Pode continuar".
 - Versão 1 (3D), reprovada: "cabelo artificial", "pincel infantil" → `v1-reprovada-3d/`
 - Versão 2 (cabelo recortado, sem braços), reprovada: "muitos efeitos sonoros sem sentido", "cortando o cabelo", "parece um fantasma" → `v2-reprovada-recorte/`
 

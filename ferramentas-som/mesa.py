@@ -17,6 +17,7 @@ class Mesa:
         y=Pedalboard([HighpassFilter(hp),LowpassFilter(lp)])(y.astype('f4'),SR).astype(float);e=librosa.feature.rms(y=y.mean(0),frame_length=256,hop_length=64)[0]
         if al=='ini':i0=np.where(e>e.max()*.06)[0][0]*64;y=y[:,i0:];a=t
         elif al=='fim':a=t-np.where(e>e.max()*.12)[0][-1]*64/SR
+        elif al=='x':a=t
         else:a=t-e.argmax()*64/SR
         if dur:y=y[:,:int(dur*SR)]
         L=y.shape[1];c=min(L//2,max(1,int(ent*SR)));y[:,:c]*=np.linspace(0,1,c)**1.4;c=min(L//2,int(sai*SR));y[:,-c:]*=np.linspace(1,0,c)**1.3
