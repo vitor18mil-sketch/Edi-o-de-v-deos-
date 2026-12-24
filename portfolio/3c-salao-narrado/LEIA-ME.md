@@ -13,3 +13,9 @@ Clipes, voz, música e vídeo pronto não ficam aqui (repositório público).
 - Abrir com a primeira frase já escrita no quadro 0.
 - Tempos de palavra do ElevenLabs podem vir adiantados no começo das frases: conferir com transcrição.
 - `s3c.py p INICIO FIM` pula quadros que já existem: apagar os antigos antes de refazer um trecho.
+
+## Versão 2 (24/12/2026, 36,5 s, a pedido do Vitor; aguardando ok)
+- Mudou só o ritmo: 1 s do resultado antes do gancho, cartão final de 7 s para 3,5 s com marca, "MANDA LUZ NA DM" e assinatura juntos, cabelo com contraste e brilho levemente reforçados. Narração, letras e selo iguais; mesma trilha, com os compassos reencaixados.
+- `v2.py` reaproveita os quadros da v1 (n = v1 + 30) e renderiza só os novos · `som_3c2.py` · `final2.sh` · `leve2.sh` · `anda2.py` · `capabase.py` (quadro limpo da capa).
+- Capa nova em `../capas-grade/`.
+- Lição: reforçar contraste no cabelo estoura a pele clara; `pele()` em `v2.py` segura só as altas luzes, com textura.

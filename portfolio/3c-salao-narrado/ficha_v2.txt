@@ -1,0 +1,9 @@
+SALÃO, COMERCIAL NARRADO, VERSÃO 2: "De volta à sua luz"
+Duração 36,5 s | 1080x1920 | 30 qps | H.264 | -14 LUFS
+NARRAÇÃO (voz "Bianca", biblioteca do ElevenLabs, modelo v4): Tem dias em que o espelho não mostra quem você é. Aqui, tudo começa com uma conversa: o seu histórico, as suas químicas, e o que você quer ver. Antes de qualquer mecha, o teste. Porque cabelo bonito se constrói com segurança. Luz desenhada pro seu tom, tratamento junto, e uma cor pensada pra crescer bonita com você. Não é virar outra pessoa. É voltar a se reconhecer, com luz. Studio Luz e Fio. Manda LUZ na DM, e agenda a sua avaliação.
+Tela final: MANDA “LUZ” NA DM / e agenda a sua avaliação.
+Imagem: só filmagem real do Pexels, todas do mesmo salão. Vídeos 3996906, 3996981, 3996909, 3996890, 3996905, 3996893, 3996899, 3996900, 3996980, 3996976, 3997179, 3997183 e 3997177 (licença Pexels: uso comercial liberado, sem crédito obrigatório).
+Edição da imagem: abre com 1 s do resultado antes do gancho. No resultado final (abertura e do segundo 24 em diante), contraste e brilho do cabelo levemente reforçados, sem mudar cor nem forma. a marca do salão original foi apagada da capa da cliente. Na palavra "luz", a luz quente é efeito de edição no quadro inteiro; a cor do cabelo não foi trocada por mechas. As mulheres são modelos de banco de imagem: não apresentar como clientes nem como resultado de um salão real.
+Letras: Playfair Display e Montserrat (licença aberta OFL, uso comercial liberado).
+Som: voz e música do ElevenLabs, plano Creator (termo de 09/10/2026): música liberada para posts e anúncios pagos na internet; não vale para TV, rádio e cinema. Em vídeo entregue a cliente o termo da música não é claro: usar outra trilha ou confirmar com o ElevenLabs. Secador (Freesound 272446): gravação real, domínio público (CC0).
+Studio Luz & Fio é marca fictícia (projeto demonstrativo).
