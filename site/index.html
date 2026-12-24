@@ -28,8 +28,8 @@
 @font-face{font-family:Playfair;font-style:italic;font-weight:400 900;font-display:swap;src:url(fontes/playfair-italica.woff2) format("woff2")}
 :root{color-scheme:dark;--preto:#0B0A10;--roxo:#7A36FF;--amarelo:#FFD60A;--branco:#F5F5F0;--cinza:#2A2A30;--suave:#B9B6C6;--menu:64px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:8px}
-body{margin:0;background:var(--preto);color:var(--branco);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(var(--menu) + env(safe-area-inset-bottom,0px))}
+html{scroll-behavior:smooth;scroll-padding-top:var(--menu)}
+body{margin:0;background:var(--preto);color:var(--branco);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3,summary,b,strong,.bt,legend{font-weight:800}
 h1,h2,h3,p,figure{margin:0}
 h1{font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -52,14 +52,15 @@ section+section{border-top:1px solid var(--cinza)}
 .pp{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border:0;border-radius:50%;background:#0B0A10cc;cursor:pointer;z-index:3;display:grid;place-items:center}
 .pp svg{width:18px;fill:var(--branco)}
 /* topo e menu */
-header{padding:14px max(5vw,20px)}
-.topo{max-width:1180px;margin:auto}
+/* no celular a linha do logo sobe com a rolagem e só o menu fica preso no topo */
+header{position:sticky;top:-64px;z-index:9;background:var(--preto)}
+.topo{max-width:1180px;margin:auto}.topo .logo{height:64px;margin-inline:max(5vw,20px)}
 .logo{display:inline-flex;gap:10px;align-items:center;min-height:44px;text-decoration:none;font-weight:800}
 .logo svg{width:46px}
-#menu{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--preto);border-top:1px solid var(--cinza);padding-bottom:env(safe-area-inset-bottom,0px)}
+#menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--preto);border-block:1px solid var(--cinza)}
 #menu a{height:var(--menu);display:grid;justify-items:center;align-content:center;gap:4px;font-size:13px;line-height:1.1;text-decoration:none;color:var(--suave)}
 #menu svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#menu a[aria-current]{color:var(--branco);font-weight:800;box-shadow:inset 0 3px var(--roxo)}
+#menu a[aria-current]{color:var(--branco);font-weight:800;box-shadow:inset 0 -3px var(--roxo)}
 /* abertura */
 #inicio{padding-block:12px 48px;overflow:hidden}
 .hero{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);column-gap:5vw;align-items:center}
@@ -164,16 +165,16 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-betwe
 footer svg{width:64px}footer a{min-height:44px;display:inline-flex;align-items:center}
 @media(min-width:900px){
 :root{--menu:0px}html{scroll-padding-top:80px}
-header{position:sticky;top:0;z-index:9;background:var(--preto);border-bottom:1px solid var(--cinza)}
-.topo{display:flex;justify-content:space-between;align-items:center}
-#menu{position:static;display:flex;gap:8px;border:0}
+header{top:0;padding:14px max(5vw,20px);border-bottom:1px solid var(--cinza)}
+.topo .logo{height:auto;margin:0}.topo{display:flex;justify-content:space-between;align-items:center}
+#menu{display:flex;gap:8px;border:0}
 #menu a{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;font-size:15px;border-radius:10px}#menu svg{width:19px}
 #menu a[aria-current]{box-shadow:none;background:var(--cinza)}
 #inicio{padding-top:48px}
 }
 @media(max-width:899px){
-main section{padding-bottom:calc(48px + var(--menu))}
-#menu::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:32px;background:linear-gradient(#0B0A1000,var(--preto));pointer-events:none}
+main section{padding-bottom:80px}
+main #inicio{padding-top:36px}
 .duo,.ped,.quem,.hero,.par,.gar{grid-template-columns:minmax(0,1fr)}
 #comp{max-width:320px}
 .duo .txt{display:contents}
@@ -188,7 +189,7 @@ main section{padding-bottom:calc(48px + var(--menu))}
 .prazos,.regras,.planos,.piloto{grid-template-columns:minmax(0,1fr)}
 .planos>div,.planos>div:first-child{padding:24px 0;border:0;border-top:1px solid #3a3646}.planos>div:first-child{border:0;padding-top:0}
 .quem img{max-width:340px}
-#fim{padding-block:72px calc(72px + var(--menu))}
+#fim{padding-block:72px}
 #tocador .cx{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}#tocador video{height:auto;width:min(100%,calc(66dvh*9/16))}#tocador .tx{gap:8px;justify-self:stretch}#tocador .bt{justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
