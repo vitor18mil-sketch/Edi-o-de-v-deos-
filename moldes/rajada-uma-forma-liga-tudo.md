@@ -13,13 +13,14 @@ Usar só a característica. Não repetir disco de vinil, cartões, textos nem tr
 - 9,8 a 12,6 s: palavra grande sobre a onda do som, com inversão de cor em meio quadro na batida.
 - 12,7 a 13,5 s: cartões trocando no mesmo lugar.
 - 14,7 a 20 s: chamada parada.
+- Música: batida de hip-hop com edição de DJ. O grave some por uns 2 s (6,5 a 8,2 s) e volta de uma vez; no fim (17,5 s) sobra só o reverb.
 - Letras: grossa, fina, contorno, itálica com serifa e manuscrita na mesma frase.
 - Ponto fraco: fala com editor, não com dono de negócio.
 
 ## Direção do Vitor (25/12/2026)
 **Fora dos nichos.** O vídeo mostra o poder de edição, para qualquer pessoa assistir, com temas fortes e bons que se encaixem na edição. A primeira ideia ("Tudo vira play", com pizza, farol e mecha) ficou para trás por isso.
 
-## Ideia proposta no lugar: "Um segundo" (teste em `portfolio/um-segundo/`, aguardando ok)
+## Ideia proposta no lugar: "Um segundo" (teste aprovado; vídeo completo em `portfolio/um-segundo/completo/`, aguardando ok)
 A forma que liga tudo é o círculo, com imagens universais; o tema é o tempo. Cerca de 20 s:
 1. Olho abre no escuro.
 2. Rajada: íris, eclipse, lua, relógio, gota, vela vista de cima, planeta, túnel.

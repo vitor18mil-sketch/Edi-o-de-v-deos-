@@ -1,6 +1,6 @@
 # Um segundo (poder de edição, fora dos nichos)
 
-Teste de 5,6 s feito em 25/12/2026, **aguardando ok do Vitor**. O resto do vídeo (cerca de 20 s) só depois do ok.
+Teste de 5,6 s feito em 25/12/2026, **aprovado pelo Vitor** no mesmo dia. O vídeo completo está em `completo/`.
 
 - Olho abre no escuro ("um segundo"), a câmera entra na pupila e a pupila vira o eclipse.
 - Rajada de 18 imagens reais no mesmo círculo (raio crescente), a 150 batidas por minuto: 12 quadros por batida, cortes de 6 e de 3 quadros.
