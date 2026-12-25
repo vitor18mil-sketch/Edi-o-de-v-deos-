@@ -19,7 +19,7 @@ Usar só a característica. Não repetir disco de vinil, cartões, textos nem tr
 ## Direção do Vitor (25/12/2026)
 **Fora dos nichos.** O vídeo mostra o poder de edição, para qualquer pessoa assistir, com temas fortes e bons que se encaixem na edição. A primeira ideia ("Tudo vira play", com pizza, farol e mecha) ficou para trás por isso.
 
-## Ideia proposta no lugar: "Um segundo" (aguardando ok, nada foi feito)
+## Ideia proposta no lugar: "Um segundo" (teste em `portfolio/um-segundo/`, aguardando ok)
 A forma que liga tudo é o círculo, com imagens universais; o tema é o tempo. Cerca de 20 s:
 1. Olho abre no escuro.
 2. Rajada: íris, eclipse, lua, relógio, gota, vela vista de cima, planeta, túnel.
