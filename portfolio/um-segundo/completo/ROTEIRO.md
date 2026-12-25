@@ -1,6 +1,6 @@
 # Um segundo: vídeo completo (28,8 s, 9:16, 30 fps, 150 batidas por minuto)
 
-Pedido do Vitor em 25/12/2026: 25 a 30 s, uma coisa se transforma na outra, em looping, sem ficar preso no olho, hip-hop com reverb, quedas, subidas e remix. **Aguardando ok.**
+Pedido do Vitor em 25/12/2026: 25 a 30 s, uma coisa se transforma na outra, em looping, sem ficar preso no olho, hip-hop com reverb, quedas, subidas e remix. **Versão 1 não aprovada em 25/12/2026** (sem identidade, fora do ritmo, partes que não casam, música parecendo cortada em 4,8 s). A versão 2 será montada sobre a música que o Vitor vai mandar.
 
 | Quadros | Imagem | Letra | Som |
 |---|---|---|---|
