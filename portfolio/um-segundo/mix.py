@@ -27,13 +27,13 @@ poe('sobe_3',T(47.6),-9,sai=.01)
 import sys
 M,fase,bpm=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]);b=60/bpm;c0=int(sys.argv[4])
 poe(M,T(48),-5.5,dur=T(72.4),ini=fase+c0*b-.004,sai=.02,dst=mu,ent=.002)
-poe('bate_3',T(48),-6,pres=12,dur=.9,sai=.5)
+poe('final_0',T(48),-6,pres=4,dur=.75,sai=.5);poe('fogos_0',T(48),-9,dur=.4,sai=.2,lp=7000);poe('bate_3',T(48),-6,pres=12,dur=.9,sai=.5)
 poe('turbina_0',T(85.5),-12,dur=.5,sai=.2);poe('fogos_1',T(93),-11,dur=.5,sai=.2);poe('gota_2',T(114),-12,sai=.1)
 poe('bate_3',T(120),-1.5,pres=16,sai=.8,semi=-3);poe('final2_1',T(120),-4,sai=.9,pres=6);poe('final_0',T(120),-4,sai=.6);poe('bate_0',T(121),-9,pres=12,sai=.6)
 poe('gota_0',T(132),-17);poe('tique_2',T(144),-12,pan=-.2);poe('tique_2',T(156),-13,pan=.2,semi=-2)
 mu=Pedalboard([LowShelfFilter(140,-7),PeakFilter(2400,4,.7),HighShelfFilter(6000,4)])(mu.astype('f4'),SR).astype(float)*1.55
 rv=Pedalboard([Reverb(room_size=.55,damping=.5,wet_level=.16,dry_level=.92)])(fx.astype('f4'),SR).astype(float)
-x=(mu+rv)[:,:N];c=int(.05*SR);x[:,-c:]*=np.linspace(1,0,c)
+x=(mu+rv)[:,:N];c=int(.42*SR);x[:,-c:]*=np.linspace(1,0,c)**1.5
 x=Pedalboard([HighpassFilter(28),Compressor(-13,1.7,10,120)])(x.astype('f4'),SR).astype(float);me=pl.Meter(SR,block_size=.4);g=0.;teto=10**(-2.2/20)
 for _ in range(10):
     y=x*10**(g/20);L=int(.004*SR);k=np.minimum(1,teto/np.maximum(abs(y).max(0),1e-9));k=uniform_filter1d(minimum_filter1d(k,2*L+1),L);z=np.clip(y*k,-teto,teto);g+=-14-me.integrated_loudness(z.T)

@@ -20,7 +20,7 @@ def tela(n):
     for f in Q[:7]:
         f=np.array(f);sx,sy=R0/rx,R0/ry
         g=cv2.resize(f,None,fx=sx,fy=sy,interpolation=cv2.INTER_AREA if sx<1 else cv2.INTER_CUBIC);x,y=cx*sx,cy*sy
-        if n=='fogos':
+        if False:
             v=g[:int(2*y)] ;g=g.copy();novo=int(R0*1.05-y)+40
             esp=g[int(2*y):int(2*y)+novo][::-1];g=np.vstack([esp,g]);y+=novo
         h,w=g.shape[:2];c=CV//2;l,tp=int(round(c-x)),int(round(c-y));r,b=CV-l-w,CV-tp-h
@@ -78,7 +78,8 @@ def acaba(im,k,ca=0.,tom=1.):
 def raio(f):
     """raio do circulo ao longo da rajada: cresce sem parar e bate na batida"""
     u=(f-48)/(FIM-48);b=(f-48)%12;return (352+58*u)*(1+.055*math.exp(-b/1.7))
-def rajada(f,n=7):
+def rajada(f,n=9):
+    if f in[z[0] for z in RJ]:n=28
     j=max(i for i,r in enumerate(RJ) if r[0]<=f+1e-6);t0,nm,gi=RJ[j];fim=RJ[j+1][0] if j+1<len(RJ) else FIM
     Q=np.load(f'q/{nm}_t.npy',mmap_mode='r');k=f-t0;im=np.array(Q[min(len(Q)-1,k)]);ac=np.zeros((H,W,3),'f4')
     for s in range(n):

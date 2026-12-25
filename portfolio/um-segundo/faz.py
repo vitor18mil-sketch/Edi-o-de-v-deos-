@@ -34,7 +34,7 @@ def Rini(f):
     if f<30:return 292+26*ease(f/30)
     u=(f-30)/18;return 318*(1640/318)**(u**2.3)
 def ini(f):
-    k=14+6*cl(f/15) if f<15 else 20+8.5*cl((f-15)/17)**.9 if f<32 else min(28.5+(f-32)*.5,37)
+    k=14+5.6*f/17 if f<17 else 20+(f-17) if f<=25 else min(28+(f-25)*.45,38)
     im=eye(k);p=suave(max(k,28));ic=np.float32([p[0]+52,p[1]-3]);u=ease(cl((f-30)/17));c=ic*(1-u)+np.float32(p)*u;yc=770+(CY-770)*ease(cl((f-28)/19))
     Rs=[Rini(max(0,f+d)) for d in np.linspace(-.4,.4,1 if f<31 else 9)];x=enq(im,c[0],c[1],Rs,yc)
     ab=ease(cl((f-15)/14));pos=1160-1260*ease(cl((f-3)/37));x=luz(x,.24+.68*ab,pos+350,1.3*(1-.72*ab))
@@ -51,13 +51,14 @@ def ini(f):
         m=m/ns*al*(min(1,(q+1)/2) if t0 else 1);sb=cv2.GaussianBlur(m,(0,0),26)*.55;x=x*(1-sb[...,None]*(1-m[...,None]));x=x*(1-m[...,None])+np.float32([236,242,246])*m[...,None]
     lt('segundo','mont',230,860,1335,0,12);lt('um','ital',230,300,1180,-262,0)
     return x,yc,(0 if f<36 else .0035*((f-36)/12)**2)
-def Rfim(f):return 338+250*math.exp(-(f-120)/3.6)-10*(f-120)/48
+def Rfim(f):
+    a=338+250*math.exp(-(f-120)/3.6)-8*(f-120)/48;v=ease(cl((f-146)/22));return a*(1-v)+291.6*v
 def fim(f):
     q=f-120
-    if f<155:k=40+q*.55;im=eye(k);p=suave(k)
-    else:k=2.6+(f-155)*.93;im=eye(min(k,13));p=np.float32([989,2087])
+    k=40+q*.55 if f<155 else 3+(f-155) if f<=163 else 11+(f-163)*.75
+    im=eye(k);vz=ease(cl((f-150)/17));p=np.float32(suave(k) if f<155 else [989,2087])*(1-vz)+np.float32(suave(28))*vz
     yc=770;c=(p[0]+52,p[1]-3);Rs=[Rfim(max(120,f+d)) for d in np.linspace(-.4,.4,7 if q<9 else 1)];R=Rfim(f);x=enq(im,c[0],c[1],Rs,yc);cru=x.copy()
-    dz=ease(cl((f-157)/10));x=luz(x,.86-.60*dz,300+q*26-dz*40,.42+.5*dz)
+    dz=ease(cl((f-155)/12));x=luz(x,.86-.62*dz,(300+q*26)*(1-dz)+1512*dz,.42+.88*dz)
     a=min(1,(q+1)/3)*(1-ease(cl((f-146)/9)))
     if a>0:
         te=np.array(Q('terra60')[min(59,q)]).astype('f4');s=R*.985/465;t=cv2.warpAffine(te,np.float32([[s,0,CX-960*s],[0,s,yc-536*s]]),(W,H),flags=cv2.INTER_CUBIC)
@@ -69,9 +70,9 @@ def fim(f):
         if f<t0:return
         e=letra(t,fo,tm);
         if gr:e=cv2.dilate(e,cv2.getStructuringElement(2,(gr,gr)))
-        s=alvo/e.shape[1];q=f-t0;m=poe(e,xx,y,s*(1+.20*math.exp(-q/1.8))*(1+.0007*q))*min(1,(q+1)/2);sb=cv2.GaussianBlur(m,(0,0),26)*.6
+        s=alvo/e.shape[1];q=f-t0;m=poe(e,xx,y,s*(1+.20*math.exp(-q/1.8))*(1+.0007*q))*min(1,(q+1)/2)*sai;sb=cv2.GaussianBlur(m,(0,0),26)*.6
         x=x*(1-sb[...,None]*(1-m[...,None]));x=x*(1-m[...,None])+np.float32(cor)*m[...,None]
-    lt('cabe o','ital',200,330,1150,290,121);lt('mundo','mont',260,840,1282,CX,126);lt('inteiro.','mao',420,700,1452,590,132,7)
+    sai=1-ease(cl((f-162)/5));lt('cabe o','ital',200,310,1142,280,123);lt('mundo','mont',260,800,1258,CX,127);lt('inteiro.','mao',420,640,1450,610,132,7)
     fl=math.exp(-q/1.6);x=x+np.float32([255,238,236])*fl*.72
     return x,yc,.005*math.exp(-q/2)
 def quadro(f):
