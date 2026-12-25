@@ -24,11 +24,13 @@ Data: 25/12/2026. Fonte: vídeo de terceiro enviado pelo Vitor (banco fictício 
 `portfolio/pizzaria-app-3d/`. A primeira versão trocava só nicho e cores e seguia as cenas da referência: o Vitor recusou em 25/12/2026 ("você está copiando tudo").
 **Lição: do molde se aproveita a característica (3D, câmera rápida, texto no ritmo da voz, uma cor), nunca a sequência de cenas, as telas, os ícones ou as abas.**
 
+**Lição 2 (25/12/2026):** a versão 2 foi recusada no visual ("cores chapadas", ícones feios). Fundo liso roxo, raios e ícones desenhados em código estão fora: luz e material físicos, fundo real desfocado, ícones finos de uma família só.
+
 | Tempo | Cena |
 |---|---|
 | 0 a 5,8 s | pizza real fatiada em 3D; cada fatia é uma qualidade (massa, forno, entrega) |
-| 5,9 a 8,6 s | falta uma fatia: "aparecer!", peça roxa com o play |
-| 8,6 a 11,4 s | celular claro com prato giratório: pizzarias sem vídeo e uma em vídeo |
+| 5,9 a 8,6 s | falta uma fatia: "aparecer!", a fatia que entra é o próprio vídeo |
+| 8,6 a 11,4 s | celular escuro, com material real e pratos giratórios: pizzarias sem vídeo e uma em vídeo |
 | 11,4 a 16 s | clipes entram no forno a lenha e saem como vídeo pronto |
 | 16 a 19 s | vídeo em tela cheia, depois no prato do celular |
 | 19 a 24 s | "Quer a sua fatia?" e comanda impressa com a palavra PIZZA |

@@ -17,3 +17,5 @@ Efeitos do Freesound (CC0, sem crédito obrigatório):
 Os demais efeitos são do ElevenLabs.
 
 Pizzaria, nome Forno Nove e telas do aplicativo são fictícios.
+
+Ícones: Phosphor Icons 2.1.1 (licença MIT), https://phosphoricons.com
