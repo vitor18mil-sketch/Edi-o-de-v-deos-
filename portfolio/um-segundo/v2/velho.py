@@ -251,7 +251,7 @@ def cartao(i):
     if i==345:                                                          # o ceu continua se aproximando
         kk=('v',i)
         if _p.get(kk,(0,))[0]!=FQ:
-            a=cv2.imread('g/0350.png');z=.667*(1+.0045*max(0,FQ-598));b=np.ones((1280,720),'f4');b[:3]=b[-3:]=0;b[:,:3]=b[:,-3:]=0;_p[kk]=(FQ,cv2.warpAffine(a,np.float32([[z,0,360-540*z],[0,z,500-750*z]]),(720,1280),flags=1,borderMode=1).astype('f4'),b)
+            a=cv2.imread('g/0344.png');z=.667*(1+.0045*max(0,FQ-598));b=np.ones((1280,720),'f4');b[:3]=b[-3:]=0;b[:,:3]=b[:,-3:]=0;_p[kk]=(FQ,cv2.warpAffine(a,np.float32([[z,0,360-540*z],[0,z,500-750*z]]),(720,1280),flags=1,borderMode=1).astype('f4'),b)
         return _p[kk][1:]
     k=('k',i)
     if k not in _p:
