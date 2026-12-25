@@ -52,7 +52,7 @@ def cen_iris(f):
         e=letra(t,fo,tm);e=cv2.dilate(e,cv2.getStructuringElement(2,(gr,gr))) if gr else e
         z=q-t0;s=alvo/e.shape[1]*(1+.20*math.exp(-z/1.8))*(1+.0007*z);ks=[r/332 for r in Rs[::2]] if q>48 else [1]
         m=sum(poe(e,CX+(xx-CX)*k,yc+(y-770)*k,s*k) for k in ks)/len(ks)*min(1,(z+1)/2)*sai;x=soma(x,m,BR,.6)
-    lt('cabe o','ital',200,310,1142,280,3);lt('mundo','mont',260,800,1258,CX,7);lt('inteiro.','mao',420,640,1450,610,12,7)
+    lt('cabe o','ital',200,310,1112,280,3);lt('mundo','mont',260,780,1222,CX,7);lt('inteiro.','mao',420,600,1400,610,12,7)
     x=x+np.float32([255,238,236])*math.exp(-q/1.6)*.72
     return x,.005*math.exp(-q/2)+.003*lin(q,60,96)
 # ---------- 2. queda pelas nuvens (232-288)
@@ -142,14 +142,14 @@ def parede():
     for _ in range(4):L.append(cv2.resize(L[-1],None,fx=.5,fy=.5,interpolation=3))
     _p['t']=L;return L
 def tunel(f):
-    L=parede();HT=L[0].shape[0];un=TP/(math.pi/2);zt=(HT-300)/un;foc=700;ac=0;n=9
+    L=parede();HT=L[0].shape[0];un=TP/(math.pi/2);zt=(HT-300)/un;foc=700;ac=0;n=11;jj=np.random.default_rng(f).uniform(-.5,.5,(H,W)).astype('f4')
     zc=lambda g:.1+(zt-3.0)*(.62*lin(g,330,392)+.38*lin(g,330,392)**2.4)
     for d in np.linspace(-.3,.3,n):
         g=f+d;ang=math.radians(-45+8*math.sin((g-330)/16)+50*ei(lin(g,345,392)));px,py=(XX-CX)/foc,(YY-CY)/foc;cv=.050*math.sin((g-330)/12);ch=.030*math.cos((g-330)/15);z=np.full((H,W),2.,'f4');ox,oy=.12*math.sin(g/11),.30
         for _ in range(4):
             kk=np.minimum(z,10)*.5;ex,ey=px-cv*kk,py-ch*kk;a_=ex*ex+ey*ey+1e-6;b_=ex*ox+ey*oy;z=np.minimum((-b_+np.sqrt(b_*b_+a_*(1-ox*ox-oy*oy)))/a_,40)
-        hx,hy=ox+ex*z,oy+ey*z;th=np.arctan2(hx,-hy)+ang;u=(th/(math.pi/2)*TP)%(2*TP);u=np.where(u>TP,2*TP-u,u);vv=np.clip((zc(g)+z)*un,0,HT-2)
-        lv=np.clip(np.log2(np.maximum(un*z*z/foc/4.5,1)),0,3.99);s=0
+        hx,hy=ox+ex*z,oy+ey*z;th=np.arctan2(hx,-hy)+ang;u=(th/(math.pi/2)*TP)%(2*TP);u=np.where(u>TP,2*TP-u,u);vv=np.clip((zc(g)+z+jj*(zc(f+.3)-zc(f-.3))/(n-1)*1.3)*un,0,HT-2)
+        lv=np.clip(np.maximum(np.log2(np.maximum(un*z*z/foc/4.5,1)),1.7*lin(g,358,370)),0,3.99);s=0
         for k in range(5):
             w=np.clip(1-abs(lv-k),0,1)
             if w.max()<=0:continue
@@ -160,7 +160,11 @@ def tunel(f):
     return np.clip(ac/n,0,330)
 # ---------- 5. fogo, giro de 180 graus, tinta (384-520)
 def fogo_im(f):
-    k=int(np.clip(f-384,0,79));a=np.array(Q('fogo')[k]);return a
+    k=int(np.clip(f-384,0,79));a=np.array(Q('fogo')[k]).astype('f4')
+    if 'nf' not in _p:_p['nf']=cv2.resize(np.random.default_rng(3).normal(0,1,(40,24)).astype('f4'),(1920,3200),interpolation=cv2.INTER_CUBIC)+.5*cv2.resize(np.random.default_rng(4).normal(0,1,(120,72)).astype('f4'),(1920,3200),interpolation=cv2.INTER_CUBIC)
+    o=int(k*24);nz=_p['nf'][o:o+1080];yy=np.arange(1080,dtype='f4')[:,None];l=a.max(2)/255
+    m=np.clip(((yy-70)/400)*1.9-.55+nz*.24+(l-.6)*.35,0,1);m=m*m*(3-2*m)*np.clip((yy-8)/60,0,1);a=a*m[...,None]
+    return cv2.GaussianBlur(a,(0,0),1.6)
 def centro(k):
     if 'c' not in _p:
         v=[]
@@ -169,7 +173,7 @@ def centro(k):
         _p['c']=np.convolve(np.pad(v,12,'edge'),np.ones(25)/25,'valid')
     return _p['c'][int(np.clip(k,0,79))]
 def fogo(f):
-    q=f-384;k=int(np.clip(q,0,79));s=1.32+.75*math.exp(-q/4)+.95*ei(lin(q,26,52));g=zoom(fogo_im(f),centro(k),1080,[s*(1+d) for d in np.linspace(-.02,.02,7 if q<6 else 1)],0,CX,1990,borda=cv2.BORDER_CONSTANT)
+    q=f-384;k=int(np.clip(q,0,79));s=1.46+.75*math.exp(-q/4)+.95*ei(lin(q,26,52));g=zoom(fogo_im(f),centro(k),1080,[s*(1+d) for d in np.linspace(-.02,.02,7 if q<6 else 1)],0,CX,1990,borda=cv2.BORDER_CONSTANT)
     g=esc(g,.92,(1,1,1),1.0)
     e=np.array(Q('fais')[k%60]);ss=1.8*(1+.012*q);fa=zoom(e,960,540,[ss*(1+d) for d in np.linspace(0,.03,5)],0,CX,900)
     fa=esc(fa,1.0)*(.95 if q<50 else 1)
@@ -186,7 +190,7 @@ def fogo(f):
     if 4<=q<46:a=a*(1-.62*m*al)[...,None];g=g*(1-.45*m*al)[...,None]
     return np.clip(base*(1-a*.85)+g*1.05,0,330)
 def tinta_im(f):
-    k=int(np.clip((f-444)*(1.0 if f<470 else 1.0)+8+max(0,f-466)*.55,0,89));im=np.array(Q('tinta')[k]);s=1.02+.0016*max(0,f-450)+1.0*ei(lin(f,486,526));x=zoom(im,540,960+90*lin(f,470,520),[s*(1+d) for d in np.linspace(-.01,.01,5 if f>492 else 1)],0,CX,960)
+    k=int(np.clip((f-444)*(1.0 if f<470 else 1.0)+8+max(0,f-466)*.45,0,89));im=np.array(Q('tinta')[k]);s=1.02+.0034*max(0,f-450)+.9*ei(lin(f,496,532));x=zoom(im,540,960+90*lin(f,470,530),[s*(1+d) for d in np.linspace(-.01,.01,5 if f>500 else 1)],0,CX,960)
     return esc(x,.80,(1.08,.92,1.25),1.0)
 def roda(x_fn,ang,n):
     ac=0
@@ -217,16 +221,21 @@ def onda(f,letra_=True):
     if letra_:
         esp=np.clip((l-.50)/.13,0,1);esp=cv2.GaussianBlur(esp.astype('f4'),(0,0),1.5)           # espuma passa na frente da letra
         d=np.clip((YY-1010)/160,0,1);fr=1-esp*d
-        if 508<=f<560:
-            e=letra('inunda','italb',420);q=f-508;m=poe(e,CX,1000,min(960/e.shape[1]*(1+.2*math.exp(-q/1.6))*(1+.0012*q),1010/e.shape[1]))
-            am=4+30*lin(q,38,52);m=cv2.remap(m,XX+am*np.sin(YY/46+q*.5).astype('f4'),YY+am*.5*np.sin(XX/60+q*.4).astype('f4'),1)*min(1,(q+1)/2)*min(1,(52-q)/5);x=soma(x,m*fr,BR,.6)
+        if 526<=f<563:
+            e=letra('inunda','italb',420);q=f-526;m=poe(e,CX,1000,min(960/e.shape[1]*(1+.2*math.exp(-q/1.6))*(1+.0012*q),1010/e.shape[1]))
+            am=4+30*lin(q,26,37);m=cv2.remap(m,XX+am*np.sin(YY/46+q*.5).astype('f4'),YY+am*.5*np.sin(XX/60+q*.4).astype('f4'),1)*min(1,(q+1)/2)*min(1,(37-q)/5);x=soma(x,m*fr,BR,.6)
         if f>=564:x=pal(x,'para.','mont',330,880,960,f,564,900,sombra=.6)
     return x
 def tinta_onda(f):
-    t=tinta_im(f);u=lin(f,490,520)
+    t=tinta_im(f);u=lin(f,500,528)
     if u<=0:return t
-    o=onda(f);l=cv2.GaussianBlur(t.max(2)/255,(0,0),5);thr=.92-1.15*ease(u);a=np.clip((l-thr)/.10,0,1);bd=np.clip(1-abs(l-thr-.05)/.07,0,1)*(1-u)
-    return t*(1-a[...,None])+o*a[...,None]+np.float32([255,150,120])*(bd*.6)[...,None]
+    o=onda(f);l=cv2.GaussianBlur(t.max(2)/255,(0,0),4)
+    if 'esp' not in _p:
+        g=np.random.default_rng(8);_p['esp']=sum(cv2.resize(g.normal(0,1,(a*2,a)).astype('f4'),(W,H),interpolation=cv2.INTER_CUBIC)*p for a,p in((9,.5),(26,.32),(80,.2),(240,.13)))
+    e=_p['esp'];b=(cv2.resize(l,(W//4,H//4),interpolation=3)>.14).astype('u1');ds=cv2.resize(cv2.GaussianBlur(cv2.distanceTransform(1-b,cv2.DIST_L2,5),(0,0),4),(W,H))*4
+    fi=np.where(ds<6,l,.14-ds/620)+e*.085;thr=.95-min(u/.6,1)-.78*max(0,(u-.6)/.4);a=np.clip((fi-thr)/.055,0,1);a=a*a*(3-2*a)
+    bd=np.exp(-((fi-thr-.03)/(.055+.07*u))**2)*np.clip(.6+e*.9,0,1)*min(1,(1-u)*4)          # espuma no contorno
+    x=t*(1-a[...,None])+o*a[...,None];return x*(1-.8*bd[...,None])+np.float32([255,246,236])*(bd*.85)[...,None]
 # ---------- 7. cenas suspensas (576-700)
 CART=[532,34,476,404,342,318,274, 176,52,62,74,88,100,110,116, 121,127,134,214,246,300,364,440]    # meio (7), cima (8), baixo (8)
 def cheio():
@@ -248,7 +257,7 @@ def cena(f,n=1):
     x=x+np.float32([255,225,240])*(np.exp(-DC2(int(vy))/(30+560*ei(v))**2)*1.6*ei(v))[...,None]
     dist=1.5+2.25*eo(lin(q,0,40))+.30*u-.9*ei(v);cx_=.42*math.sin(q/44)*ap;cy=.30*math.sin(q/36)*ap;R=1.62*(1-.90*ei(v))
     cam=(cx_,cy,dist,-math.atan2(cx_,dist+1.62),math.atan2(cy,dist+1.62));vel=lambda g:.0062*max(0,g-6)+7.5*ei(lin(g,70,132))
-    T={}
+    T={};mz=.5 if n>6 else 1;fim_=1-ease(lin(f,692,701))
     itens=[(572,0,0.)]+[(c,0,(k+1)*2*math.pi/8) for k,c in enumerate(CART[:7])]+[(c,1,(k+.5)*2*math.pi/8) for k,c in enumerate(CART[7:15])]+[(c,-1,(k+.5)*2*math.pi/8) for k,c in enumerate(CART[15:])]
     for j,(c,an,th) in enumerate(itens):
         for d in(np.linspace(-.4,.4,n) if n>1 else (0,)):
@@ -262,11 +271,13 @@ def cena(f,n=1):
             if dp.min()<.22 or pt[:,0].max()<-60 or pt[:,0].min()>W+60 or pt[:,1].max()<-60 or pt[:,1].min()>H+60:continue
             im,al=cartao(c);src=np.float32([[0,0],[720,0],[720,1280],[0,1280]])
             if j==0 and q<12:im,al=cheio();src=src*1.5
-            elif abs(pt[1]-pt[0]).max()<330:im,al,src=cv2.resize(im,None,fx=.5,fy=.5,interpolation=3),cv2.resize(al,None,fx=.5,fy=.5,interpolation=3),src/2
-            M=cv2.getPerspectiveTransform(src,pt.astype('f4'));fr=max(0.,min(1.,(czm+3.24)/3.24));lz=(.10+.90*fr**1.3)*(.55+.45*abs(ct));lz=1-(1-lz)*aber
-            C_=C_+cv2.warpPerspective(im,M,(W,H),flags=1)*lz*ent;A_=A_+cv2.warpPerspective(al,M,(W,H),flags=1)*ent
+            elif abs(pt[1]-pt[0]).max()*mz<330:im,al,src=cv2.resize(im,None,fx=.5,fy=.5,interpolation=3),cv2.resize(al,None,fx=.5,fy=.5,interpolation=3),src/2
+            M=cv2.getPerspectiveTransform(src,(pt*mz).astype('f4'));fr=max(0.,min(1.,(czm+3.24)/3.24));lz=(.10+.90*fr**1.3)*(.55+.45*abs(ct));lz=1-(1-lz)*aber
+            C_=C_+cv2.warpPerspective(im,M,(int(W*mz),int(H*mz)),flags=1)*lz*ent*fim_;A_=A_+cv2.warpPerspective(al,M,(int(W*mz),int(H*mz)),flags=1)*ent*fim_
         if isinstance(A_,int):continue
-        nn=len(T[j]);C_,A_=C_/nn,A_/nn;foco=max(0,-czm-.15)*3.0*(1-v)*aber
+        nn=len(T[j]);C_,A_=C_/nn,A_/nn
+        if mz<1:C_,A_=cv2.resize(C_,(W,H)),cv2.resize(A_,(W,H))
+        foco=max(0,-czm-.15)*3.0*(1-v)*aber
         if foco>1.2:C_,A_=[cv2.resize(cv2.GaussianBlur(cv2.resize(z,(W//2,H//2),interpolation=3),(0,0),foco/2),(W,H)) for z in(C_,A_)]
         bq=cv2.resize(A_,(W//4,H//4),interpolation=3);bd=np.clip(cv2.resize(cv2.GaussianBlur(bq,(0,0),4),(W,H))-A_,0,1)
         x=x*(1-.45*bd[...,None]*aber)*(1-np.clip(A_,0,1)[...,None])+C_+np.float32([255,70,140])*(bd*.30*aber*max(.2,1+czm/3))[...,None]
@@ -275,8 +286,8 @@ def cena(f,n=1):
         if d>.5 and 0<a<W and 0<b<H:cv2.circle(po,(int(a*4),int(b*4)),int(min(8,max(1.0,abs(d-dist)*1.6))*8),float(min(.8,.5/max(1,abs(d-dist)*1.2))),-1,cv2.LINE_AA,3)
     x=x+np.float32([255,190,215])*(cv2.resize(cv2.GaussianBlur(po,(0,0),1),(W,H))*.5*aber*(1-v))[...,None]
     if 18<=q<92:
-        gd=np.clip((YY-1120)/220,0,1)*min(1,(q-17)/8)*min(1,(92-q)/6);x=x*(1-.86*gd[...,None])
-        x=pal(x,'Se dá para','ital',190,560,1360,f,594,668,X=CX-90,soco=.12,sombra=.3);x=pal(x,'imaginar,','mont',220,800,1490,f,606,668,X=CX,soco=.16,sombra=.3)
+        gd=np.clip((YY-1060)/210,0,1)*min(1,(q-17)/8)*min(1,(92-q)/6);x=x*(1-.86*gd[...,None])
+        x=pal(x,'Se dá para','ital',190,540,1290,f,594,668,X=CX-90,soco=.12,sombra=.3);x=pal(x,'imaginar,','mont',220,800,1412,f,606,668,X=CX,soco=.16,sombra=.3)
     return x
 _dc={}
 def DC2(y):
@@ -323,8 +334,8 @@ def assina(f):
         k=eo(lin(q,t0,t0+6))*(1-ease(lin(f,853,860)))
         if k<=0:return
         e=letra(t,fo,tm);m=poe(e,xx,y+14*(1-k),h/e.shape[1])*k;x=x*(1-m[...,None])+np.float32(cor)*m[...,None]
-    tx('@vitorantonio.edita','mont',110,700,1080,10);tx('Orçamento na DM','mont',150,800,1240,16)
-    k=eo(lin(q,20,24))*(1-ease(lin(f,853,860)));p=np.clip(13-np.hypot(XX-(CX+432),YY-1262),0,1)*k;x=x*(1-p[...,None])+np.float32([10,214,255])*p[...,None]
+    tx('@vitorantonio.edita','mont',110,700,1080,5);tx('Orçamento na DM','mont',150,800,1240,8)
+    k=eo(lin(q,12,16))*(1-ease(lin(f,853,860)));p=np.clip(13-np.hypot(XX-(CX+432),YY-1262),0,1)*k;x=x*(1-p[...,None])+np.float32([10,214,255])*p[...,None]
     if back>0:                                                          # "um" ja aparece, igual ao quadro 0
         x=x*(1-back)+ini(0)[0]*back if back>.55 else x
     return x
@@ -368,11 +379,11 @@ def quadro_(f):
         ca=.004
     elif f<430:x=treme(fogo(f).astype('f4'),f,384,30)
     elif f<458:x=giro(f)
-    elif f<490:x=tinta_im(f)
-    elif f<522:x=tinta_onda(f)
+    elif f<500:x=tinta_im(f)
+    elif f<530:x=tinta_onda(f)
     elif f<576:x=onda(f)
     elif f<708:
-        n=3 if f<600 else 1 if f<640 else 5 if f<668 else 11;x=cena(f,n)
+        n=3 if f<600 else 1 if f<640 else 5 if f<668 else 23;x=cena(f,n)
         if f>=696:a=ease(lin(f,695,707));x=x*(1-a)+galaxia(f)*a+np.maximum(x,galaxia(f))*0
         ca=.003*lin(f,672,700)
     elif f<768:x=galaxia(f);ca=.003*(1-lin(f,716,740))

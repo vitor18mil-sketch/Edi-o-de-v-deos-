@@ -112,7 +112,7 @@ def palavra(im,f,R):
     m=poe(cheio,CX,y,s);
     d=np.clip(R-DC+.5,0,1)          # dentro do circulo
     # fora: letra cheia branca; dentro: a imagem invertida em luz, com contorno
-    l=(im@np.float32([.114,.587,.299]))/255;u=nm in('sol','lua','terra','balanco','turbina','gazania','dente','cafe','gota','tunel')
+    l=(im@np.float32([.114,.587,.299]))/255;u=nm in('sol','lua','terra','turbina','gazania','dente','cafe','tunel')
     br=np.float32([236,242,246]);som=cv2.GaussianBlur(m,(0,0),22)*.5
     im=im*(1-som[...,None]*(1-m[...,None]))
     fora=m*(1-d);im=im*(1-fora[...,None])+br*fora[...,None]

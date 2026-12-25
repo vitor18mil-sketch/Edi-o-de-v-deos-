@@ -9,7 +9,7 @@ SR=48000;BAR=1.6;BT=.4;N=int(28.8*SR);F=lambda f:f/30
 nome,fase,mapa,saida=sys.argv[1],float(sys.argv[2]),[int(v) for v in sys.argv[3].split(',')],sys.argv[4]
 def le(p):
     y,_=librosa.load(p,sr=SR,mono=False);return np.atleast_2d(y) if y.ndim>1 else np.stack([y,y])
-M=le(f's/{nome}.mp3');seco=np.zeros((2,N+SR*4));rev=np.zeros_like(seco);fx=np.zeros_like(seco)
+ABRE=float(sys.argv[5]);FECHA=float(sys.argv[6]);M=le(f's/{nome}.mp3');seco=np.zeros((2,N+SR*4));rev=np.zeros_like(seco);fx=np.zeros_like(seco)
 fd=lambda y,a=.003,b=.004:y*np.concatenate([np.linspace(0,1,max(1,int(a*SR))),np.ones(max(0,y.shape[1]-int(a*SR)-int(b*SR))),np.linspace(1,0,max(1,int(b*SR)))])[:y.shape[1]]
 def peg(bar,bt=0,n=4,extra=0):
     a=int((fase+bar*BAR+bt*BT-.004)*SR);return M[:,a:a+int((n*BT+extra)*SR)].copy()
@@ -43,7 +43,7 @@ def gagueja(y,t,partes,g=0,st=None,env=None):
 B=lambda i,*a,**k:peg(mapa[i],*a,**k)
 T=lambda c,b=0:c*BAR+b*BT
 # c0: a batida vem de longe, abafada; puxada para tras ate o golpe
-poe(varre(peg(mapa[0]-1),260,900,exp=2),T(0),-7,-14)
+poe(varre(peg(mapa[0]-1),900,3200,exp=2),T(0),ABRE,-14)
 r=peg(mapa[1],0,1.5)[:,::-1];poe(hp(r,200)*np.linspace(0,1,r.shape[1])**2.2,T(1)-r.shape[1]/SR,-5,-12)
 # c1-2: entra inteira; gagueja no fim
 poe(B(1),T(1),0,-26);poe(B(2,0,3),T(2),0,-24);gagueja(B(2,2,1),T(2,3),[.5,.25,.25]);
@@ -69,7 +69,7 @@ s=hp(peg(mapa[14],1,1),200);gagueja(s,T(13,1),[.5]*2+[.25]*4+[.125]*8,-9,12,-12)
 poe(B(14),T(14),1.2,-24);poe(B(15,0,1),T(15),1.2,-22);gagueja(B(15,0,1),T(15,1),[.25,.25,.5],1.2);poe(B(15,2,.6),T(15,2),1.2,0)
 r=B(15,2,2)[:,::-1];poe(hp(varre(r,5000,600),150)*np.linspace(1,.2,r.shape[1]),T(15,2),-7,-5)
 # c16-17: golpe da marca, cauda longa, batida de longe que emenda no c0
-poe(peg(mapa[16],0,1),T(16),.5,1);poe(varre(peg(mapa[0]-2),700,420),T(16,1)-BT,-7,-12,a=.3);poe(varre(peg(mapa[0]-2),1500,900),T(17),-5,-12)
+poe(peg(mapa[16],0,1),T(16),.5,1);poe(varre(peg(mapa[0]-2),700,420),T(16,1)-BT,-7,-12,a=.3);poe(varre(peg(mapa[0]-2),2600,1500),T(17),FECHA,-12)
 seco=pb(seco,LowShelfFilter(70,-2.5),PeakFilter(2600,2.2,.8),HighShelfFilter(7500,2))
 rv=pb(hp(rev,190),Reverb(room_size=.93,damping=.35,wet_level=1.,dry_level=0.,width=1.))
 rv=rv*.62
@@ -83,16 +83,17 @@ def ef(n,f,db,dur=None,sai=.15,ini=0,st=0,lpf=None,al=True,ent=.004):
     y=y/abs(y).max()*10**(db/20);poe(y,a+.004,0,None,fx,a=ent,b=sai)
 for f,s_ in((0,0),(12,-2),(24,0),(36,-2)):ef('tique_2',f+.3*(f==0),-13,st=s_)
 ef('sobe_3',47.5,-12,sai=.01)
-ef('final2_1',48,-13,1.2,.8);ef('final2_1',144,-8,2.2,1.6);ef('bate_3',144,-7,1.4,.9)
+ef('final2_1',48,-13,1.2,.8);ef('final2_1',144,-8,2.2,1.6);ef('bate_3',144,-3.5,1.4,.9)
 ef('queda_1',266,-9,sai=.5,ent=.5)
-ef('dobra_1',300,-4,sai=.6);ef('final2_1',300,-14,.9,.6)
-ef('fogo_1',385,-6,sai=.7)
+ef('dobra_1',300,-1.5,sai=.6);ef('final2_1',300,-14,.9,.6)
+ef('fogo_1',385,-6,sai=.7);ef('bate_3',384,-4,.8,.5);ef('final2_1',384,-13,.8,.6)
 ef('agua_3',457,-7,sai=.5)
-ef('onda_1',520,-12,sai=.9,ent=.2)
+ef('onda_1',528,-10,sai=.9,ent=.2)
 ef('gira_3',690,-9,sai=.4,ent=.15)
 ef('final2_1',706,-10,1.6,1.1)
 ef('logo_3',770,-7,sai=.9)
 duck=np.ones(seco.shape[1])
+for f in(144,384):i=int(F(f)*SR);k=int(.085*SR);duck[i-k:i-200]=.12          # respiro antes do golpe
 for f,p in((144,.75),(300,.55),(385,.75),(706,.7),(770,.7)):
     i=int(F(f)*SR);k=int(.35*SR);duck[i:i+k]=np.minimum(duck[i:i+k],p+(1-p)*np.linspace(0,1,k)**1.5)
 x=(seco*duck+rv+fx);c=x[:,N:N+SR*2];x=x[:,:N].copy();k=min(c.shape[1],N);x[:,:k]+=c[:,:k]*np.linspace(1,0,k)**2          # cauda entra no comeco: emenda
