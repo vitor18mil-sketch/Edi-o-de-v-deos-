@@ -83,7 +83,7 @@ def poe_fone(R,t,K):
     rv=roda(t)
     for i,(g,_,f) in enumerate(R['p']):
         d=i-rv;ad=abs(d);h=math.exp(-((d*1.5)**2));px=175+178*ad;py=503-150*d;s=mix(.60,1.50 if i==2 else 1.40,h)*(1-sg(ad,1.05,1.6));v=ad<1.58
-        g.location=((px-195)/100,(420-py)/100,.30+.42*h);g.scale=(max(s,.001),)*3;g.rotation_euler=(0,0,d*.5+(.10*(t-9) if i==2 else 0));g.hide_render=not v
+        g.location=((px-195)/100,(420-py)/100,.30+.42*h);g.scale=(max(s,.001),)*3;g.rotation_euler=(0,0,d*.5+(.10*(t-9) if i==2 and t<16 else 0));g.hide_render=not v
         for c in g.children:c.hide_render=not v
     (x,y),W,az,el,ro=chave(K,t);M=p.rotation_euler.to_matrix();al=p.location+M@Vector((x,y,.25));mira(R['cam'],al,W,az,el,ro);R['cam'].data.dof.aperture_fstop=.42 if W>5 else mix(.9,.42,sg(W,1.6,5))
 def faz_fone(L,out,K,am,esc,borrao):
@@ -131,9 +131,19 @@ def saiu(t):
 KC=[(20.2,(0,2.2,.7),5.2,-16,30,-3),(21.5,(0,-.75,.2),7.75,-5,60,-1),(23.05,(0,-.95,.2),7.3,3,63,1)]
 def monta_comanda():
     limpa();R={}
-    m,b,nt=mat('madeira',Roughness=.72,Specular_IOR_Level=.3);i=img(nt,S+'/tx/madeira.jpg');i.extension='MIRROR';tc=nt.nodes.new('ShaderNodeTexCoord');mp=nt.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(4.2,11.2,1);nt.links.new(tc.outputs['UV'],mp.inputs[0]);nt.links.new(mp.outputs[0],i.inputs[0]);h=nt.nodes.new('ShaderNodeBrightContrast');h.inputs['Bright'].default_value=.035;h.inputs['Contrast'].default_value=.12;g=nt.nodes.new('ShaderNodeHueSaturation');g.inputs['Value'].default_value=5.5;g.inputs['Saturation'].default_value=1.15;nt.links.new(i.outputs[0],g.inputs['Color']);nt.links.new(g.outputs[0],h.inputs['Color']);nt.links.new(h.outputs[0],b.inputs['Base Color'])
-    bu=nt.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.5;bu.inputs['Distance'].default_value=.06;nt.links.new(i.outputs[0],bu.inputs['Height']);nt.links.new(bu.outputs[0],b.inputs['Normal'])
+    m,b,nt=mat('madeira',Roughness=.5);tc=nt.nodes.new('ShaderNodeTexCoord');mp=nt.nodes.new('ShaderNodeMapping');mp.inputs['Scale'].default_value=(5.2,5.2,1);mp.inputs['Rotation'].default_value=(0,0,7*D);mp.inputs['Location'].default_value=(.31,.2,0);nt.links.new(tc.outputs['UV'],mp.inputs[0]);T={}
+    for k in('diff','nor_gl','rough'):
+        q=T[k]=img(nt,S+f'/mad/wood_table_001_{k}.jpg');q.extension='REPEAT';nt.links.new(mp.outputs[0],q.inputs[0])
+        if k!='diff':q.image.colorspace_settings.name='Non-Color'
+    g=nt.nodes.new('ShaderNodeHueSaturation');g.inputs['Value'].default_value=1.5;g.inputs['Saturation'].default_value=.8;nt.links.new(T['diff'].outputs[0],g.inputs['Color']);nt.links.new(g.outputs[0],b.inputs['Base Color'])
+    nm=nt.nodes.new('ShaderNodeNormalMap');nm.inputs['Strength'].default_value=1.0;nt.links.new(T['nor_gl'].outputs[0],nm.inputs['Color']);nt.links.new(nm.outputs[0],b.inputs['Normal'])
+    r=nt.nodes.new('ShaderNodeMapRange');r.inputs[3].default_value=.22;r.inputs[4].default_value=.72;nt.links.new(T['rough'].outputs[0],r.inputs[0]);nt.links.new(r.outputs[0],b.inputs['Roughness'])
     bpy.ops.mesh.primitive_plane_add(size=60);bpy.context.object.data.materials.append(m)
+    # uma pizza de verdade no canto da mesa
+    m,b,nt=mat('pizza',Roughness=.45);i=img(nt,S+'/tx/pizza.png');hs=nt.nodes.new('ShaderNodeGamma');hs.inputs[1].default_value=1.35;nt.links.new(i.outputs[0],hs.inputs[0]);nt.links.new(hs.outputs[0],b.inputs['Base Color']);bu=nt.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.25;bu.inputs['Distance'].default_value=.12;nt.links.new(i.outputs[0],bu.inputs['Height']);nt.links.new(bu.outputs[0],b.inputs['Normal'])
+    ce,_,_=mat('ard',Base_Color=(.02,.019,.022),Roughness=.4)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=128,radius=3.05,depth=.22,location=(-4.55,-7.7,.11));d=bpy.context.object;d.data.materials.append(ce);bv=d.modifiers.new('b','BEVEL');bv.width=.06;bv.segments=4;bv.limit_method='ANGLE'
+    bpy.ops.mesh.primitive_circle_add(vertices=128,radius=2.98,fill_type='NGON',location=(-4.55,-7.7,.226),rotation=(0,0,.6));f=bpy.context.object;f.data.materials.append(m);uvplano(f,5.96,5.96)
     pl,_,_=mat('plastico',Base_Color=(.010,.009,.012),Roughness=.55,Coat_Weight=.12,Coat_Roughness=.35);es,_,_=mat('fenda',Base_Color=(.001,.001,.001),Roughness=.9)
     c=placa('impressora',7.0,3.6,.55,1.9,.16,pl);c.location=(0,4.95,.97);t_=placa('tampa',6.2,2.3,.35,.16,.07,pl);t_.location=(0,5.2,1.98);f=placa('fenda',5.9,.20,.09,.12,.02,es);f.rotation_euler=(90*D,0,0);f.location=(0,3.17,1.02)
     m,b,nt=mat('simb',Base_Color=(0,0,0),Roughness=.3);i=img(nt,S+'/simbolo-transparente.png');nt.links.new(i.outputs[0],b.inputs['Emission Color']);nt.links.new(i.outputs[1],b.inputs['Alpha']);b.inputs['Emission Strength'].default_value=1.1;im=i.image;a=im.size[1]/im.size[0]
@@ -146,7 +156,7 @@ def monta_comanda():
     for p in me.polygons:p.use_smooth=True
     o=bpy.data.objects.new('papel',me);bpy.context.collection.objects.link(o);m,b,nt=mat('papel',Roughness=.62);i=img(nt,S+'/tx/papel0.png');nt.links.new(i.outputs[0],b.inputs['Base Color']);b.inputs['Subsurface Weight'].default_value=0;me.materials.append(m);R['pp']=(o,NX,NY,i)
     # carimbo de mão
-    g=bpy.data.objects.new('car',None);bpy.context.collection.objects.link(g);md,_,_=mat('cabo',Base_Color=(.05,.018,.008),Roughness=.3,Coat_Weight=.8);bo,_,_=mat('borracha',Base_Color=(.05,.012,.16),Roughness=.6)
+    g=bpy.data.objects.new('car',None);bpy.context.collection.objects.link(g);md,mb,mn=mat('cabo',Roughness=.3,Coat_Weight=.7);mi=img(mn,S+'/mad/rosewood_veneer1_diff.jpg');mt=mn.nodes.new('ShaderNodeTexCoord');mm=mn.nodes.new('ShaderNodeMapping');mm.inputs['Scale'].default_value=(.35,.35,.35);mm.inputs['Rotation'].default_value=(.5,.4,1.5);mn.links.new(mt.outputs['Object'],mm.inputs[0]);mn.links.new(mm.outputs[0],mi.inputs[0]);mi.projection='BOX';mi.extension='REPEAT';mi.projection_blend=.3;mh=mn.nodes.new('ShaderNodeHueSaturation');mh.inputs['Value'].default_value=.75;mn.links.new(mi.outputs[0],mh.inputs['Color']);mn.links.new(mh.outputs[0],mb.inputs['Base Color']);bo,_,_=mat('borracha',Base_Color=(.05,.012,.16),Roughness=.6)
     a=placa('base',3.0,1.55,.12,.34,.05,md);a.location=(0,0,.32);a2=placa('bor',2.85,1.4,.1,.14,.02,bo);a2.location=(0,0,.08)
     bpy.ops.mesh.primitive_cylinder_add(radius=.30,depth=1.5,location=(0,0,1.2),vertices=64);h=bpy.context.object;h.data.materials.append(md);bpy.ops.mesh.primitive_uv_sphere_add(radius=.52,location=(0,0,2.1),segments=48,ring_count=24);h2=bpy.context.object;h2.scale=(1,1,.85);h2.data.materials.append(md)
     for x in(h,h2):
@@ -177,7 +187,7 @@ def faz_comanda(L,out_,am,esc,borrao):
         t0=time.time();t=f/30;sc.frame_set(f);forma(R,t);v=22.1<t<23.05
         for x in R['car'].children:x.hide_render=not v
         troca(R['pp'][3],f'{S}/tx/papel{1 if t>=22.56 else 0}.png');R['led'].inputs['Emission Strength'].default_value=9 if any(a<=t<a+.24 for a,_ in PAS) else .3
-        w=R['pp'][0];guarda(o,dict(papel=proj(R['cam'],[x.co for x in w.data.vertices]),car=proj(R['cam'],[R['car'].matrix_world@Vector((x,y,z)) for x in(-1.6,1.6) for y in(-.85,.85) for z in(0,2.6)]) if v else []))
+        w=R['pp'][0];guarda(o,dict(L=saiu(t),papel=proj(R['cam'],[x.co for x in w.data.vertices]),car=proj(R['cam'],[R['car'].matrix_world@Vector((x,y,z)) for x in(-1.6,1.6) for y in(-.85,.85) for z in(0,2.6)]) if v else []))
         sc.render.filepath=o;bpy.ops.render.render(write_still=True);print(f,round(time.time()-t0,1),flush=True)
 if __name__=='__main__':
     q,l,sai,am,esc=sys.argv[1:6];os.makedirs(sai,exist_ok=True);L=lista(l);bl=len(sys.argv)<7

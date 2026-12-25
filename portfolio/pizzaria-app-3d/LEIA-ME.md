@@ -10,10 +10,12 @@ O que mudou, e vale para os próximos:
 - **Texto sem caixa inclinada:** linha leve + linha forte, subindo por máscara. Caixa roxa só na palavra que importa.
 - **Acabamento de câmera:** profundidade de campo, borrão de movimento e grão fino.
 
+Conferir sempre: textura que espelha ou estica (forma manchas), letra branca sobre queijo, corte misturado pelo borrão de movimento, enquadramento igual dos dois lados do corte.
+
 Arquivos:
 - `cena3d.py A|B|C QUADROS PASTA AMOSTRAS ESCALA`: celular (A e B) e comanda (C) no Blender. Um processo por vez.
 - `ui.js`, `ui.html`, `roda_ui.js`: tela do app e comanda, quadro a quadro.
-- `pos.py`: amplia o render e devolve a nitidez das letras.
+- `pos.py`: amplia o render, devolve a nitidez das letras e imprime "sem vídeo" nos pratos vazios (`selo.js` gera a arte).
 - `cena.js`, `base.js`, `icone.js`, `index.html`: pizza, forno, textos e tela final (three.js + canvas).
 - `roda.js PASTA LISTA`: grava os quadros. `mix.py`: voz, música e efeitos.
 - Não ficam aqui (repositório público): clipes, voz, música, sons e vídeo pronto. Fontes em `sons_e_licencas.txt`.

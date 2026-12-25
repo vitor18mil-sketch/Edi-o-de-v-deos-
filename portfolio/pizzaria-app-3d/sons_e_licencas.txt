@@ -19,3 +19,4 @@ Os demais efeitos são do ElevenLabs.
 Pizzaria, nome Forno Nove e telas do aplicativo são fictícios.
 
 Ícones: Phosphor Icons 2.1.1 (licença MIT), https://phosphoricons.com
+Madeira da mesa e do carimbo: Poly Haven (CC0), wood_table_001 e rosewood_veneer1, https://polyhaven.com
