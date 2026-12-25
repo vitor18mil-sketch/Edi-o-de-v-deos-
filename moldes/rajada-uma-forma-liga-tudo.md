@@ -16,15 +16,15 @@ Usar só a característica. Não repetir disco de vinil, cartões, textos nem tr
 - Letras: grossa, fina, contorno, itálica com serifa e manuscrita na mesma frase.
 - Ponto fraco: fala com editor, não com dono de negócio.
 
-## Ideia proposta ao Vitor: "Tudo vira play" (aguardando ok, nada foi feito)
-A forma é o triângulo do play, que já está na logo. 20 s:
-1. 0 a 1 s: facho de luz em triângulo revela o nome.
-2. 1 a 3 s: rajada no mesmo triângulo (fatia de pizza, luz do farol, estrada, telhado, mecha, play).
-3. 3 a 6 s: cada imagem vira bloco na linha do tempo e toca o próprio som.
-4. 6 a 9 s: cena crua ganha cor; palavra passa por trás de pessoa de costas.
-5. 9 a 10 s: silêncio, um detalhe de perto.
-6. 10 a 14 s: freio explode em 3D, letras trocam de fonte na batida.
-7. 14 a 17 s: alguém digita um pedido simples e a cena acontece (IA, sem logo de marca).
-8. 17 a 20 s: tudo se encaixa no triângulo da logo, "Orçamento na DM".
+## Direção do Vitor (25/12/2026)
+**Fora dos nichos.** O vídeo mostra o poder de edição, para qualquer pessoa assistir, com temas fortes e bons que se encaixem na edição. A primeira ideia ("Tudo vira play", com pizza, farol e mecha) ficou para trás por isso.
 
-Primeiro passo combinado como proposta: teste de 5 s (abertura e rajada, com som).
+## Ideia proposta no lugar: "Um segundo" (aguardando ok, nada foi feito)
+A forma que liga tudo é o círculo, com imagens universais; o tema é o tempo. Cerca de 20 s:
+1. Olho abre no escuro.
+2. Rajada: íris, eclipse, lua, relógio, gota, vela vista de cima, planeta, túnel.
+3. Quatro forças, cada uma com técnica, letra e som próprios: fogo, água, cidade, espaço.
+4. Silêncio: uma gota parada no ar.
+5. Tudo volta ao contrário em alta velocidade e entra no olho.
+6. O olho fecha; a logo aparece com "Orçamento na DM".
+Primeiro passo proposto: teste de 5 s (olho e rajada, com som).
