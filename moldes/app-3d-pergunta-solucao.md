@@ -26,10 +26,12 @@ Data: 25/12/2026. Fonte: vídeo de terceiro enviado pelo Vitor (banco fictício 
 
 **Lição 2 (25/12/2026):** a versão 2 foi recusada no visual ("cores chapadas", ícones feios). Fundo liso roxo, raios e ícones desenhados em código estão fora: luz e material físicos, fundo real desfocado, ícones finos de uma família só.
 
+**Lição 3 (25/12/2026):** a pizza em 3D da versão 3 "parecia papelão". Produto que dá fome (ou cabelo) é sempre filmagem; o 3D fica para celular, papel e objetos.
+
 | Tempo | Cena |
 |---|---|
-| 0 a 5,8 s | pizza real fatiada em 3D; cada fatia é uma qualidade (massa, forno, entrega) |
-| 5,9 a 8,6 s | falta uma fatia: "aparecer!", a fatia que entra é o próprio vídeo |
+| 0 a 5,8 s | três filmagens reais, uma por qualidade (massa, forno, entrega) |
+| 5,8 a 8,6 s | a mão leva uma fatia e o vão acende: "aparecer!", a fatia que entra é o próprio vídeo |
 | 8,6 a 11,4 s | celular escuro, com material real e pratos giratórios: pizzarias sem vídeo e uma em vídeo |
 | 11,4 a 16 s | clipes entram no forno a lenha e saem como vídeo pronto |
 | 16 a 19 s | vídeo em tela cheia, depois no prato do celular |

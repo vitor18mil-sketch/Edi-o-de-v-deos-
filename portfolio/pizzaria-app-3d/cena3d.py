@@ -139,11 +139,6 @@ def monta_comanda():
     nm=nt.nodes.new('ShaderNodeNormalMap');nm.inputs['Strength'].default_value=1.0;nt.links.new(T['nor_gl'].outputs[0],nm.inputs['Color']);nt.links.new(nm.outputs[0],b.inputs['Normal'])
     r=nt.nodes.new('ShaderNodeMapRange');r.inputs[3].default_value=.22;r.inputs[4].default_value=.72;nt.links.new(T['rough'].outputs[0],r.inputs[0]);nt.links.new(r.outputs[0],b.inputs['Roughness'])
     bpy.ops.mesh.primitive_plane_add(size=60);bpy.context.object.data.materials.append(m)
-    # uma pizza de verdade no canto da mesa
-    m,b,nt=mat('pizza',Roughness=.45);i=img(nt,S+'/tx/pizza.png');hs=nt.nodes.new('ShaderNodeGamma');hs.inputs[1].default_value=1.35;nt.links.new(i.outputs[0],hs.inputs[0]);nt.links.new(hs.outputs[0],b.inputs['Base Color']);bu=nt.nodes.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.25;bu.inputs['Distance'].default_value=.12;nt.links.new(i.outputs[0],bu.inputs['Height']);nt.links.new(bu.outputs[0],b.inputs['Normal'])
-    ce,_,_=mat('ard',Base_Color=(.02,.019,.022),Roughness=.4)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=128,radius=3.05,depth=.22,location=(-4.55,-7.7,.11));d=bpy.context.object;d.data.materials.append(ce);bv=d.modifiers.new('b','BEVEL');bv.width=.06;bv.segments=4;bv.limit_method='ANGLE'
-    bpy.ops.mesh.primitive_circle_add(vertices=128,radius=2.98,fill_type='NGON',location=(-4.55,-7.7,.226),rotation=(0,0,.6));f=bpy.context.object;f.data.materials.append(m);uvplano(f,5.96,5.96)
     pl,_,_=mat('plastico',Base_Color=(.010,.009,.012),Roughness=.55,Coat_Weight=.12,Coat_Roughness=.35);es,_,_=mat('fenda',Base_Color=(.001,.001,.001),Roughness=.9)
     c=placa('impressora',7.0,3.6,.55,1.9,.16,pl);c.location=(0,4.95,.97);t_=placa('tampa',6.2,2.3,.35,.16,.07,pl);t_.location=(0,5.2,1.98);f=placa('fenda',5.9,.20,.09,.12,.02,es);f.rotation_euler=(90*D,0,0);f.location=(0,3.17,1.02)
     m,b,nt=mat('simb',Base_Color=(0,0,0),Roughness=.3);i=img(nt,S+'/simbolo-transparente.png');nt.links.new(i.outputs[0],b.inputs['Emission Color']);nt.links.new(i.outputs[1],b.inputs['Alpha']);b.inputs['Emission Strength'].default_value=1.1;im=i.image;a=im.size[1]/im.size[0]

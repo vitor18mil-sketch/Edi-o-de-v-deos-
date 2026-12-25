@@ -8,7 +8,7 @@ def veloc(d,e,k):
     if e is None:return 0
     a,b=np.array(d[k]),np.array(e[k]);return float(np.abs(a-b).max())
 def ler(f):
-    p=f'pl/{f:04d}.json';return json.load(open(p)) if os.path.exists(p) else None
+    p=f'plC4/{f:04d}.json';return json.load(open(p)) if os.path.exists(p) else None
 io=lambda t:8*t**4 if t<.5 else 1-(-2*t+2)**4/2
 sg=lambda t,a,b:min(1,max(0,(t-a)/(b-a)))
 roda=lambda t:io(sg(t,9.56,9.92))+io(sg(t,10.1,10.5)) if t<16 else 2
@@ -34,7 +34,7 @@ def selo(r,d,f):
         k=(m*.80*ds)[...,None];r=r*(1-k)+np.float32([232,222,226])*k
     return r
 def faz(f):
-    a=cv2.imread(f'pl/{f:04d}.png');d=ler(f);r=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f4')
+    a=cv2.imread(f'plC4/{f:04d}.png');d=ler(f);r=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4).astype('f4')
     if 'tela' in d:
         n=ler(f+1) or ler(f-1);v=veloc(d,n,'tela') if n else 0;g=max(0,1-v/9)
         if g>0:
@@ -51,15 +51,15 @@ def faz(f):
             if d.get('car'):cv2.fillConvexPoly(M,cv2.convexHull(np.int32(np.clip(d['car'],-5000,5000))),0)
             Tl=lp(T);som=np.clip(cv2.GaussianBlur(r,(0,0),14)/np.maximum(cv2.GaussianBlur(Tl,(0,0),14),8),0,1.2);M*=(cv2.GaussianBlur(np.abs(r-Tl*som).mean(2),(0,0),5)<38);r+=(T-Tl)*som*cv2.GaussianBlur(M,(0,0),2)[...,None]*.95*g
     if 'pratos' in d:r=selo(r,d,f)
-    os.makedirs('plf',exist_ok=True);cv2.imwrite(f'plf/{f:04d}.jpg',np.clip(r,0,255).astype('u1'),[1,96])
+    os.makedirs('plf4',exist_ok=True);cv2.imwrite(f'plf4/{f:04d}.jpg',np.clip(r,0,255).astype('u1'),[1,96])
 def cauda(q=693,fim=727):
     # comanda parada: avanço suave sobre o último quadro
-    b=cv2.imread(f'plf/{q:04d}.jpg')
+    b=cv2.imread(f'plf4/{q:04d}.jpg')
     for f in range(q+1,fim+1):
-        u=(f-q)/30;z=1+.022*u*u/(u+.35);M=np.float32([[z,0,540*(1-z)],[0,z,900*(1-z)]]);cv2.imwrite(f'plf/{f:04d}.jpg',cv2.warpAffine(b,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT),[1,96])
+        u=(f-q)/30;z=1+.022*u*u/(u+.35);M=np.float32([[z,0,540*(1-z)],[0,z,900*(1-z)]]);cv2.imwrite(f'plf4/{f:04d}.jpg',cv2.warpAffine(b,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT),[1,96])
 if __name__=='__main__':
     if sys.argv[1]=='cauda':cauda();sys.exit()
     for x in sys.argv[1:]:
         a=[int(v) for v in x.split('-')]
         for f in range(a[0],a[-1]+1):
-            if os.path.exists(f'pl/{f:04d}.png'):faz(f)
+            if os.path.exists(f'plC4/{f:04d}.png'):faz(f)
