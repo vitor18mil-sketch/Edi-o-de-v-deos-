@@ -28,10 +28,9 @@ def p(n,s,nivel,ini=None,dur=None,al='pico',hp=90,pn=0,sai=.05):
     y=Pedalboard([HighpassFilter(hp)])(y.astype('f4'),SR).astype(float);e=librosa.feature.rms(y=y.mean(0),frame_length=256,hop_length=64)[0];a=s-(e.argmax()*64/SR if al=='pico' else 0);L=y.shape[1];z=min(L//4,int(.004*SR));y[:,:z]*=np.linspace(0,1,z);z=min(L//2,int(sai*SR));y[:,-z:]*=np.linspace(1,0,z)
     y=y/abs(y).max()*db(nivel)*np.array([[1-max(0,pn)],[1+min(0,pn)]]);i=int(a*SR);j=max(0,-i);i=max(0,i);k=min(L-j,N-i);fx[:,i:i+k]+=y[:,j:j+k];log.append((s,n))
 p('corta_0',.2,-9,ini=-1,dur=.42,al='pico',sai=.1);p('ar2_0',.5,-14);p('ar2_2',2.14,-13);p('forno_3',2.2,-6,ini=-1,dur=1.6,al='ini',sai=.4);p('ar2_1',4.7,-11)
-p('grave_0',7.58,-7,hp=45);p('encaixe_0',7.6,-6);p('ar2_1',8.72,-11);p('encaixe_0',9.78,-3);p('encaixe_0',10.32,-2);p('ar2_0',11.3,-12)
+p('grave_0',7.58,-7,hp=45);p('encaixe_0',7.6,-6);p('ar2_1',8.72,-11);p('encaixe_0',9.78,-3);p('encaixe_0',10.32,-2);p('ar2_0',11.3,-18)
 for i,s in enumerate((11.85,12.25,12.65)):p('toque_2',s,-13-i)
-for s in(13.86,14.04,14.22):p('ar2_2',s,-15)
-p('ar2_0',14.6,-12);p('ar2_1',15.9,-12);p('grave_0',16.0,-9,hp=45);p('ar2_1',17.6,-13);p('ar2_2',20.4,-12)
+p('ar2_0',14.6,-12);p('ar2_1',15.9,-19);p('grave_0',16.0,-9,hp=45);p('ar2_1',17.6,-13);p('ar2_2',20.4,-12)
 
 for i,s in enumerate((20.62,20.86,21.22,21.72,22.05)):p('impressora_0',s,-6,ini=.5+.8*i,dur=.23,al='ini',sai=.04)
 p('carimbo_0',22.54,-5);p('grave_1',22.54,-15,hp=60);p('ar2_0',23.95,-14)
