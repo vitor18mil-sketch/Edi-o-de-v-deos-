@@ -162,6 +162,11 @@ bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6,radius=1);b=bpy.context.obj
 MR=solido('pedra',(.115,.105,.13),.9,esc=26,var=.40,bump=.8)
 for i,(x,y,sx,sy,sz) in enumerate(((-.31,.40,.15,.13,.15),(-.17,.50,.12,.11,.085),(-.40,.24,.09,.09,.075),(.30,.46,.13,.13,.095),(.40,.33,.085,.09,.13),(.17,.58,.12,.09,.06),(.07,.22,.045,.04,.026),(-.09,.20,.030,.03,.018))):
     d=1+.17*ruim(IV,1.8,i*3.1)+.07*ruim(IV,5.1,i)+.022*ruim(IV,15,i);malha('pedra',IV*d[:,None]*np.array([sx,sy,sz])+np.array([x,y,chao(x,y)+sz*.45]),IF,MR)
+CO=[]
+def balanca(t):
+    # coral mole: a ponta vai e volta com atraso da base
+    for o,V,z,h,f in CO:
+        w=np.clip((V[:,2]-z)/h,0,1.3)**1.4;a=TAU*t/T;V=V.copy();V[:,0]+=h*w*(.10*np.sin(2*a-1.3*w+f)+.035*np.sin(5*a+V[:,0]*60+f));V[:,1]+=h*w*.06*np.sin(3*a-1.1*w+f*2);move(o,V)
 def coral(x,y,z,h,cor,sem,n=5,nivel=5):
     r=np.random.default_rng(sem);Ls=[];Cs=[]
     def ramo(p,d,l,w,k):
@@ -171,7 +176,7 @@ def coral(x,y,z,h,cor,sem,n=5,nivel=5):
         if k>1:
             for _ in range(2 if r.random()<.72 else 3):e=d+r.normal(0,.52,3)*np.array([1,.7,.45])+np.array([0,0,.22]);ramo(q,e/np.linalg.norm(e),l*r.uniform(.68,.9),w*.76,k-1)
     for i in range(n):e=np.array([r.normal(0,.5),r.normal(0,.35),1]);ramo(np.array([x,y,z]),e/np.linalg.norm(e),h*.27,h*.045,nivel)
-    V,F=junta(Ls);malha('coral',V,F,MC,np.concatenate(Cs))
+    V,F=junta(Ls);CO.append((malha('coral',V,F,MC,np.concatenate(Cs)),V,z,h,sem))
 MC=solido('coral',None,.6,.62)
 coral(-.33,.36,.215,.17,(1.0,.10,.42),4);coral(.37,.31,.20,.15,(.05,.95,.45),9);coral(-.13,.46,.16,.10,(1.0,.42,.06),12,5,4);coral(.22,.50,.13,.12,(.42,.12,1.0),21,5,5)
 class Planta:
@@ -190,7 +195,7 @@ def painel(n,a,b,m,ex=1):  # caixa
     a,b=np.minimum(a,b),np.maximum(a,b);v=np.array([(x,y,z) for x in(a[0],b[0]) for y in(a[1],b[1]) for z in(a[2],b[2])],float);return malha(n,v,[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)],m,suave=False)
 m,N,Lk,out=novo('fundo');g=N.new('ShaderNodeNewGeometry');sp=N.new('ShaderNodeSeparateXYZ');Lk.new(g.outputs['Position'],sp.inputs[0]);e=N.new('ShaderNodeEmission');Lk.new(rampa(N,conta(N,'DIVIDE',sp.outputs[2],AG),NEV),e.inputs[0]);Lk.new(e.outputs[0],out)
 malha('fundo',np.array([(-LX,LY,0),(LX,LY,0),(LX,LY,AG+.03),(-LX,LY,AG+.03)],float),[(0,1,2,3)],m)
-for sx in(-1,1):malha('lado',np.array([(sx*LX,0,0),(sx*LX,LY,0),(sx*LX,LY,AG+.03),(sx*LX,0,AG+.03)],float),[(0,1,2,3)],solido(f'lado{sx}',(.004,.02,.035),.12,var=0,bump=0,spec=.9))
+for sx in(-1,1):malha('lado',np.array([(sx*LX,0,0),(sx*LX,LY,0),(sx*LX,LY,AG+.03),(sx*LX,0,AG+.03)],float),[(0,1,2,3)],solido(f'lado{sx}',(.004,.02,.035),.55,var=0,bump=0,spec=0))
 m,N,Lk,out=novo('sup');gl=N.new('ShaderNodeBsdfGlossy');gl.inputs['Roughness'].default_value=.04;gl.inputs[0].default_value=(.62,.85,.95,1);e=N.new('ShaderNodeEmission');at=N.new('ShaderNodeAttribute');at.attribute_name='cor';Lk.new(at.outputs[0],e.inputs[0]);e.inputs[1].default_value=1;a=N.new('ShaderNodeAddShader');Lk.new(gl.outputs[0],a.inputs[0]);Lk.new(e.outputs[0],a.inputs[1]);Lk.new(a.outputs[0],out)
 SX,SY=np.meshgrid(np.linspace(-LX,LX,170),np.linspace(0,LY,130),indexing='ij');SU=malha('sup',np.stack([SX,SY,0*SX+AG],-1),gf(170,130),m,np.zeros((170*130,3)));SU.visible_shadow=False
 ONDAS=[(np.array([np.cos(a),np.sin(a)])*k,n,f) for a,k,n,f in((.3,17,4,0),(2.1,23,5,1),(4.0,31,6,2.2),(5.2,42,7,.7),(1.2,58,9,3.1),(3.1,12,3,4))]
@@ -224,10 +229,10 @@ def solta(t):
     o=TAU*t/T;x=(PP[:,0]*2-1)*LX*.96+.018*np.sin(o+PP[:,3]*TAU);y=.03+PP[:,1]*(LY-.06);z=.12+PP[:,2]*(AG-.16)+.014*np.cos(o+PP[:,4]*TAU)+.006*np.sin(2*o+PP[:,5]*TAU);move(PO,(PV[None]*(.0005+.0011*PP[:,6]**3)[:,None,None]+np.stack([x,y,z],-1)[:,None]).reshape(-1,3))
 # ---------- luz: spot de cima com desenho de caustica que anda
 l=D.lights.new('topo','SPOT');l.energy=190;l.color=(.42,.88,1);l.spot_size=math.radians(62);l.spot_blend=.5;l.shadow_soft_size=.002;l.use_nodes=True;N=l.node_tree.nodes;Lk=l.node_tree.links;e=N['Emission'];tc=N.new('ShaderNodeTexCoord');sp=N.new('ShaderNodeSeparateXYZ');Lk.new(tc.outputs['Normal'],sp.inputs[0]);az=conta(N,'ABSOLUTE',sp.outputs[2]);cx=N.new('ShaderNodeCombineXYZ');Lk.new(conta(N,'DIVIDE',sp.outputs[0],az),cx.inputs[0]);Lk.new(conta(N,'DIVIDE',sp.outputs[1],az),cx.inputs[1]);ZC=conta(N,'ADD',0,0);WC=conta(N,'ADD',0,0);Lk.new(ZC,cx.inputs[2])
-ns=N.new('ShaderNodeTexNoise');ns.noise_dimensions='4D';ns.inputs['Scale'].default_value=5;Lk.new(cx.outputs[0],ns.inputs['Vector']);Lk.new(WC,ns.inputs['W']);mxv=N.new('ShaderNodeVectorMath');mxv.operation='MULTIPLY_ADD';mxv.inputs[1].default_value=(.10,.10,0);Lk.new(ns.outputs['Color'],mxv.inputs[0]);Lk.new(cx.outputs[0],mxv.inputs[2]);tot=None
+ns=N.new('ShaderNodeTexNoise');ns.noise_dimensions='4D';ns.inputs['Scale'].default_value=7;Lk.new(cx.outputs[0],ns.inputs['Vector']);Lk.new(WC,ns.inputs['W']);mxv=N.new('ShaderNodeVectorMath');mxv.operation='MULTIPLY_ADD';mxv.inputs[1].default_value=(.15,.15,0);Lk.new(ns.outputs['Color'],mxv.inputs[0]);Lk.new(cx.outputs[0],mxv.inputs[2]);tot=None
 for esc in(15,24):
-    vo=N.new('ShaderNodeTexVoronoi');vo.voronoi_dimensions='4D';vo.feature='DISTANCE_TO_EDGE';vo.inputs['Scale'].default_value=esc;Lk.new(mxv.outputs[0],vo.inputs['Vector']);Lk.new(WC,vo.inputs['W']);p=conta(N,'EXPONENT',conta(N,'MULTIPLY',vo.outputs['Distance'],-75));tot=p if tot is None else conta(N,'ADD',tot,p)
-Lk.new(conta(N,'ADD',conta(N,'MULTIPLY',tot,3.6),.17),e.inputs['Strength']);SPZ=[ZC.node,WC.node];o=D.objects.new('topo',l);C.objects.link(o);o.location=(.03,.28,2.15);LC=D.collections.new('so_agua');[LC.objects.link(q) for q in C.objects if q.type=='MESH' and q.name.split('.')[0] not in('movel','movel2','parede','base','labio')];o.light_linking.receiver_collection=LC
+    vo=N.new('ShaderNodeTexVoronoi');vo.voronoi_dimensions='4D';vo.feature='DISTANCE_TO_EDGE';vo.inputs['Scale'].default_value=esc;Lk.new(mxv.outputs[0],vo.inputs['Vector']);Lk.new(WC,vo.inputs['W']);p=conta(N,'EXPONENT',conta(N,'MULTIPLY',vo.outputs['Distance'],-26));tot=p if tot is None else conta(N,'ADD',tot,p)
+Lk.new(conta(N,'ADD',conta(N,'MULTIPLY',conta(N,'POWER',tot,1.5),1.75),.24),e.inputs['Strength']);SPZ=[ZC.node,WC.node];o=D.objects.new('topo',l);C.objects.link(o);o.location=(.03,.28,2.15);LC=D.collections.new('so_agua');[LC.objects.link(q) for q in C.objects if q.type=='MESH' and q.name.split('.')[0] not in('movel','movel2','parede','base','labio')];o.light_linking.receiver_collection=LC
 def area(p,a,t,e,c):l=D.lights.new('a','AREA');l.size=t;l.energy=e;l.color=c;o=D.objects.new('a',l);C.objects.link(o);o.location=p;o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False;o.visible_glossy=False
 area((0,-.9,.9),(0,.3,.6),.9,1.6,(.25,.6,1));area((-1.2,-1.0,.9),(0,-.1,-.05),.5,3.5,(1,.50,.22));area((0,.45,1.5),(0,.85,1.75),.8,3.0,(.2,.65,1))
 W=D.worlds.new('w');S.world=W;W.use_nodes=True;W.node_tree.nodes['Background'].inputs[0].default_value=(.004,.006,.012,1)
@@ -241,6 +246,6 @@ for f in range(A0,A1,PS):
     if os.path.exists(a):continue
     t0=time.time();t=f/FPS;o=TAU*t/T
     for j in JS:j.poe(t)
-    K1.poe(t);K2.poe(t);PL.poe(t);superficie(t);solta(t);SPZ[0].inputs[0].default_value=.075*math.cos(o*2);SPZ[1].inputs[0].default_value=.075*math.sin(o*2)
+    K1.poe(t);K2.poe(t);PL.poe(t);superficie(t);solta(t);balanca(t);SPZ[0].inputs[0].default_value=.075*math.cos(o*2);SPZ[1].inputs[0].default_value=.075*math.sin(o*2)
     cam.location=(.045*math.sin(o),CAMY,.70+.012*math.cos(o));cam.rotation_euler=(Vector((.006*math.sin(o),.25,.655))-cam.location).to_track_quat('-Z','Y').to_euler();t1=time.time()
     from bpy_extras.object_utils import world_to_camera_view as w2c;bpy.context.view_layer.update();open(a[:-4]+'.txt','w').write(' '.join(f'{v:.5f}' for p in ((-LX,0,.05),(LX,0,.05),(LX,0,AG),(-LX,0,AG),(-LX,LY,AG),(LX,LY,AG)) for v in w2c(S,cam,Vector(p))[:2]));S.render.filepath=a[:-4]+'_.png';bpy.ops.render.render(write_still=True);os.replace(a[:-4]+'_.png',a);print('Q',f,round(t1-t0,1),round(time.time()-t1,1),flush=True)

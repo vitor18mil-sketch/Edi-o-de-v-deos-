@@ -1,4 +1,5 @@
-# O quarto que enche: 3 quadros parados.  quarto.py N saida escala amostras    (usa ../teste-aquario/cena.py; moveis CC0 em $PH)
+# O quarto que enche.  quarto.py N saida escala amostras  (N=1 e 3: quadro parado)
+# quarto.py 2 PASTA escala amostras ini fim passo  (travessia animada, 24 fps)    (usa ../teste-aquario/cena.py; moveis CC0 em $PH)
 import sys,os,math
 AQ=os.path.dirname(os.path.abspath(__file__));Q,OUTF,ESC_,AM_=int(sys.argv[1]),sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);PH=os.environ['PH']
 src=open(AQ+'/../teste-aquario/cena.py').read();src=src[:src.index("S.render.engine='CYCLES'")];i=src.index("painel('movel',");j=src.index("# bolhas e particulas");src=src[:i]+src[j:]
@@ -6,6 +7,8 @@ CAMP={1:((.34,-3.95,.50),(.13,.2,.36),35),2:((-1.34,-1.72,.86),(-.03,-.20,.70),3
 # distancia da camera ate a agua: no quarto cheio a nevoa comeca na lente
 fy={1:-3.95,2:-1.15,3:0}[Q];src=src.replace("CAMY=-2.45","CAMY=%f"%fy)
 if Q==3:src=src.replace("def nevoa(N,dens=1.15)","def nevoa(N,dens=.15)").replace("f,_=nevoa(N,.8)","f,_=nevoa(N,.10)").replace("rampa(N,conta(N,'DIVIDE',s.outputs[2],AG),NEV)","rampa(N,conta(N,'DIVIDE',conta(N,'ADD',s.outputs[2],.85),2.8),NEV)")
+if Q<3:src=src.replace("z=conta(N,'MAXIMUM',conta(N,'SUBTRACT',cd.outputs['View Z Depth'],-CAMY),0)","ge=N.new('ShaderNodeNewGeometry');sa,sb=N.new('ShaderNodeSeparateXYZ'),N.new('ShaderNodeSeparateXYZ');N.id_data.links.new(ge.outputs['Position'],sa.inputs[0]);N.id_data.links.new(ge.outputs['Incoming'],sb.inputs[0]);z=conta(N,'DIVIDE',conta(N,'MAXIMUM',sa.outputs[1],0),conta(N,'MAXIMUM',conta(N,'ABSOLUTE',sb.outputs[1]),.25))").replace('dens=1.15','dens=1.0')
+QUAD=list(map(int,sys.argv[5:8])) if Q==2 else None
 sys.argv=['x','/tmp','50','8','0','0','1'];exec(compile(src,'cena','exec'))
 from mathutils import Matrix
 Z0,ZT,XW,YW=-.85,1.95,1.95,LY+.12
@@ -50,12 +53,32 @@ def prateleiras(x,y):
         z=loc.z-.03
     return L
 PRA=prateleiras(SHX+.12,SHY-.05);print('prateleiras',[round(v,2) for v in PRA],flush=True);rb2=np.random.default_rng(12)
+nv=traz('book_encyclopedia_set_01',(0,0,0));bpy.context.view_layer.update();LIV=[]
+for o in sorted([o for o in nv if o.type=='MESH'],key=lambda o:o.name):
+    P=np.array([o.matrix_world@v.co for v in o.data.vertices]);a,b=P.min(0),P.max(0);me=o.data.copy();me.vertices.foreach_set('co',(P-[(a[0]+b[0])/2,(a[1]+b[1])/2,a[2]]).astype(np.float32).ravel());me.update();LIV.append((me,b-a));m=me.materials[0]
+N,L=m.node_tree.nodes,m.node_tree.links;bs=next(n for n in N if n.type=='BSDF_PRINCIPLED');c=bs.inputs['Base Color'].links[0].from_socket;hs=N.new('ShaderNodeHueSaturation');hs.inputs['Saturation'].default_value=.12;hs.inputs['Value'].default_value=3.0;L.new(c,hs.inputs['Color']);oi=N.new('ShaderNodeObjectInfo');mv=N.new('ShaderNodeVectorMath');mv.operation='MULTIPLY';L.new(hs.outputs[0],mv.inputs[0]);L.new(oi.outputs['Color'],mv.inputs[1]);L.new(mv.outputs[0],bs.inputs['Base Color'])
+for o in nv:D.objects.remove(o)
+CAPA=[(.42,.05,.06),(.05,.12,.30),(.05,.22,.15),(.55,.46,.33),(.10,.10,.13),(.04,.26,.30),(.36,.14,.05),(.24,.08,.22),(.62,.58,.50),(.13,.17,.24)]
+def livro(k,M,e):
+    o=D.objects.new('livro',LIV[k][0]);C.objects.link(o);o.matrix_world=M@Matrix.Diagonal((*e,1));o.color=(*CAPA[rb2.integers(len(CAPA))],1);return o
 for i,z in enumerate(PRA):
-    if i==0:traz('potted_plant_04',(SHX-.30,SHY-.05,z),30,1.2);traz('standing_picture_frame_01',(SHX+.2,SHY-.08,z),-80,1.0)
-    else:
-        traz('book_encyclopedia_set_01',(SHX-.50+.05*(i%2),SHY-.04,z),0,.92,so=set(range(12))-({3,4} if i==2 else set()))
-        if i%2:traz('potted_plant_04',(SHX+.28,SHY-.05,z),80*i,.95)
-        else:traz('book_encyclopedia_set_01',(SHX+.0,SHY-.04,z),0,.88,so=range(0,9))
+    if i==0:traz('potted_plant_04',(SHX-.30,SHY-.05,z),30,1.2);traz('standing_picture_frame_01',(SHX+.2,SHY-.08,z),-80,1.0);continue
+    vao=PRA[i-1]-z-.045;x=SHX-.50+rb2.uniform(0,.05);fim=SHX+.50;enf=[SHX-.02,SHX+.24,SHX-.26,SHX+.10,SHX+.30,SHX-.12][i-1]
+    while x<fim:
+        if enf is not None and x>enf:
+            g=x+.02
+            if i%2:traz('potted_plant_04',(g+.075,SHY-.05,z),80*i,min(.95,vao/.27));x=g+.17
+            else:
+                zz=z
+                for _ in range(3):
+                    k=rb2.integers(12);d=LIV[k][1];e=rb2.uniform(.78,.95);livro(k,Matrix.Translation((g+.10,SHY-.05,zz+d[0]*e/2))@Matrix.Rotation(math.radians(rb2.uniform(-7,7)),4,'Z')@Matrix.Rotation(math.radians(90),4,'Y')@Matrix.Translation((0,0,-d[2]*e/2)),(e,e,e));zz+=d[0]*e
+                x=g+.24
+            enf=None;continue
+        k=rb2.integers(12);d=LIV[k][1];e=min(rb2.uniform(.68,1.0),vao/d[2]);l=rb2.uniform(.7,1.35);w=d[0]*l
+        if x+w>fim:break
+        livro(k,Matrix.Translation((x+w/2,SHY-.04+rb2.uniform(-.018,.012),z)),(l,e,e));x+=w+.0012
+        if rb2.random()<.10:
+            k=rb2.integers(12);d=LIV[k][1];e=min(.8,vao/d[2]*.9);livro(k,Matrix.Translation((x+d[0]/2+.004,SHY-.04,z))@Matrix.Rotation(math.radians(13),4,'Y')@Matrix.Translation((d[0]/2,0,0)),(1,e,e));x+=d[0]+.055
 if Q!=2:traz('modern_arm_chair_01',(1.16,-.62,Z0),-38,1.0)
 pl=traz('potted_plant_01',(-1.20,.28,Z0),20,1.12)
 tA=seco('tapA',(.095,.036,.034),.98,esc=60,var=.4);tB=seco('tapB',(.20,.15,.095),.98,esc=60,var=.35);tC=seco('tapC',(.035,.040,.065),.98,esc=60,var=.4);tx,ty=-.02,-1.42
@@ -71,7 +94,9 @@ def ar(p,a,t,e,c):area(p,a,t,e,c);C.objects[-1].visible_transmission=False
 for o in D.objects:
     if o.type=='LIGHT':o.visible_transmission=False
 if Q<3:
-    ar((0,-.05,.62),(0,-3,-.3),.85,{1:44,2:15}[Q],(.16,.62,1));ar((-1.23,YW+.7,1.7),(-.2,-1.5,-.8),.7,60,(.42,.60,1));ar((0,.35,1.45),(0,.6,3),.5,.5,(.25,.7,1));ar((-1.5,-2.6,1.6),(1.2,.5,-.1),1.2,{1:30,2:22}[Q],(.45,.52,1));ar((1.7,-2.2,.9),(-.9,.4,-.3),1.0,{1:16,2:10}[Q],(1,.52,.30))
+    D.objects['teto'].visible_shadow=False
+    if Q==1:ar((-.2,-2.2,1.75),(-.1,-1.3,-1),1.5,34,(.30,.52,1));ar((0,-1.0,.15),(0,.2,-.6),.8,7,(.16,.62,1))
+    ar((0,-.05,.62),(0,-3,-.3),.85,{1:70,2:15}[Q],(.16,.62,1));ar((-1.23,YW+.7,1.7),(-.2,-1.5,-.8),.7,60,(.42,.60,1));ar((0,.35,1.45),(0,.6,3),.5,.5,(.25,.7,1));ar((-1.5,-2.6,1.6),(1.2,.5,-.1),1.2,{1:30,2:22}[Q],(.45,.52,1));ar((1.7,-2.2,.9),(-.9,.4,-.3),1.0,{1:16,2:10}[Q],(1,.52,.30))
 def leva(j,para,rot=None,esc=1,t=0):
     # tira a agua-viva do lugar: gira e aumenta em volta do proprio centro
     c=Vector(j.eixo(t));M=Matrix.Translation(para)@(rot or Matrix())@Matrix.Scale(esc,4)@Matrix.Translation(-c)
@@ -79,28 +104,20 @@ def leva(j,para,rot=None,esc=1,t=0):
     j.luz.location=Vector(para);j.luz.data.energy*=esc*esc
 t={1:.35,2:.60,3:.30}[Q]
 for j in JS:j.poe(t)
-K1.poe(t);K2.poe(t);PL.poe(t);superficie(t);solta(t)
+K1.poe(t);K2.poe(t);PL.poe(t);superficie(t);solta(t);balanca(t)
 if Q==1:JS[0].luz.data.energy*=2.0
-if Q==2:
-    # ---------- o vidro vira pele de agua: sobe em volta do sino, com aneis
-    R=JS[0].R;PC=(.0,-.27,.80);leva(JS[0],PC,Matrix.Rotation(math.radians(62),4,'X')@Matrix.Rotation(math.radians(4),4,'Y'),1.12,t);JS[0].luz.data.energy*=3
-    some('vidro');n1,n2=330,460;gx2,gz2=np.meshgrid(np.linspace(-LX,LX,n1),np.linspace(.03,AG,n2),indexing='ij');cx0,cz0=-.02,.735;an=np.arctan2(gz2-cz0,gx2-cx0);ro=np.hypot(gx2-cx0,(gz2-cz0)*.97);Rb=R*(.70+.035*np.sin(3*an+1)+.02*np.sin(7*an));d=ro-Rb
-    h=.17*(1+.24*np.sin(5*an+.6)+.16*np.sin(11*an+2)+.10*np.sin(17*an))*np.exp(-np.clip(d,0,1)/.036)+.0095*np.exp(-np.clip(d,0,1)/.17)*np.cos(d*62-.9)*np.clip(d/.05,0,1)+.0022*np.sin(gx2*23+gz2*17)+.0012*np.sin(gz2*41-gx2*13);bd=np.clip((LX-np.abs(gx2))/.05,0,1)*np.clip((AG-gz2)/.05,0,1)*np.clip((gz2-.03)/.05,0,1);h*=bd;V=np.stack([gx2,-.002-h,gz2],-1);F=gf(n1,n2);dq=d.reshape(-1)[F].min(1);F=F[dq>-.004]
-    m,N,Lk,out=novo('pele');rf=N.new('ShaderNodeBsdfRefraction');rf.inputs['Roughness'].default_value=0;rf.inputs['IOR'].default_value=1.035;rf.inputs[0].default_value=(.86,.97,1,1);gl=N.new('ShaderNodeBsdfGlossy');gl.inputs['Roughness'].default_value=.05;fr=N.new('ShaderNodeFresnel');fr.inputs[0].default_value=1.33;mx=N.new('ShaderNodeMixShader');Lk.new(conta(N,'MINIMUM',conta(N,'MULTIPLY',fr.outputs[0],.22),.10),mx.inputs[0]);Lk.new(rf.outputs[0],mx.inputs[1]);Lk.new(gl.outputs[0],mx.inputs[2]);lw=N.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;at=N.new('ShaderNodeAttribute');at.attribute_name='cor';e=N.new('ShaderNodeEmission');Lk.new(at.outputs[0],e.inputs[0]);Lk.new(conta(N,'ADD',conta(N,'MULTIPLY',conta(N,'POWER',lw.outputs['Facing'],2.5),1.0),.10),e.inputs[1]);a=N.new('ShaderNodeAddShader');Lk.new(mx.outputs[0],a.inputs[0]);Lk.new(e.outputs[0],a.inputs[1]);Lk.new(a.outputs[0],out)
-    br=np.exp(-np.clip(d,0,1)/.05)[...,None]*np.array([.03,.50,.85])*.62+np.exp(-np.clip(d,0,1)/.22)[...,None]*np.array([.02,.13,.26])+(np.clip(np.cos(d*62-.9),0,1)**5*np.exp(-np.clip(d,0,1)/.16)*np.clip(d/.05,0,1)*bd)[...,None]*np.array([.10,.62,.85])*1.5;pv=malha('pele',V,F,m,br.reshape(-1,3));pv.visible_shadow=False
-    # gotas
-    rg=np.random.default_rng(3);G=[]
-    for _ in range(170):
-        a=rg.uniform(0,TAU);r_=R*rg.uniform(.75,1.75);p=np.array([cx0+r_*np.cos(a),-.10-rg.exponential(.11),cz0+r_*np.sin(a)*1.0-.03]);r1=.0016+.0062*rg.random()**3;G.append(EV*r1*np.array([1,1.25,1])+p)
-    mg=D.materials.new('gota');mg.use_nodes=True;N=mg.node_tree.nodes;b=N['Principled BSDF'];b.inputs['Base Color'].default_value=(.75,.95,1,1);b.inputs['Roughness'].default_value=.02;b.inputs['Transmission Weight'].default_value=1;b.inputs['IOR'].default_value=1.33;b.inputs['Emission Color'].default_value=(.05,.45,.8,1);b.inputs['Emission Strength'].default_value=.05
-    malha('gotas',np.concatenate(G),np.concatenate([EF+k*len(EV) for k in range(len(G))]),mg)
+if Q==2:exec(compile(open(AQ+'/travessia.py').read(),'travessia','exec'))
 if Q==3:
-    some('ledp','friso','lamp','calha','vidro','fundo','lado','frente','po','sup','bolhas','topo')
+    some('friso','lamp','vidro','fundo','frente','po','sup','bolhas','topo')
     # agua ate perto do teto, com a pele vista de baixo
     AS=1.70;gx3,gy3=np.meshgrid(np.linspace(-XW,XW,420),np.linspace(-5,YW,560),indexing='ij');hh=lx=ly=0
     for k,n,f in ONDAS+[(np.array([6.,3.]),2,1.),(np.array([-4.,7.]),2,2.)]:
         k=k*.42;p=k[0]*gx3+k[1]*gy3+f+n*.7;a=.10/np.hypot(*k)*.42;hh=hh+a*np.sin(p);lx=lx+a*k[0]*np.cos(p);ly=ly+a*k[1]*np.cos(p)
-    b=np.clip(1-np.hypot(lx-.01,ly+.03)/.075,0,1)**1.5*(.25+.75*np.exp(-((gy3+.6)/1.3)**2));SU=malha('sup',np.stack([gx3,gy3,AS+hh],-1),gf(420,560),D.materials['sup'],(b[...,None]*np.array([.30,.95,1.15])*.42+np.array([.004,.040,.075])).reshape(-1,3));SU.visible_shadow=False
+    b=np.clip(1-np.hypot(lx-.01,ly+.03)/.075,0,1)**1.5*(.25+.75*np.exp(-((gy3+.6)/1.3)**2));SU=malha('sup',np.stack([gx3,gy3,AS+hh],-1),gf(420,560),D.materials['sup'],(b[...,None]*np.array([.22,.80,1.05])*.26+np.array([.003,.026,.055])).reshape(-1,3));SU.visible_shadow=False
+    for m in D.materials:
+        if m.name.startswith('silic'):next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Emission Strength'].default_value=2.6
+        if m.name.startswith('led'):next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Emission Strength'].default_value=.9
+        if m.name.startswith('lado'):m.node_tree.nodes.clear();N=m.node_tree.nodes;oo=N.new('ShaderNodeOutputMaterial');tt=N.new('ShaderNodeBsdfTransparent');tt.inputs[0].default_value=(.55,.78,.88,1);m.node_tree.links.new(tt.outputs[0],oo.inputs[0])
     # nevoa azul tambem nos moveis
     for m in D.materials:
         if m.name.split('.')[0] in('gel','gonada','tent','braco','areia','pedra','peixe','neon','coral','folha','sup','bolha','po','vidro','fundo') or not m.use_nodes or m.name.startswith(('Dots','lado')):continue
@@ -117,7 +134,7 @@ if Q==3:
     K1.tam=.21;K1.cv=[dict(x=0,y=-1.5,rx=.98,ry=1.0,z=.10,rz=.17,f=.75,n=7,m=2),dict(x=.15,y=-.9,rx=1.25,ry=.8,z=.98,rz=.14,f=2.75,n=5,m=2,s=-1)];K1.o.hide_render=False;K2.tam=.105;K2.cv=[dict(x=.05+.05*j,y=-1.0+.05*j,rx=1.15-.05*j,ry=.95-.04*j,z=.40+.075*j+(j%2)*.03,rz=.20,f=3.3+.12*j,n=9,m=3,bal=.10) for j in range(5)];K2.o.hide_render=False;K1.poe(t);K2.poe(t)
     # livros soltos na agua
     E_=lambda a,b,c:Matrix.Rotation(a,4,'X')@Matrix.Rotation(b,4,'Y')@Matrix.Rotation(c,4,'Z')
-    for p,r_,k in(((.66,-1.15,.62),E_(.9,.5,.4),3),((.52,-.45,1.22),E_(-.5,.9,1.2),7),((-.92,-1.35,-.12),E_(1.2,-.4,.3),5)):traz('book_encyclopedia_set_01',p,0,1.0,so=[k],rot=r_)
+    for p,r_,k in(((.66,-1.15,.62),E_(.9,.5,.4),3),((.52,-.45,1.22),E_(-.5,.9,1.2),7),((-.92,-1.35,-.12),E_(1.2,-.4,.3),5)):livro(k,Matrix.Translation(p)@r_,(1,1,1))
     # bolhas e particulas do quarto
     rg=np.random.default_rng(9);G=[]
     for k in range(150):
@@ -132,4 +149,14 @@ S.render.resolution_x=1080;S.render.resolution_y=1920;S.render.resolution_percen
 from bpy_extras.object_utils import world_to_camera_view as w2c
 os.makedirs(os.path.dirname(OUTF) or '.',exist_ok=True)
 pts={3:((-XW-3,-1,Z0),(XW+3,-1,Z0),(XW+3,-1,1.6),(-XW-3,-1,1.6),(-XW,YW,1.62),(XW,YW,1.62))}.get(Q,((-LX,0,.05),(LX,0,.05),(LX,0,AG),(-LX,0,AG),(-LX,LY,AG),(LX,LY,AG)))
-open(OUTF+'.txt','w').write(' '.join(f'{v:.5f}' for p in pts for v in w2c(S,cam,Vector(p))[:2]));S.render.filepath=OUTF+'.png';bpy.ops.render.render(write_still=True);print('PRONTO',Q)
+def grava(f):
+    bpy.context.view_layer.update();open(f+'.txt','w').write(' '.join(f'{v:.5f}' for p in pts for v in w2c(S,cam,Vector(p))[:2]));S.render.filepath=f+'_.png';bpy.ops.render.render(write_still=True);os.replace(f+'_.png',f+'.png')
+if Q!=2:grava(OUTF)
+else:
+    import time
+    S.render.use_motion_blur=True;S.render.motion_blur_shutter=.5;S.render.motion_blur_position='CENTER';y.transmission_bounces=6;os.makedirs(OUTF,exist_ok=True)
+    for f in range(*QUAD):
+        a=f'{OUTF}/{f:04d}'
+        if os.path.exists(a+'.png'):continue
+        t0=time.time();quadro(f/24);t1=time.time();grava(a);print('Q',f,round(t1-t0,1),round(time.time()-t1,1),flush=True)
+print('PRONTO',Q)

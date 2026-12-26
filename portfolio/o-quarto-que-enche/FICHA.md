@@ -3,7 +3,7 @@
 **Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
 **Sentir:** encanto e surpresa. **Entender:** uma ideia pode sair da tela e tomar o lugar inteiro.
 **Frase única (aprovada):** "Sua ideia não cabe no aquário."
-**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados enviados em 26/12/2026, **aguardando ok; não animar antes**.
+**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados **aprovados** em 26/12/2026; ele mandou corrigir os defeitos e animar a travessia. **Teste de 3 s da travessia em produção; não fazer o vídeo inteiro antes do ok dele.**
 
 ## Estilo: cinema
 Luz, objeto e silêncio. A surpresa só funciona se o começo for calmo e parecer real.
@@ -63,8 +63,12 @@ Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem (sem pes
 ## Origem dos objetos
 Poly Haven, CC0: wooden_bookshelf_worn, book_encyclopedia_set_01, modern_arm_chair_01, potted_plant_01, potted_plant_04, standing_picture_frame_01 (baixar com `baixa_moveis.py`). O resto é código: `quarto.py`, que usa o aquário de `../teste-aquario/cena.py`.
 
-## Defeitos conhecidos dos quadros parados
-- Livros da estante todos iguais.
-- Quadro 2: as pedras somem no fundo e há um reflexo roxo solto à esquerda; pouca água saindo junto com ela.
-- Quadro 3: o topo está claro e disputa um pouco com ela; o aquário vazio quase não se reconhece atrás.
-- Quadro 1: metade de baixo escura.
+## Defeitos dos quadros parados: o que foi feito (26/12/2026)
+- Livros iguais: cores, larguras e alturas variadas, com livro inclinado e pilha deitada.
+- Pedras sumindo: o teto do quarto tapava a luz de cima do aquário.
+- Reflexo roxo solto: laterais do tanque sem espelho.
+- Quadro 1 escuro embaixo: mais luz no chão e no móvel. Quadro 3: topo mais escuro e aquário com moldura acesa.
+- Do aquário: teia de luz macia e corais que balançam (em `../teste-aquario/cena.py`; a v2 entregue é anterior a isso).
+
+## Como a travessia funciona (`travessia.py`)
+Ela nada por um caminho medido e os tentáculos passam pelo mesmo ponto do vidro. O vidro é uma pele de água: estica, rompe, recolhe e solta anéis e gotas. Render: `tudo.sh`; conferência: `confere.py`; provas: `prova.sh`.
