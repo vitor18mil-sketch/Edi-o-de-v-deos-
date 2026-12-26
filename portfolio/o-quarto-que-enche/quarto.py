@@ -2,12 +2,18 @@
 # quarto.py 2 PASTA escala amostras ini fim passo  (travessia animada, 24 fps)    (usa ../teste-aquario/cena.py; moveis CC0 em $PH)
 import sys,os,math
 AQ=os.path.dirname(os.path.abspath(__file__));Q,OUTF,ESC_,AM_=int(sys.argv[1]),sys.argv[2],int(sys.argv[3]),int(sys.argv[4]);PH=os.environ['PH']
+# N=4: o video inteiro (quarto.py 4 PASTA escala amostras ini fim passo): monta como a travessia e deixa o filme.py mandar no tempo
+FILME=Q==4
+if FILME:Q=2
+AT=4.2 if FILME else 0.
 src=open(AQ+'/../teste-aquario/cena.py').read();src=src[:src.index("S.render.engine='CYCLES'")];i=src.index("painel('movel',");j=src.index("# bolhas e particulas");src=src[:i]+src[j:]
 CAMP={1:((.34,-3.95,.50),(.13,.2,.36),35),2:((-1.34,-1.72,.86),(-.03,-.20,.70),39),3:((.16,-4.15,.22),(.08,.3,.36),30)}[Q]
 # distancia da camera ate a agua: no quarto cheio a nevoa comeca na lente
 fy={1:-3.95,2:-1.15,3:0}[Q];src=src.replace("CAMY=-2.45","CAMY=%f"%fy)
 if Q==3:src=src.replace("def nevoa(N,dens=1.15)","def nevoa(N,dens=.15)").replace("f,_=nevoa(N,.8)","f,_=nevoa(N,.10)").replace("rampa(N,conta(N,'DIVIDE',s.outputs[2],AG),NEV)","rampa(N,conta(N,'DIVIDE',conta(N,'ADD',s.outputs[2],.85),2.8),NEV)")
-if Q<3:src=src.replace("z=conta(N,'MAXIMUM',conta(N,'SUBTRACT',cd.outputs['View Z Depth'],-CAMY),0)","ge=N.new('ShaderNodeNewGeometry');sa,sb=N.new('ShaderNodeSeparateXYZ'),N.new('ShaderNodeSeparateXYZ');N.id_data.links.new(ge.outputs['Position'],sa.inputs[0]);N.id_data.links.new(ge.outputs['Incoming'],sb.inputs[0]);z=conta(N,'DIVIDE',conta(N,'MAXIMUM',sa.outputs[1],0),conta(N,'MAXIMUM',conta(N,'ABSOLUTE',sb.outputs[1]),.25))").replace('dens=1.15','dens=1.0')
+if FILME:
+    i=src.index('def nevoa(N');j=src.index('def novo(n)');src=src[:i]+open(AQ+'/nevoa.py').read()+src[j:]
+elif Q<3:src=src.replace("z=conta(N,'MAXIMUM',conta(N,'SUBTRACT',cd.outputs['View Z Depth'],-CAMY),0)","ge=N.new('ShaderNodeNewGeometry');sa,sb=N.new('ShaderNodeSeparateXYZ'),N.new('ShaderNodeSeparateXYZ');N.id_data.links.new(ge.outputs['Position'],sa.inputs[0]);N.id_data.links.new(ge.outputs['Incoming'],sb.inputs[0]);z=conta(N,'DIVIDE',conta(N,'MAXIMUM',sa.outputs[1],0),conta(N,'MAXIMUM',conta(N,'ABSOLUTE',sb.outputs[1]),.25))").replace('dens=1.15','dens=1.0')
 QUAD=list(map(int,sys.argv[5:8])) if Q==2 else None
 sys.argv=['x','/tmp','50','8','0','0','1'];exec(compile(src,'cena','exec'))
 from mathutils import Matrix
@@ -79,7 +85,7 @@ for i,z in enumerate(PRA):
         livro(k,Matrix.Translation((x+w/2,SHY-.04+rb2.uniform(-.018,.012),z)),(l,e,e));x+=w+.0012
         if rb2.random()<.10:
             k=rb2.integers(12);d=LIV[k][1];e=min(.8,vao/d[2]*.9);livro(k,Matrix.Translation((x+d[0]/2+.004,SHY-.04,z))@Matrix.Rotation(math.radians(13),4,'Y')@Matrix.Translation((d[0]/2,0,0)),(1,e,e));x+=d[0]+.055
-if Q!=2:traz('modern_arm_chair_01',(1.16,-.62,Z0),-38,1.0)
+if Q!=2 or FILME:traz('modern_arm_chair_01',(1.16,-.62,Z0),-38,1.0)
 pl=traz('potted_plant_01',(-1.20,.28,Z0),20,1.12)
 tA=seco('tapA',(.095,.036,.034),.98,esc=60,var=.4);tB=seco('tapB',(.20,.15,.095),.98,esc=60,var=.35);tC=seco('tapC',(.035,.040,.065),.98,esc=60,var=.4);tx,ty=-.02,-1.42
 for i,(a,b,mm) in enumerate(((1.02,.86,tB),(.985,.825,tC),(.88,.72,tB),(.865,.705,tA))):par('tapete',(tx-a,ty-b,Z0),(tx+a,ty+b,Z0+.010+.0012*i),mm)
@@ -107,6 +113,7 @@ for j in JS:j.poe(t)
 K1.poe(t);K2.poe(t);PL.poe(t);superficie(t);solta(t);balanca(t)
 if Q==1:JS[0].luz.data.energy*=2.0
 if Q==2:exec(compile(open(AQ+'/travessia.py').read(),'travessia','exec'))
+if FILME:exec(compile(open(AQ+'/filme.py').read(),'filme','exec'))
 if Q==3:
     some('friso','lamp','vidro','fundo','frente','po','sup','bolhas','topo')
     # agua ate perto do teto, com a pele vista de baixo
@@ -150,7 +157,7 @@ from bpy_extras.object_utils import world_to_camera_view as w2c
 os.makedirs(os.path.dirname(OUTF) or '.',exist_ok=True)
 pts={3:((-XW-3,-1,Z0),(XW+3,-1,Z0),(XW+3,-1,1.6),(-XW-3,-1,1.6),(-XW,YW,1.62),(XW,YW,1.62))}.get(Q,((-LX,0,.05),(LX,0,.05),(LX,0,AG),(-LX,0,AG),(-LX,LY,AG),(LX,LY,AG)))
 def grava(f):
-    bpy.context.view_layer.update();open(f+'.txt','w').write(' '.join(f'{v:.5f}' for p in pts for v in w2c(S,cam,Vector(p))[:2]));S.render.filepath=f+'_.png';bpy.ops.render.render(write_still=True);os.replace(f+'_.png',f+'.png')
+    bpy.context.view_layer.update();open(f+'.txt','w').write(' '.join(f'{v:.5f}' for p in pts for v in w2c(S,cam,Vector(p))[:2])+(extra() if FILME else ''));S.render.filepath=f+'_.png';bpy.ops.render.render(write_still=True);os.replace(f+'_.png',f+'.png')
 if Q!=2:grava(OUTF)
 else:
     import time

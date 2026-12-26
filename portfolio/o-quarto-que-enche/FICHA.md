@@ -3,7 +3,7 @@
 **Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
 **Sentir:** encanto e surpresa. **Entender:** uma ideia pode sair da tela e tomar o lugar inteiro.
 **Frase única (aprovada):** "Sua ideia não cabe no aquário."
-**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados **aprovados** em 26/12/2026; ele mandou corrigir os defeitos e animar a travessia. Teste de 3 s da travessia **aprovado** em 26/12/2026. Ele pediu rompimento mais lento, mais água, pingos variados (teste de 4 s em produção) e 3 músicas para escolher (enviadas, **aguardando a escolha**). Montar os 15 s só em cima da escolhida.
+**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados **aprovados** em 26/12/2026; ele mandou corrigir os defeitos e animar a travessia. Teste de 3 s da travessia **aprovado** em 26/12/2026. Ele pediu rompimento mais lento, mais água, pingos variados (teste de 4 s em produção) e 3 músicas: ele **escolheu a 3 (Sonho)** e mandou montar o vídeo inteiro. **Vídeo inteiro em produção.**
 
 ## Estilo: cinema
 Luz, objeto e silêncio. A surpresa só funciona se o começo for calmo e parecer real.
@@ -81,3 +81,15 @@ Ela nada por um caminho medido e os tentáculos passam pelo mesmo ponto do vidro
 15,5 s, abertura em 6,0 s (instante em que ela sai), -15 LUFS. Antes disso o som fica abafado, como dentro da água, e abre sem corte nem silêncio. Áudio não vai ao repositório.
 1. **Cristal** (`cristal_3`): piano e celesta. 2. **Cordas** (`cordas_6`): violoncelo e orquestra. 3. **Sonho** (`sonho_2`): sintetizador suave e sinos; abre de novo aos 12 s, na hora do cartão.
 Escolhidas por medição de volume e encaixe, sem escuta humana. Termo do ElevenLabs: conferir de novo antes de publicar.
+
+## Vídeo inteiro (15,5 s, 24 fps)
+`quarto.py 4` (cena), `roteiro.py` (caminho e tempo dela), `filme.py` (câmera, água subindo, peixes, luz), `nevoa.py`, `cartao/monta.py` (brilho que vira cartão), `som/` (3 efeitos e mixagem).
+| Tempo | O que acontece | Música |
+|---|---|---|
+| 0 a 2,4 s | close nela, dentro da água | abafada |
+| 2,4 a 4,2 s | câmera recua: é um aquário num quarto escuro | abafada |
+| 4,2 a 5,9 s | câmera chega perto; ela encosta e o vidro estica | abafada |
+| 6,0 s | o vidro rompe, ela sai | abre |
+| 7,0 a 10,5 s | a água sobe, a câmera submerge, os peixes saem | cheia |
+| 10,5 a 12,0 s | ela vem até a lente e o brilho toma a tela | cheia |
+| 12,0 a 15,5 s | cartão: frase, logo, @ e "Orçamento na DM" | abre de novo e fecha |

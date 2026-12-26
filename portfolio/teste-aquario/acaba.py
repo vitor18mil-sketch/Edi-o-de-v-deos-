@@ -9,11 +9,17 @@ for a in fs[k::n]:
     f=int(os.path.basename(a)[:4]);t=f/FPS/T*2*np.pi;I=cv2.imread(a,-1)[...,:3].astype(np.float32)/65535
     if I.shape[1]!=W:
         I=np.clip(cv2.resize(I,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);I=np.clip(I+.28*(I-cv2.GaussianBlur(I,(0,0),1.6)),0,1)
-    q=np.array([float(v) for v in open(a[:-4]+'.txt').read().split()]).reshape(-1,2)*[W,-H]+[0,H]
-    x0,x1=q[3,0],q[2,0];yt,yb=q[4,1],q[0,1];m=np.clip((xx-x0-6)/14,0,1)*np.clip((x1-6-xx)/14,0,1)*np.clip((yy-yt)/60,0,1)
-    # raios: leque que sai de um ponto acima do tanque
-    an=(xx-W*.52)/(yy+900);R=sum(np.sin(an*6.28*o*1.5+v*t+p)/(1+i*.05) for i,(o,v,p) in enumerate(ON))/len(ON)**.5
-    R=np.clip(R*.8+.12,0,2)**1.7*m*np.clip(1-(yy-yt)/(yb-yt)*1.02,0,1)**1.15;R=cv2.GaussianBlur(R,(0,0),4)
+    q=np.array([float(v) for v in open(a[:-4]+'.txt').read().split()]);wq=1.
+    if len(q)>12:wq=q[-1]                                # dois lugares com raios: aquario e, com peso wq, o quarto cheio
+    def raios(q):
+        q=q.reshape(-1,2)*[W,-H]+[0,H]
+        x0,x1=q[3,0],q[2,0];yt,yb=q[4,1],q[0,1];m=np.clip((xx-x0-6)/14,0,1)*np.clip((x1-6-xx)/14,0,1)*np.clip((yy-yt)/60,0,1)
+        # raios: leque que sai de um ponto acima do tanque
+        an=(xx-W*.52)/(yy+900);R=sum(np.sin(an*6.28*o*1.5+v*t+p)/(1+i*.05) for i,(o,v,p) in enumerate(ON))/len(ON)**.5
+        R=np.clip(R*.8+.12,0,2)**1.7*m*np.clip(1-(yy-yt)/(yb-yt)*1.02,0,1)**1.15;R=cv2.GaussianBlur(R,(0,0),4)
+        return R
+    R=raios(q[:12])*(1. if len(q)==12 else 1-wq)
+    if len(q)>12 and wq>.003:R=R+raios(q[12:24])*wq
     P=I+R[...,None]*np.array([.23,.19,.055],np.float32)*(1-I)
     # brilho so no que acende
     L=np.clip(I-.42,0,1)*np.clip((I.max(2)-I.min(2))*2.4,.15,1)[...,None];P=1-(1-P)*(1-np.clip(bl(L,9)*.55+bl(L,34)*.75+bl(L,120)*.8,0,.9))
