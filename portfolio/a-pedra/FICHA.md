@@ -1,6 +1,6 @@
 # Ficha do Diretor: A pedra (vídeo inteiro)
 
-Teste de 8 s **aprovado** em 26/12/2026 (visual e música). Esta ficha espera o ok do Vitor antes de produzir.
+Teste de 8 s **aprovado** em 26/12/2026 (visual e música). Os 6 objetos foram aprovados na prévia (26/12/2026) e ele mandou **fazer o vídeo completo direto, sem mandar teste**.
 
 **Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
 **Sentir:** surpresa e um sorriso. **Entender:** se uma pedra fica assim, o meu também fica.
@@ -33,7 +33,7 @@ Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem.
 - Sem poeira na frente do objeto (virava ponto solto sem desfoque).
 
 ## Visual travado
-- **Luz e cor:** fundo azul bem escuro, luz quente de um lado e fria do outro. Cor natural de cada objeto. Roxo e amarelo só no cartão final.
+- **Luz e cor:** fundo azul bem escuro, luz quente de um lado e fria do outro. Cor natural de cada objeto. Roxo e amarelo só na logo do final.
 - **Câmera:** aproxima devagar, sem parar. Um tremor curto só em "pedra."
 - **Letra:** Playfair itálica no apoio ("sua"), Montserrat na palavra forte ("arte."). Sempre no mesmo lugar.
 - **Música:** a aprovada, 90 batidas por minuto. A atual some depois dos 8 s: gerar a continuação no mesmo estilo e emendar no compasso, mantendo a abertura aprovada igual. Nunca silenciar.
@@ -51,8 +51,8 @@ Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem.
 | 12 a 13,3 s | baú | "sua **história.**" | batida | gira |
 | 13,3 a 14,7 s | ukulele | "sua **música.**" | batida | gira |
 | 14,7 a 16 s | pato de borracha | "sua **ideia maluca.**" | respiro da música | gira |
-| 16 a 18,7 s | a pedra de volta, igual | "Imagina com **o que é seu.**" | golpe final | a luz apaga devagar |
-| 18,7 a 22 s | cartão final: logo, @vitorantonio.edita, "Orçamento na DM" | | cauda da música | |
+| 16 a 18,7 s | a pedra de volta, igual | "Imagina com **o que é seu.**" | golpe final | a luz respira e a frase dá lugar à logo |
+| 18,7 a 22 s | **mesma cena, mesma pedra:** a logo oficial acende atrás da pedra, como as frases | logo, @vitorantonio.edita, "Orçamento na DM" | cauda da música | |
 
 ## Materiais e licenças
 - Poly Haven, CC0: `moon_rock_02`, `asphalt_02`, `rock_boulder_dry`, `marble_bust_01`, `dirty_football`, `alarm_clock_01`, `treasure_chest`, `Ukulele_01`, `rubber_duck_toy`.
@@ -66,3 +66,6 @@ Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem.
 - [x] Ideia, objetos, frases e ordem nossos
 - [x] Licenças servem para post e anúncio na internet
 - [x] Sem cidade, preço, rosto de pessoa, comida ou marca
+
+## Final (pedido do Vitor em 26/12/2026)
+O cartão com fundo roxo foi **recusado**: "parece que essa minha identidade do final está quebrando o vídeo", "tem que casar com a imagem". A logo agora é uma peça da cena: mesma posição das frases, atrás da pedra, refletindo no chão, com as cores exatas da marca.
