@@ -13,4 +13,6 @@
 
 **Origem:** tudo modelado e animado em código (`cena.py`, `acaba.py`). Nenhum clipe, imagem ou modelo de terceiros.
 **Formato:** 6 s em loop, 24 quadros por segundo, renderizado em 648x1152 e ampliado para 1080x1920.
-**Situação:** renderizando em 26/12/2026.
+**Situação:** entregue em 26/12/2026, **aguardando a opinião do Vitor**. Sem som.
+
+**Defeitos conhecidos:** órgão roxo dentro do sino parece uma barra reta; bolhas pequenas ficam quadradas pela ampliação; babados do meio um pouco pontudos; luminária branca lisa no topo.
