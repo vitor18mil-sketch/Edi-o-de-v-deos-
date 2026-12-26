@@ -17,6 +17,9 @@ Responda sempre em português (Brasil).
 ## Padrão de animação (obrigatório em tudo, pedido do Vitor em 25/12/2026)
 Antes de qualquer vídeo, ler e seguir `.claude/skills/padrao-de-animacao/SKILL.md`: curva em todo movimento, borrão, troca de cena ligada pela forma, letra e corte na batida ou na voz, uma cor de destaque, conferência final.
 
+## Diretor antes de tudo (obrigatório, pedido do Vitor em 26/12/2026)
+Antes de produzir qualquer vídeo, seguir `.claude/skills/diretor/SKILL.md`: analisar o estilo, escolher **um** estilo, dizer quais skills e técnicas entram e por quê, listar o que fica de fora e fechar cada detalhe em `portfolio/<video>/FICHA.md`. Não misturar estilos, salvo se a ideia depender disso. Mandar o resumo da ficha para ele antes do vídeo inteiro; o inspetor confere o vídeo contra a ficha.
+
 ## Cuidados
 - **Sem cidade nos vídeos** (nada de Curitiba ou São José dos Pinhais): usar "Atendo online • todo o Brasil". Falar "negócio", não "comércio local".
 - **Sem preço no vídeo dos 5 estilos**, nem fictício. Não citar R$ 297: o Vitor não aprovou.

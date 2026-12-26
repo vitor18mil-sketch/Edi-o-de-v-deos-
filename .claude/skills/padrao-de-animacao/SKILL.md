@@ -6,6 +6,8 @@ description: Padrão de animação obrigatório em TODO vídeo feito para o Vito
 
 Origem: vídeo de referência que o Vitor mandou em 25/12/2026 (aula de termos de motion, 51 s), estudado quadro a quadro. Pedido dele: "a partir de agora você use isso para tudo o que for fazer". Copiar a **técnica**, nunca as telas, os cartões, o verde, as frases ou a ordem do vídeo.
 
+**Antes desta skill vem a `diretor`:** ela escolhe quais das técnicas abaixo entram. Isto é um cardápio, não uma lista para usar inteira.
+
 ## A ideia central
 O que faz parecer profissional não é ter mais efeito. É cada movimento ter **motivo, curva, borrão e hora certa**, e tudo usar o mesmo visual.
 
