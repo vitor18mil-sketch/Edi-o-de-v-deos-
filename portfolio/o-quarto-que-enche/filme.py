@@ -76,6 +76,7 @@ vz=[n for n in l2.node_tree.nodes if n.type=='MATH' and n.operation=='ADD' and n
 for a in np.arange(6)*TAU/6+U(-.4,.4,6):
     fr,ra,la,su,pe,t0,g=U(.60,1.15),U(.02,.26),U(-.24,.24),U(-.05,.22),U(.65,1.0),TR+U(.45,.9),U(.0095,.0145)
     for k in range(120):x=k/119;GO.append(Gota(t0+1.5*x,a+.35*math.sin(2.3*x+a),fr*(1-.30*x),ra,la+.10*math.sin(5*x+a),su,g*(1-.45*x**2),pe,True));GO[-1].on=math.sin(k*.62+a*3)+.6*math.sin(k*.37+a*5)
+J0.luz.visible_glossy=False;BRI=[(l.data,l.data.energy) for l in D.objects if l.type=='LIGHT' and l.data.type=='AREA' and l.visible_glossy]      # sem mancha branca no espelho da agua
 _tudo=tudo
 def tudo(t):
     global NIVEL
@@ -92,6 +93,7 @@ def quadro(t):
     for d_,e_ in SECA:d_.energy=e_*(1-.90*F)
     for d_,e_ in MOL:d_.energy=e_*F
     for d_,e_ in CLARO:d_.energy=e_*float(sm((t-1.6)/2))*(1-F)
+    for d_,e_ in BRI:d_.energy=e_*(1-float(sm((t-7.0)/.6)))
     l2.energy=1500*F
     J=np.array(mapa(np.array([[0,0,.03]]))[0]);J0.luz.location=J;J0.luz.data.energy*=kf(t,[(5.75,1.5),(6.7,34),(8.0,52),(9.9,13),(12.3,16)])
     o=TAU*t/T
