@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (26/12/2026): proposta enviada, aguardando ok do Vitor.** Nada produzido.
+**Situação (26/12/2026): proposta enviada; ele respondeu "vamos fazer esse trabalho depois". Não começar sem o ok.** Nada produzido.
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)

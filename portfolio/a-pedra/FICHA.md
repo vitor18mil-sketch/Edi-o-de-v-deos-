@@ -76,3 +76,14 @@ O cartão com fundo roxo foi **recusado**: "parece que essa minha identidade do 
 - **Ukulele:** a etiqueta interna tinha nome de marca; apagada da textura. Conferir textura por textura, não só o objeto de longe.
 - **Cor:** ao codificar, converter mesmo para bt709 (`scale=out_color_matrix=bt709`), não só marcar o arquivo; senão o roxo da marca sai do tom.
 - **Pontos fracos conhecidos:** começo escuro (0,7 s) e primeira palavra só em 4,7 s; usar capa clara no post. "time.", "história." e "ideia maluca." ficam menos de 1 s na tela.
+
+## Versão 2 (26/12/2026): aguardando ok do Vitor
+19,3 s. Pedido a partir da análise que ele mandou. Nota do inspetor: 9.
+| Tempo | Mudou |
+|---|---|
+| 0 a 1,3 s | abre com o "planeta" já iluminado; "Isso é uma" em 0,7 s, parada na tela |
+| 1,3 a 2,7 s | silhueta e pedra de frente passam atrás da frase; "**pedra.**" no golpe em 2,7 s |
+| 13,5 a 16,4 s | "Imagina o que dá pra fazer **com o que é seu.**" |
+| 16,7 a 19,3 s | logo, @ e "Orçamento na DM", 2,7 s |
+- **Música:** nenhum corte no meio; ela começa um compasso depois, num golpe que já existia.
+- **Objetos mantidos:** o vídeo não é de nicho (pedido dele); prova de nicho é papel do portfólio.
