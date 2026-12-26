@@ -35,6 +35,22 @@ O que faz parecer profissional não é ter mais efeito. É cada movimento ter **
 11. **Grain e glow:** grão leve tira a cara de digital; brilho só no que importa.
 12. **Som:** acompanha o movimento. Cada efeito nasce de algo que se mexe na tela.
 
+## Direção: o que as 13 referências ensinam (ouvidas e vistas quadro a quadro em 26/12/2026)
+Pedido do Vitor: "estudar o que tem neles, ler o que ensinam, usar as edições que eles usam e criar coisas para nós. Vídeos 100% direção nossa." Aqui fica só o ensinamento; ideia, objeto, frase, tela e ordem são sempre nossos.
+
+1. **Direção vale mais que pedido comprido.** Movimento, luz e som são decididos antes do primeiro quadro. O que não é decidido vira a escolha mais segura, e o vídeo fica sem graça.
+2. **Uma cena vira a outra.** Efeito posto só para trocar de cena dá tontura. O objeto gira e, no instante em que está de perfil (fino, quase sem área), troca pelo próximo e termina o giro. Medido: giro de uns 0,4 s, troca no quadro mais fino, com aceleração antes e freada depois.
+3. **Objeto girando sozinho só ocupa espaço.** Ele precisa abrir, mudar ou mostrar o que tem dentro. Ao abrir: encolhe um pouco, separa em uns 0,3 s e as partes ganham nome uma por vez.
+4. **Recuo antes do salto.** Antes de ir para a frente, vai um pouco para trás (junta as asas, abaixa, segura).
+5. **O corpo para, o que está solto continua.** Tecido, poeira, cabo, letra e sombra chegam depois.
+6. **O olho vai para o ponto mais claro.** Um só ponto forte por cena, e ele fica no que importa. Tudo iluminado igual é cara de vídeo barato.
+7. **Som é metade.** Sem som o objeto não tem peso.
+8. **Forma que fica, conteúdo que troca.** Um círculo parado no centro enquanto o que está dentro muda a cada 0,1 a 0,4 s (rolo, roda, disco). Serve para rajada.
+9. **Letra é objeto da cena:** está escrita na coisa, acende, tem reflexo e sombra. Não é legenda colada por cima.
+10. **Frase curta contra expectativa:** afirma, quebra, e só então explica. Humor seco segura mais que elogio.
+11. **Ritmo medido:** vídeo de impacto troca a cada 0,9 s; aula narrada, a cada 2,6 s. Quase nunca parado.
+12. **Clichês proibidos:** texto tremendo, tela girando a cada corte, foguete para "crescer", raios de sol girando atrás do produto.
+
 ## Como aplicar
 - **Antes de animar,** montar a tabela: tempo, o que muda na tela, por quê, técnica, som. Movimento sem motivo sai.
 - **Música primeiro.** Marcar batidas, viradas e quedas; o quadro de chegada do movimento cai na batida. Nunca cortar nem silenciar a música para dar impacto.
@@ -46,6 +62,10 @@ O que faz parecer profissional não é ter mais efeito. É cada movimento ter **
 
 ## Conferência antes de entregar
 - [ ] Todo movimento tem curva; nenhum começa ou para seco
+- [ ] Uma cena vira a outra; nenhum efeito está ali só para trocar de tela
+- [ ] Nenhum objeto gira ou fica parado à toa: ele muda, abre ou revela
+- [ ] Um só ponto mais claro por cena, no que importa
+- [ ] Ideia, objeto, frase, tela e ordem são nossos (comparado com as referências)
 - [ ] Borrão sem degraus, visto quadro a quadro nas trocas
 - [ ] Chegada dos movimentos a no máximo 1 quadro da batida ou da palavra falada
 - [ ] Nenhum trecho com a tela totalmente parada, fora pausa proposital

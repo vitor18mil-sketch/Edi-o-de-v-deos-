@@ -22,3 +22,6 @@ Continuação prevista (só depois do ok do teste): "Imagina com o que é seu." 
 - glTF separa os vértices em cada ilha de textura: soldar antes de aplicar relevo, senão abrem fendas.
 - Palavra apagada em 3D ainda aparece contra a névoa: esconder até o quadro em que acende.
 - Medir a música antes de renderizar: o golpe grande caiu no 3º compasso, não onde o roteiro previa.
+
+## Plano do vídeo inteiro (proposta, só depois do ok do teste)
+O estudo das referências aponta o ponto fraco: pedra parada só ocupa espaço. Então, depois de "Isso é uma pedra.", ela **muda**: gira e, de perfil, vira outra coisa comum, uma por golpe (sem nicho: um par de tênis, um violão, um livro, um brinquedo, uma xícara), sempre no mesmo lugar, com a mesma luz e o mesmo chão, até voltar a ser pedra em "Imagina com o que é seu." Cartão final.
