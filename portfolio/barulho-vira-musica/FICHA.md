@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (26/12/2026): ok na ideia ("pode continuar com a ideia"). Fase: teste de 6 s.**
+**Situação (26/12/2026): ok na ideia ("pode continuar com a ideia"). Fase: teste de 6 s, em render.**
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)
@@ -21,15 +21,15 @@ Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produt
 - **Fora:** personagem, filmagem, glitch, narração, fundo roxo, cartão final separado, números e promessas técnicas inventadas.
 
 ## Visual
-- **Cor com sentido:** barulho é cinza e frio; quando o fone entra, a cor chega. Um destaque só, a definir no teste.
+- **Cor com sentido:** barulho é cinza e frio; quando o fone entra, a cor chega. Um destaque só: **laranja-vermelho** (fone e parede da mesma cor). A furadeira perdeu o verde-limão para não disputar.
 - **Fone:** desenho nosso, modelado do zero, sem marca real. Objetos: Poly Haven (CC0), textura por textura conferida.
-- **Letra:** Montserrat ExtraBold como peça física da cena. **Aviso:** "marca fictícia" legível.
-- **Som:** gravações reais (alarme, martelo, panela, telefone, megafone); a música nasce delas. A música nunca é cortada: ela começa ali.
+- **Letra:** Montserrat ExtraBold como peça física da cena. **Aviso:** "projeto demonstrativo • produto fictício" legível o tempo todo.
+- **Som:** gravações reais (alarme, martelo, panela, furadeira, grito de "hey" no megafone; o telefone antigo saiu por não se reconhecer rápido); a música nasce delas. A música nunca é cortada: ela começa ali.
 
 ## Cena por cena (cerca de 20 s)
 | Tempo | Vê | Letra | Som |
 |---|---|---|---|
-| 0 a 3,5 s | despertador, megafone, martelo, panela e telefone vindo para cima da câmera | "O mundo é **barulho.**" | cada um com o seu som |
+| 0 a 3,5 s | despertador, megafone, martelo, panela e furadeira vindo para cima da câmera | "O mundo é **barulho.**" | cada um com o seu som |
 | 3,5 a 5 s | o fone atravessa e fecha; tudo congela no ar | "Coloca." | clique; fica só o ar |
 | 5 a 9 s | a cor chega; os mesmos objetos batem no ritmo | "Agora é **música.**" | os barulhos viram bateria |
 | 9 a 13 s | o fone se abre em peças no ar e fecha | nenhuma | a música cresce |
@@ -38,3 +38,8 @@ Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produt
 
 ## Travas
 1. Ok do Vitor na ideia. 2. Teste de cerca de 6 s (barulho, fone fecha, primeira batida). 3. Só então o vídeo inteiro.
+
+## Teste de 6 s: números que valem para o vídeo inteiro
+- 24 quadros por segundo, 120 batidas por minuto: uma batida a cada 12 quadros. Fone fecha no quadro 60; música e cor entram juntas no 84.
+- "Coloca." fica dentro do vão do fone quando ele passa. As letras de "barulho." se soltam para as bordas e param no ar.
+- Som: volume final perto de -16, limitador abaixo de 1 dB, sem distorção. Os barulhos reais ficam por cima da música do ElevenLabs.
