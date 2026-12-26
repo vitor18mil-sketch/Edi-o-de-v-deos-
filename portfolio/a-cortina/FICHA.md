@@ -37,7 +37,7 @@ Não usa: `espiao` (não é pesquisa de nicho), `boneco.js` (vetor chapado, não
 | 5 a 8 s | a pessoa no meio do campo, sol nascendo | saiu do quarto sem corte | vento aberto, música abre | fim ou volta ao início |
 
 ## Etapas
-1. Três quadros parados: em conferência (26/12/2026), ainda não enviados ao Vitor.
+1. Três quadros parados: enviados em 26/12/2026, **aguardando ok do Vitor**.
 2. Teste animado de 6 a 8 s: só depois do ok.
 
 ## Origem e licença
@@ -45,4 +45,8 @@ Não usa: `espiao` (não é pesquisa de nicho), `boneco.js` (vetor chapado, não
 - Blender 5.3.1 pelo pacote `bpy`.
 
 ## Defeitos conhecidos
-- A preencher após a conferência dos quadros em tamanho real (renderização em andamento).
+- Mão: encosta na cortina, mas não agarra de verdade (quadros 1 e 2).
+- Punho da manga com ponta rasgada (quadros 2 e 3).
+- Manchinhas de traço na barra da camisa e faixa clara no horizonte (quadro 3).
+- Riscos soltos onde o trigo nasce no tecido (quadro 2).
+- Tempo medido: 3 a 4 min por quadro em 1080x1920. A pintura ainda não foi testada em movimento (pode tremer).
