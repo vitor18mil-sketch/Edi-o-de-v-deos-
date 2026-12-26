@@ -63,6 +63,8 @@ Pedido do Vitor: "estudar o que tem neles, ler o que ensinam, usar as edições 
 - **Zona segura:** nada importante atrás dos botões do Reels (a própria referência erra nisso à direita).
 
 ## Conferência antes de entregar
+- [ ] Nada com cara de borrado ou mal renderizado: resolução cheia, foco no quadro todo, textura nítida em 100% (olhar recortes em tamanho real)
+- [ ] Nenhuma marca real gravada em objeto 3D ou filmagem
 - [ ] Todo movimento tem curva; nenhum começa ou para seco
 - [ ] Uma cena vira a outra; nenhum efeito está ali só para trocar de tela
 - [ ] Nenhum objeto gira ou fica parado à toa: ele muda, abre ou revela

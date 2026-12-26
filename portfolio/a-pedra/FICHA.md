@@ -1,11 +1,14 @@
-# Ficha do Diretor: A pedra
+# Ficha do Diretor: A pedra (vídeo inteiro)
+
+Teste de 8 s **aprovado** em 26/12/2026 (visual e música). Esta ficha espera o ok do Vitor antes de produzir.
 
 **Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
 **Sentir:** surpresa e um sorriso. **Entender:** se uma pedra fica assim, o meu também fica.
 **Frase única:** "Isso é uma pedra. Imagina com o que é seu."
+**Duração:** 22 s, 24 quadros por segundo, 1080×1920.
 
 ## Estilo: cinema
-Porque a piada depende do contraste: tratamento de filme caro numa coisa sem valor nenhum.
+A piada depende do contraste: tratamento de filme caro numa coisa sem valor nenhum.
 
 ## Skills
 | Usa | Por quê |
@@ -16,24 +19,50 @@ Porque a piada depende do contraste: tratamento de filme caro numa coisa sem val
 Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem.
 
 ## Técnicas
-- **Principal:** luz que revela (planeta, silhueta, pedra). É ela que conta a história.
-- **Apoio 1:** a letra é objeto da cena e acende atrás da pedra.
-- **Apoio 2 (vídeo inteiro):** uma coisa vira a outra no giro, sempre no mesmo lugar e na mesma luz. Prova que serve para qualquer coisa.
+- **Principal:** a luz revela. Ela abre o vídeo, mostra a pedra e faz cada troca.
+- **Apoio 1:** a letra é objeto da cena e acende atrás dele, com um pedaço coberto por ele.
+- **Apoio 2:** uma coisa vira a outra. O objeto gira, passa pelo lado da sombra e volta para a luz já sendo o próximo.
 
-**Fica de fora:** rajada, glitch, wipe, letra como janela, tela de celular, várias cores, narração. Todos tirariam a calma que faz a piada funcionar.
+**Fica de fora, e por quê:** rajada e corte rápido (tiram a calma da piada); glitch e wipe (chamam atenção para o efeito); tela de celular e narração (explicam demais); cenário novo a cada objeto (vira mistura: é o mesmo chão e a mesma luz sempre); comida e cabelo (regra: só filmagem real).
+
+## Qualidade (pedido do Vitor: "renderiza bem, não quero nada com cara de blur ou sem renderizar")
+- Render em **resolução cheia**, sem ampliar. Mínimo de 48 amostras na pedra e 32 nos objetos; prova visual antes do render longo.
+- **Tudo em foco:** sem fundo nem frente desfocados. Borrão de movimento só nos 3 ou 4 quadros da passagem pela sombra.
+- Pedra com detalhe fotografado (`rock_boulder_dry`) por cima da textura escaneada, na cor e no relevo.
+- Texturas dos objetos em 2K ou mais; borda facetada recebe subdivisão.
+- Sem poeira na frente do objeto (virava ponto solto sem desfoque).
 
 ## Visual travado
-- **Luz e cor:** fundo escuro; luz quente de um lado, fria do outro. Roxo e amarelo só no cartão final.
-- **Câmera:** aproxima devagar, sem parar. Um tremor curto só no golpe principal.
-- **Letra:** Playfair itálica no apoio, Montserrat na palavra forte.
-- **Troca de cena:** no teste, corte na batida, com a luz como ligação; no vídeo inteiro, o giro.
-- **Música:** tambores e cordas, 90 batidas por minuto, feita para o vídeo. **Efeitos:** só 2, a luz ligando e a letra acendendo.
-- **Textura:** grão leve e brilho só no ponto mais claro.
+- **Luz e cor:** fundo azul bem escuro, luz quente de um lado e fria do outro. Cor natural de cada objeto. Roxo e amarelo só no cartão final.
+- **Câmera:** aproxima devagar, sem parar. Um tremor curto só em "pedra."
+- **Letra:** Playfair itálica no apoio ("sua"), Montserrat na palavra forte ("arte."). Sempre no mesmo lugar.
+- **Música:** a aprovada, 90 batidas por minuto. A atual some depois dos 8 s: gerar a continuação no mesmo estilo e emendar no compasso, mantendo a abertura aprovada igual. Nunca silenciar.
+- **Efeitos:** 3 no total: luz ligando, letra acendendo e um som grave e curto de giro.
 
-## Cenas do teste (8 s)
-| Tempo | Vê | Entende | Letra | Som | Vira a próxima |
-|---|---|---|---|---|---|
-| 0 a 2,7 s | luz nascendo atrás de uma curva | "é um planeta?" | nenhuma | tambor acende a luz | grave entra |
-| 2,7 a 4 s | silhueta no chão molhado | "o que é isso?" | nenhuma | grave | luz baixa |
-| 4 a 5,3 s | luz cheia | "é uma pedra" | "Isso é uma" | luz ligando | espera |
-| 5,3 a 8 s | pedra e frase acesa | a piada | "pedra." | golpe principal | (vídeo inteiro) ela gira |
+## Cena por cena (1 compasso = 2,67 s)
+| Tempo | Vê | Letra | Som | Vira a próxima |
+|---|---|---|---|---|
+| 0 a 2,7 s | borda de um "planeta", luz mais cedo que no teste | nenhuma | tambores acendem a luz | entra o grave |
+| 2,7 a 4 s | silhueta no chão molhado | nenhuma | grave | a luz esfria aos poucos, a pedra mantém o tamanho |
+| 4 a 8 s | é só uma pedra | "Isso é uma **pedra.**" | luz ligando; golpe principal em 5,3 | a pedra começa a girar |
+| 8 a 9,3 s | busto de mármore (ele também é pedra) | "sua **arte.**" | batida | gira |
+| 9,3 a 10,7 s | bola de couro | "seu **time.**" | batida | gira |
+| 10,7 a 12 s | despertador, ponteiro andando | "seu **tempo.**" | batida | gira |
+| 12 a 13,3 s | baú | "sua **história.**" | batida | gira |
+| 13,3 a 14,7 s | ukulele | "sua **música.**" | batida | gira |
+| 14,7 a 16 s | pato de borracha | "sua **ideia maluca.**" | respiro da música | gira |
+| 16 a 18,7 s | a pedra de volta, igual | "Imagina com **o que é seu.**" | golpe final | a luz apaga devagar |
+| 18,7 a 22 s | cartão final: logo, @vitorantonio.edita, "Orçamento na DM" | | cauda da música | |
+
+## Materiais e licenças
+- Poly Haven, CC0: `moon_rock_02`, `asphalt_02`, `rock_boulder_dry`, `marble_bust_01`, `dirty_football`, `alarm_clock_01`, `treasure_chest`, `Ukulele_01`, `rubber_duck_toy`.
+- **Descartada:** `Camera_01`, tem marca real gravada na lente.
+- Música e efeitos: ElevenLabs. Fontes: Montserrat e Playfair Display (OFL).
+
+## Teste da mistura
+- [x] Estilo em uma palavra: cinema
+- [x] Começo, meio e fim com o mesmo chão, luz e letra
+- [x] 1 técnica principal e 2 de apoio, cada uma com motivo
+- [x] Ideia, objetos, frases e ordem nossos
+- [x] Licenças servem para post e anúncio na internet
+- [x] Sem cidade, preço, rosto de pessoa, comida ou marca
