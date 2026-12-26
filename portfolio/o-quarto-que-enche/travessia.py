@@ -104,7 +104,7 @@ def rastro(t):
 NF=8;fi_w=np.linspace(0,1,110);fi_A,fi_B,fi_E=[np.array(k) for k in (CI,VI,RS)];fi_c=(fi_B*.62+fi_E*.22+fi_A*.30)[None]*(1-.55*fi_w)[:,None]+fi_A[None]*(.30*fi_w)[:,None]
 FIOS=malha('fios',np.zeros((6*NF*110*5,3)),np.concatenate([gf(110,5,True)+i*550 for i in range(6*NF)]),D.materials['tent'],np.tile(np.repeat(fi_c,5,0),(6*NF,1)));FIOS.visible_shadow=FIOS.visible_diffuse=False;JO.add('fios');fi_f=np.random.default_rng(8).uniform(0,TAU,(6*NF,3))
 def fios(t):
-    k=float(sm((t-8.5)/1.0));FIOS.hide_render=k<=0;W=CEN_[0];P=np.concatenate([W[:,:,round(c)] for c in np.linspace(0,14,NF)],0);w=fi_w[None]
+    k=float(sm((t-8.5)/1.0));FIOS.hide_render=bool(k<=0);W=CEN_[0];P=np.concatenate([W[:,:,round(c)] for c in np.linspace(0,14,NF)],0);w=fi_w[None]
     P=gf1(P,17,axis=1,mode='nearest');am=J0.R*.26*w;P=P+np.stack([am*np.sin(2.6*w+fi_f[:,:1]-1.4*t),am*np.sin(2.2*w+fi_f[:,1:2]-1.1*t),0*w*fi_f[:,:1]],-1);P[...,2]=P[0:1,:1,2]+(P[...,2]-P[0:1,:1,2])*(.55+.45*np.sin(fi_f[:,2:])**2)
     r=J0.R*(.0105*(1-w)**.7+.003)*k;move(FIOS,tubo(P,np.broadcast_to(r,(6*NF,110)),5).reshape(-1,3))
 def tudo(t):

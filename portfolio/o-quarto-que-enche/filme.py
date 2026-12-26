@@ -79,7 +79,7 @@ def cortina(t,bola):pass
 NU_,NV_=56,170;LEN=malha('lencol',np.zeros((NV_*NU_*2,3)),gf(NV_,NU_*2,True),mg);LEN.visible_shadow=False;LG.objects.link(LEN)
 ul=np.linspace(-1,1,NU_);UL_=np.concatenate([ul,ul[::-1]])[None];LADO=np.concatenate([-np.ones(NU_),np.ones(NU_)])[None];TBT=np.arange(FA0-.2,FA1+.4,.01);RCT=np.array([max(boca(x)[1],.05) for x in TBT])
 def lencol(t):
-    ld=t-FA0;LEN.hide_render=ld<.03 or t>FA1+.2
+    ld=t-FA0;LEN.hide_render=bool(ld<.03 or t>FA1+.2)
     if ld<.03:move(LEN,np.zeros((NV_*NU_*2,3))+[0,.9,-3]);return
     u=UL_;ld=ld*(1-.16*(.5+.5*np.sin(6.5*u+1))-.10*(.5+.5*np.sin(15*u+2.2)));H_=np.maximum(CZ0-.10-(NIVEL-.015),.01);su=np.sqrt(H_/.475);A_=np.minimum(ld,su);chega=np.clip((ld-su)/.12,0,1)
     v=np.linspace(0,1,NV_)[:,None];ag=v*A_;tb=t-ag;rc=np.interp(tb,TBT,RCT);q=sm((tb-FA0)/.30)*.0+1.;q=q*(1-.80*sm((tb-8.55)/.7))
