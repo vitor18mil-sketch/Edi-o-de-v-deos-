@@ -147,7 +147,15 @@ def objeto(n,alto,ang):
         if o.parent is None:o.parent=rz
     bpy.context.view_layer.update();ME=[o for o in NO if o.type=='MESH']
     for o in ME:
-        if n=='rubber_duck_toy':o.modifiers.new('s','SUBSURF').render_levels=2
+        if n=='rubber_duck_toy':                                          # solda as emendas (o glTF separa os vertices) antes de suavizar
+            import bmesh
+            me_=o.data
+            if me_.has_custom_normals:
+                bpy.context.view_layer.objects.active=o;bpy.ops.object.select_all(action='DESELECT');o.select_set(True);bpy.ops.mesh.customdata_custom_splitnormals_clear()
+            bm_=bmesh.new();bm_.from_mesh(me_);n0=len(bm_.verts);d_=max(o.dimensions)/max(o.scale)*1e-4;bmesh.ops.remove_doubles(bm_,verts=bm_.verts,dist=d_);bmesh.ops.recalc_face_normals(bm_,faces=bm_.faces)
+            for f_ in bm_.faces:f_.smooth=True
+            for e_ in bm_.edges:e_.smooth=True
+            print('SOLDA',o.name,n0,len(bm_.verts),'abertas',sum(e_.is_boundary for e_ in bm_.edges),file=sys.stderr);bm_.to_mesh(me_);bm_.free();me_.update();o.modifiers.new('s','SUBSURF').render_levels=3
         for m in o.data.materials:
             if m.name.endswith('_Glass'):
                 T_=m.node_tree;t0=T_.nodes.new('ShaderNodeBsdfTransparent');g0=T_.nodes.new('ShaderNodeBsdfGlossy');g0.inputs['Roughness'].default_value=.05;x0=T_.nodes.new('ShaderNodeMixShader');x0.inputs[0].default_value=.05;T_.links.new(t0.outputs[0],x0.inputs[1]);T_.links.new(g0.outputs[0],x0.inputs[2]);T_.links.new(x0.outputs[0],[q for q in T_.nodes if q.type=='OUTPUT_MATERIAL'][0].inputs[0])
@@ -179,6 +187,7 @@ li=ln.new('ShaderNodeTexImage');li.image=bpy.data.images.load(B+'a/logo.png');li
 lk.new(li.outputs['Color'],le.inputs[0]);lk.new(li.outputs['Alpha'],lx.inputs[0]);lk.new(lt.outputs[0],lx.inputs[1]);lk.new(le.outputs[0],lx.inputs[2]);lk.new(lx.outputs[0],lo.inputs[0]);LG.data.materials.append(lm)
 A1,AE1=palavra('@vitorantonio.edita',MF,.0450,YL,.335);A2,AE2=palavra('Orçamento na DM',MF,.0580,YL,.2450)
 for o in(A1,A2):o.data.align_x='LEFT';o.location.x=-.215
+A1.data.space_character=1.06
 if _o.environ.get('CORTE'):
     q=[float(z) for z in _o.environ['CORTE'].split(',')];r.use_border=True;r.use_crop_to_border=True;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=q
 import time

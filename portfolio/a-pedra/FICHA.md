@@ -69,3 +69,10 @@ Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem.
 
 ## Final (pedido do Vitor em 26/12/2026)
 O cartão com fundo roxo foi **recusado**: "parece que essa minha identidade do final está quebrando o vídeo", "tem que casar com a imagem". A logo agora é uma peça da cena: mesma posição das frases, atrás da pedra, refletindo no chão, com as cores exatas da marca.
+
+## Entrega (26/12/2026): aguardando ok do Vitor
+22 s, 1080x1920, 24 fps, -14 LUFS. Nota do inspetor: 8,5, com um impedimento, corrigido antes de entregar.
+- **Pato:** o modelo glTF vem com os vértices separados nas emendas; suavizar abria furos e uma linha no meio. Soldar os vértices **antes** da subdivisão.
+- **Ukulele:** a etiqueta interna tinha nome de marca; apagada da textura. Conferir textura por textura, não só o objeto de longe.
+- **Cor:** ao codificar, converter mesmo para bt709 (`scale=out_color_matrix=bt709`), não só marcar o arquivo; senão o roxo da marca sai do tom.
+- **Pontos fracos conhecidos:** começo escuro (0,7 s) e primeira palavra só em 4,7 s; usar capa clara no post. "time.", "história." e "ideia maluca." ficam menos de 1 s na tela.

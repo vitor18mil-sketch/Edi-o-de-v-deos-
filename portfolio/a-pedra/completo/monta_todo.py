@@ -31,7 +31,7 @@ def q(f):
     if PREV:cv2.putText(i,'PREVIA - baixa qualidade',(40,1560),0,1.0,(.6,.6,.6),2,cv2.LINE_AA)
     return np.uint8(np.clip(i,0,1)*255+.5)
 if __name__=='__main__':
-    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',B+'mix_todo.wav','-c:v','libx264','-crf',sys.argv[2],'-preset','medium','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',sys.argv[1]],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-i',B+'mix_todo.wav','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:v','libx264','-crf',sys.argv[2],'-preset','medium','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',sys.argv[1]],stdin=subprocess.PIPE)
     u=None
     for f in range(528):
         i=q(f);u=i if i is not None else u;p.stdin.write(u.tobytes())
