@@ -75,7 +75,7 @@ class Agua_viva:
         s.sino=malha('sino',np.zeros((s.nu*s.nv,3)),gf(s.nu,s.nv,True),MG,cor.reshape(-1,3))
         s.gon_t=np.linspace(-2.35,2.35,40);n=4;q=np.tile((B*1.0+E*.12)*1.5,(n*40*8,1));s.gon=malha('gon',np.zeros((n*40*8,3)),np.concatenate([gf(40,8,True)+i*320 for i in range(n)]),MG2,q)
         s.ns=70;s.th=np.sort(r.uniform(0,TAU,nt));s.L=R*r.uniform(2.6,4.8,nt)*comp;s.ph=r.uniform(0,TAU,(nt,3));w=np.linspace(0,1,s.ns);ct=(E*(1-w)[:,None]**.7*1.25+A*(w[:,None]*.5+.10));s.tent=malha('tent',np.zeros((nt*s.ns*5,3)),np.concatenate([gf(s.ns,5,True)+i*s.ns*5 for i in range(nt)]),MT,np.tile(np.repeat(ct,5,0),(nt,1)))
-        s.na,s.ma,s.wa=6,120,9;w=np.linspace(0,1,s.ma);x=np.abs(np.linspace(-1,1,s.wa));cb=((B*.85+A*.12)[None,None]*(1-.75*w)[:,None,None]+E*(x**3*(1-w[:,None])**.6)[...,None]*1.0);s.bra=malha('braco',np.zeros((s.na*s.ma*s.wa,3)),np.concatenate([gf(s.ma,s.wa)+i*s.ma*s.wa for i in range(s.na)]),MB,np.tile(cb.reshape(-1,3),(s.na,1)));s.pb=r.uniform(0,TAU,(s.na,3))
+        s.na,s.ma,s.wa=6,220,15;w=np.linspace(0,1,s.ma);x=np.abs(np.linspace(-1,1,s.wa));cb=((B*.85+A*.12)[None,None]*(1-.75*w)[:,None,None]+E*(x**3*(1-w[:,None])**.6)[...,None]*1.0);s.bra=malha('braco',np.zeros((s.na*s.ma*s.wa,3)),np.concatenate([gf(s.ma,s.wa)+i*s.ma*s.wa for i in range(s.na)]),MB,np.tile(cb.reshape(-1,3),(s.na,1)));s.pb=r.uniform(0,TAU,(s.na,3))
         l=D.lights.new('lj','POINT');l.color=tuple(np.clip(A*.6+B*.6,0,1));l.shadow_soft_size=R*.6;s.luz=D.objects.new('lj',l);C.objects.link(s.luz)
         for o in(s.sino,s.gon,s.tent,s.bra):o.visible_shadow=False;o.visible_diffuse=False
     def pulso(s,t):
@@ -93,7 +93,7 @@ class Agua_viva:
         r,z=s.borda(s.u,s.v,t);P=np.stack([r*np.cos(s.v),r*np.sin(s.v),np.broadcast_to(z,r.shape)],-1);move(s.sino,(gira(P)+c).reshape(-1,3))
         q=float(s.pulso(t-.05));G=[]
         for i in range(4):
-            a0=i*TAU/4+.5;x=.115*s.R*np.cos(s.gon_t);y=.150*s.R*np.sin(s.gon_t);ro=s.R*.31*(1-.16*q);px=(ro-x);P=np.stack([px*np.cos(a0)-y*np.sin(a0),px*np.sin(a0)+y*np.cos(a0),s.R*(.46+.12*q)+0*x],-1);G.append(tubo(P,np.full(40,s.R*.022),8))
+            a0=i*TAU/4+.95;x=.150*s.R*np.cos(s.gon_t);y=.185*s.R*np.sin(s.gon_t);ro=s.R*.40*(1-.20*q);px=(ro-x);P=np.stack([px*np.cos(a0)-y*np.sin(a0),px*np.sin(a0)+y*np.cos(a0),s.R*(.74+.18*q)*np.sqrt(np.clip(1-(px**2+y**2)/(s.R*.86*(1-.12*q))**2,0,1))-s.R*.06],-1);G.append(tubo(P,np.full(40,s.R*.022),8))
         move(s.gon,(gira(np.stack(G))+c).reshape(-1,3))
         # tentaculos: cada ponto repete, com atraso, o que a borda fez
         w=np.linspace(0,1,s.ns)[None];at=1.15*w;tt=t-at;rb,zb=s.borda(np.ones((1,1)),s.th[:,None],tt);cx=s.eixo(np.broadcast_to(tt,(s.nt,s.ns)));cx=cx*(1-0)+0;am=s.R*(.02+.30*w**1.2);o=TAU/T
@@ -104,9 +104,9 @@ class Agua_viva:
         for i in range(s.na):
             a=i*TAU/s.na+.3;p=s.pb[i];tt=t-.95*w;cx=s.eixo(tt);am=s.R*(.03+.34*w**1.3);L=s.R*(2.5+.5*np.sin(i*2.3))*s.comp;ro=s.R*(.13+.10*w);cen=np.stack([ro*np.cos(a)+am*np.sin(6*w-2*o*t+p[0]),ro*np.sin(a)+am*.8*np.sin(5*w-2*o*t+p[1]),s.R*.42-L*w],-1)
             la=a+1.4*w*np.sin(p[2])+.5*np.sin(o*t+p[2]);lar=s.R*(.05+.25*np.sin(np.pi*np.clip(w*1.15+.05,0,1))**.8*(1-w)**.35);d1=np.stack([np.cos(la),np.sin(la),0*la],-1);d2=np.stack([-np.sin(la),np.cos(la),0*la],-1)
-            ru=np.sin(w[:,None]*62+np.sign(X)*1.3-4*o*t+p[0])*np.abs(X)**1.5*.42;ru2=np.cos(w[:,None]*41+X*2-3*o*t+p[1])*np.abs(X)**2*.25;B.append(cen[:,None]+cx[:,None]+(X[None,:,None]*(1+ru2[...,None])*d1[:,None]+ru[...,None]*d2[:,None])*lar[:,None,None]+np.array([0,0,1.])*(ru2*lar[:,None]*.5)[...,None])
+            sX=np.tanh(X*2.2);ru=(np.sin(w[:,None]*38+sX*1.3-4*o*t+p[0])+.35*np.sin(w[:,None]*61+sX*2-3*o*t+p[1]))*X**2*.36;ru2=np.cos(w[:,None]*27+sX*1.6-3*o*t+p[1])*X**2*.15;B.append(cen[:,None]+cx[:,None]+(X[None,:,None]*(1+ru2[...,None])*d1[:,None]+ru[...,None]*d2[:,None])*lar[:,None,None]+np.array([0,0,1.])*(ru2*lar[:,None]*.5)[...,None])
         move(s.bra,np.stack(B).reshape(-1,3));s.luz.location=tuple(c+np.array([0,-.03,.1*s.R]));s.luz.data.energy=s.R*s.R*(34+22*q)
-MG=luzente('gel',.62,.16,1.7,2.0);MG2=luzente('gonada',.20,.3,1.0,1.5);MT=luzente('tent',.42,.2,.4,1.5);MB=luzente('braco',.62,.12,.7,1.3)
+MG=luzente('gel',.62,.16,1.7,2.0);MG2=luzente('gonada',.26,.3,1.0,1.5);MT=luzente('tent',.42,.2,.4,1.5);MB=luzente('braco',.62,.12,.7,1.3)
 CI,VI,RS=(.02,.30,1.0),(.42,.03,1.0),(1.0,.08,.62)
 JS=[Agua_viva((-.03,.30,.845),.165,0,(CI,(.62,.03,1.0),(.05,.85,1.0)),1,30),Agua_viva((.27,.56,.40),.066,.37,(VI,RS,(1.0,.45,.75)),2,22,2.0,.75,.6),Agua_viva((-.31,.60,1.03),.052,.71,(CI,(.05,.8,.75),(.3,1,.8)),5,18,1.5,.75,.6)]
 # ---------- peixes
@@ -206,7 +206,11 @@ def seco(n,cor,rug,met=0,emis=None,alonga=(1,1,1),esc=5,var=.3):
     Lk.new(b.outputs[0],out);return m
 pr=seco('preto',(.012,.012,.015),.35);md=seco('madeira',(.085,.040,.020),.32,alonga=(.7,8,8),esc=7,var=.55);pa=seco('parede',(.10,.095,.12),.95,esc=3,var=.15)
 for sx in(-1,1):painel('quina',(sx*LX,-.006,0),(sx*(LX+.010),.012,LZ),seco('silic',(.02,.05,.06),.15,emis=((.02,.30,.38),.35)))
-painel('base',(-LX-.014,-.014,-.022),(LX+.014,LY+.02,.030),pr);painel('aro',(-LX-.014,-.014,LZ-.020),(LX+.014,LY+.02,LZ+.030),pr).visible_shadow=False;painel('labio',(-LX-.014,-.014,AG+.040),(LX+.014,-.004,LZ),pr);painel('lamp',(-LX*.86,.16,LZ-.036),(LX*.86,.50,LZ-.021),seco('led',(.8,.9,1),.5,emis=((.45,.85,1.0),1.1))).visible_shadow=False
+painel('base',(-LX-.014,-.014,-.022),(LX+.014,LY+.02,.030),pr);painel('aro',(-LX-.014,-.014,LZ-.020),(LX+.014,LY+.02,LZ+.030),pr).visible_shadow=False;painel('labio',(-LX-.014,-.014,AG+.040),(LX+.014,-.004,LZ),pr);painel('lamp',(-LX*.86,.16,LZ-.036),(LX*.86,.50,LZ-.021),seco('calha',(.05,.075,.09),.35,.6)).visible_shadow=False
+ml=seco('led',(.8,.9,1),.5,emis=((.50,.88,1.0),7));mf=seco('friso',(.02,.03,.035),.3,.8)
+for j,yy_ in enumerate((.20,.265,.33,.395,.46)):
+    for i in range(17):painel('ledp',(-.364+i*.0455-.011,yy_-.0085,LZ-.040),(-.364+i*.0455+.011,yy_+.0085,LZ-.036),ml).visible_shadow=False
+    painel('friso',(-LX*.86,yy_+.026,LZ-.046),(LX*.86,yy_+.031,LZ-.036),mf).visible_shadow=False
 painel('movel',(-2,-.24,-.070),(2,LY+.1,-.022),md);painel('movel2',(-2,-.21,-.9),(2,LY+.1,-.075),md);painel('parede',(-3,LY+.12,-1),(3,LY+.2,3),pa)
 # bolhas e particulas
 m,N,Lk,out=novo('bolha');lw=N.new('ShaderNodeLayerWeight');e=N.new('ShaderNodeEmission');e.inputs[0].default_value=(.45,.9,1,1);Lk.new(conta(N,'ADD',conta(N,'MULTIPLY',conta(N,'POWER',lw.outputs['Facing'],3.0),1.3),.03),e.inputs[1]);t_=N.new('ShaderNodeBsdfTransparent');a=N.new('ShaderNodeAddShader');Lk.new(e.outputs[0],a.inputs[0]);Lk.new(t_.outputs[0],a.inputs[1]);Lk.new(a.outputs[0],out);MBO=m
@@ -216,7 +220,7 @@ bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=1);b=bpy.context.obj
 NB=62;rb=np.random.default_rng(5);BB=rb.random((NB,6));BO=malha('bolhas',np.zeros((NB*len(EV),3)),(EF[None]+np.arange(NB)[:,None,None]*len(EV)).reshape(-1,3),MBO);BO.visible_shadow=False
 NP_=420;PP=rb.random((NP_,7));mp_,N,Lk,out=novo('po');e=N.new('ShaderNodeEmission');e.inputs[0].default_value=(.35,.85,1,1);e.inputs[1].default_value=.55;Lk.new(e.outputs[0],out);PO=malha('po',np.zeros((NP_*len(PV),3)),(PF[None]+np.arange(NP_)[:,None,None]*len(PV)).reshape(-1,3),mp_);PO.visible_shadow=False;PO.visible_diffuse=False
 def solta(t):
-    q=(BB[:,0]+np.where(BB[:,1]>.75,2,1)*t/T)%1;z=.11+(AG-.115)*q;pl=BB[:,2]>.22;x=np.where(pl,.335,-.20)+(BB[:,3]-.5)*(.02+.05*q)+.010*np.sin(TAU*(q*6+BB[:,4]));y=np.where(pl,.30,.44)+(BB[:,5]-.5)*(.02+.05*q)+.007*np.cos(TAU*(q*5+BB[:,3]));R=(.0016+.0042*BB[:,4]**2)*(.75+.5*q);V=EV[None]*R[:,None,None]*np.stack([1+.12*np.sin(q*70),1+0*q,.88+0*q],-1)[:,None]+np.stack([x,y,z],-1)[:,None];move(BO,V.reshape(-1,3))
+    q=(BB[:,0]+np.where(BB[:,1]>.75,2,1)*t/T)%1;z=.11+(AG-.115)*q;pl=BB[:,2]>.22;x=np.where(pl,.335,-.20)+(BB[:,3]-.5)*(.02+.05*q)+.010*np.sin(TAU*(q*6+BB[:,4]));y=np.where(pl,.30,.44)+(BB[:,5]-.5)*(.02+.05*q)+.007*np.cos(TAU*(q*5+BB[:,3]));R=(.0026+.0040*BB[:,4]**2)*(.75+.5*q);V=EV[None]*R[:,None,None]*np.stack([1+.12*np.sin(q*70),1+0*q,.88+0*q],-1)[:,None]+np.stack([x,y,z],-1)[:,None];move(BO,V.reshape(-1,3))
     o=TAU*t/T;x=(PP[:,0]*2-1)*LX*.96+.018*np.sin(o+PP[:,3]*TAU);y=.03+PP[:,1]*(LY-.06);z=.12+PP[:,2]*(AG-.16)+.014*np.cos(o+PP[:,4]*TAU)+.006*np.sin(2*o+PP[:,5]*TAU);move(PO,(PV[None]*(.0005+.0011*PP[:,6]**3)[:,None,None]+np.stack([x,y,z],-1)[:,None]).reshape(-1,3))
 # ---------- luz: spot de cima com desenho de caustica que anda
 l=D.lights.new('topo','SPOT');l.energy=190;l.color=(.42,.88,1);l.spot_size=math.radians(62);l.spot_blend=.5;l.shadow_soft_size=.002;l.use_nodes=True;N=l.node_tree.nodes;Lk=l.node_tree.links;e=N['Emission'];tc=N.new('ShaderNodeTexCoord');sp=N.new('ShaderNodeSeparateXYZ');Lk.new(tc.outputs['Normal'],sp.inputs[0]);az=conta(N,'ABSOLUTE',sp.outputs[2]);cx=N.new('ShaderNodeCombineXYZ');Lk.new(conta(N,'DIVIDE',sp.outputs[0],az),cx.inputs[0]);Lk.new(conta(N,'DIVIDE',sp.outputs[1],az),cx.inputs[1]);ZC=conta(N,'ADD',0,0);WC=conta(N,'ADD',0,0);Lk.new(ZC,cx.inputs[2])

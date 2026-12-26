@@ -1,0 +1,61 @@
+# Ficha do Diretor: O quarto que enche
+
+**Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
+**Sentir:** encanto e surpresa. **Entender:** uma ideia pode sair da tela e tomar o lugar inteiro.
+**Frase única (proposta, a aprovar):** "Sua ideia não cabe no aquário."
+**Situação:** ficha enviada em 26/12/2026, **aguardando ok do Vitor. Não produzir antes.**
+
+## Estilo: cinema
+Luz, objeto e silêncio. A surpresa só funciona se o começo for calmo e parecer real.
+
+## Skills
+| Usa | Por quê |
+|---|---|
+| `padrao-de-animacao` | curva, atraso do que está solto, uma cena vira a outra, conferência |
+| `ferramentas-som` | escolher e medir os poucos efeitos |
+
+Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem (sem pessoas em cena).
+
+## Técnicas
+- **Principal:** a água atravessa o vidro e toma o quarto. É a frase do vídeo virando imagem.
+- **Apoio 1:** luz que revela. O quarto começa quase invisível e só aparece quando a água-viva acende.
+- **Apoio 2:** um plano só, sem corte. A câmera recua do aquário até mostrar o quarto inteiro.
+
+**Fica de fora:** pessoas, vidro quebrando (vira acidente e susto), corte, letra durante a cena, glitch, pintura com traço, narração, nicho. Também nada de cama com casal, cobertor, barco ou baleia: são da referência.
+
+## Visual travado
+- **Cores:** noite azul, água-viva ciano e roxa (ponto mais claro sempre), laranja só nos peixes. Amarelo só no cartão final.
+- **Luz:** a água-viva e a luminária do aquário. Nada mais aceso no quarto.
+- **Câmera:** recuo lento e contínuo, com curva.
+- **Quarto:** estante com livros, poltrona, planta, quadro na parede, janela com noite lá fora. Sem marca e sem texto legível.
+- **Letra:** só no fim. Montserrat ExtraBold branca.
+- **Música:** original, calma, que abre quando a água sai. Criar antes de animar e montar o tempo em cima dela.
+- **Efeitos:** só 3: bolhas do aquário, a água saindo, o fundo do mar abafado. Gravação real ou ElevenLabs.
+
+## Cenas (15 s)
+| Tempo | Vê | Entende | Som | Vira a próxima |
+|---|---|---|---|---|
+| 0 a 2,5 s | a água-viva de perto, acesa | "que lindo" (já prende no 1º segundo) | bolhas, música baixa | a câmera recua |
+| 2,5 a 5 s | é um aquário num quarto escuro | é pequeno, está preso | bolhas ficam longe | ela pulsa mais forte |
+| 5 a 7,5 s | o vidro ondula como superfície de água e ela passa | "ela saiu!" | a água saindo, música abre | a água vem junto |
+| 7,5 a 12 s | a água toma o quarto; peixes nadam entre os livros, a luz dança nas paredes, a planta balança, um livro flutua | a ideia tomou tudo | fundo do mar, música cheia | ela passa bem perto da câmera |
+| 12 a 15 s | o brilho dela vira o fundo do cartão: frase, logo e "Orçamento na DM" | quem fez | música fecha | fim |
+
+## Teste da mistura
+- [x] Uma palavra: encanto
+- [x] Começo, meio e fim parecem do mesmo vídeo (mesma luz, mesmo bicho)
+- [x] Cada técnica tem motivo; 1 principal e 2 de apoio
+- [x] Ideia, objeto, frase e ordem são nossos
+- [x] Material feito em código; Montserrat é livre (OFL); objetos do quarto do Poly Haven, CC0
+- [ ] Música: criar e conferir o termo antes de publicar
+- [x] Sem cidade, preço, rosto ou nicho; texto entre y 220 e 1500
+
+## Riscos
+- **A passagem pelo vidro** é o momento mais difícil. Se ficar falso, o vídeo não funciona: por isso é o teste.
+- O quarto precisa parecer real; se ficar vazio ou liso, volta a cara de amador.
+- Mais área com luz e água: cada quadro deve demorar mais que no teste do aquário.
+
+## Etapas
+1. Três quadros parados: aquário no quarto, travessia do vidro, quarto cheio. Esperar ok.
+2. Teste animado só da travessia (5 a 7,5 s, com folga). Esperar ok.
+3. Música, vídeo inteiro, inspetor contra esta ficha e entrega.

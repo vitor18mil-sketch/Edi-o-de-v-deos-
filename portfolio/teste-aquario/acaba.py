@@ -8,7 +8,7 @@ def bl(a,q):
 for a in fs[k::n]:
     f=int(os.path.basename(a)[:4]);t=f/FPS/T*2*np.pi;I=cv2.imread(a,-1)[...,:3].astype(np.float32)/65535
     if I.shape[1]!=W:
-        I=np.clip(cv2.resize(I,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);I=np.clip(I+.45*(I-cv2.GaussianBlur(I,(0,0),1.6)),0,1)
+        I=np.clip(cv2.resize(I,(W,H),interpolation=cv2.INTER_LANCZOS4),0,1);I=np.clip(I+.28*(I-cv2.GaussianBlur(I,(0,0),1.6)),0,1)
     q=np.array([float(v) for v in open(a[:-4]+'.txt').read().split()]).reshape(-1,2)*[W,-H]+[0,H]
     x0,x1=q[3,0],q[2,0];yt,yb=q[4,1],q[0,1];m=np.clip((xx-x0-6)/14,0,1)*np.clip((x1-6-xx)/14,0,1)*np.clip((yy-yt)/60,0,1)
     # raios: leque que sai de um ponto acima do tanque
