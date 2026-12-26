@@ -2,6 +2,15 @@
 
 Montada em 26/12/2026 a partir de 13 vídeos de referência do Vitor. Copiar só a **característica** (estrutura, técnica, ritmo). História, telas, textos, marca e objetos são sempre novos. Seguir também `.claude/skills/padrao-de-animacao/SKILL.md`.
 
+## Regra do Vitor (26/12/2026)
+"Não quero fazer igual os vídeos, quero usar a ideia e criar algo novo para não ter problema futuramente." Os 12 itens abaixo são **técnicas para estudar, não vídeos para refazer**. Teste antes de propor: se alguém que viu a referência reconhecer o vídeo, a ideia volta para o papel. Mudar tudo isto: conceito, objeto principal, cenário, frase, ordem das cenas, paleta e música.
+
+## Ideias novas propostas (aguardando escolha)
+- **A rua que acende:** rua em miniatura à noite, negócios de luz apagada. A cada golpe da música uma vitrine acende e dentro dela roda um vídeo aprovado (oficina, salão, estética, pizzaria). Frase: "Seu negócio está aberto. Na internet, parece fechado." Técnica estudada: vídeo dentro de objeto.
+- **Raio-X de um vídeo:** um vídeo aprovado para no ar e se abre em camadas (filmagem, cor, letra, ritmo, som), cada uma funcionando sozinha, e fecha no vídeo pronto. Técnica estudada: objeto explodido.
+- **O pedido:** uma comanda de papel com "quero um vídeo" escrito à mão; o papel se dobra e vira o cenário do vídeo. Técnica estudada: rascunho e pronto.
+- **O dedo:** um polegar rola a tela sem parar, vídeos passam em branco, até um fazer o dedo parar. Técnica estudada: comparação.
+
 ## Os 12 templates
 
 | # | Template | Como funciona | Serve para | Dá para fazer aqui? |
