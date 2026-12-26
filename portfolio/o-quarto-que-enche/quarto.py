@@ -165,5 +165,5 @@ else:
     for f in range(*QUAD):
         a=f'{OUTF}/{f:04d}'
         if os.path.exists(a+'.png'):continue
-        t0=time.time();quadro(f/24);t1=time.time();grava(a);print('Q',f,round(t1-t0,1),round(time.time()-t1,1),flush=True)
+        t0=time.time();quadro(f/24);t1=time.time();grava(a);(par(f,a) if FILME else 0);print('Q',f,round(t1-t0,1),round(time.time()-t1,1),flush=True)
 print('PRONTO',Q)

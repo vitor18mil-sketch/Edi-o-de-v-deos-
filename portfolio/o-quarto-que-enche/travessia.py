@@ -1,3 +1,4 @@
+from scipy.ndimage import gaussian_filter1d as gf1
 # A travessia (4 s). Roda dentro do quarto.py. Ela nada por um caminho; tudo que vem atras passa pelo mesmo ponto do vidro.
 import cv2
 R=JS[0].R;EC=1.15;J0=JS[0];J0.f=.13 if FILME else .23;J0.eixo=lambda t:np.zeros(np.shape(t)+(3,));JO={o.name for o in(J0.sino,J0.gon,J0.tent,J0.bra)};some('vidro')
@@ -27,7 +28,11 @@ def mapa(V):
 GUARDA=False;POS={}
 def move(o,V):
     V=np.asarray(V,float).reshape(-1,3)
-    if o.name in JO:V=mapa(V)
+    if o.name in JO:
+        if o.name.split('.')[0]=='braco' and FILME:                    # bracos macios: tira as pontas de papel dobrado
+            W=V.reshape(-1,220,15,3);V=gf1(gf1(W,2.6+9.4*float(sm((AGORA-9.0)/1.8)),axis=1,mode='nearest'),1.5,axis=2,mode='nearest').reshape(-1,3)
+        V=mapa(V)
+    elif FILME and o.name.startswith('planta'):V=V.copy();V[:,0]=np.where(np.abs(V[:,0])>LX-.05,np.sign(V[:,0])*(LX-.05+.035*np.tanh((np.abs(V[:,0])-LX+.05)/.035)),V[:,0])      # alga nao sai do vidro
     if GUARDA:POS[o.name]=V;return
     o.data.vertices.foreach_set('co',V.astype(np.float32).ravel())
     if o.name in POS and len(POS[o.name])==len(V):
@@ -88,6 +93,7 @@ def agua(t):
             continue
         es=.7+1.3*min(vm,1.1)
         for w in(-1,-.6,-.25,.1):bola(p+v*r*es*w,r*(1-.55*abs(w)))
+    if FILME:cortina(t,bola)
     if not len(mb.elements):bola((0,.9,-3),.01)
 # poeira de luz no rastro dela
 NR=150;RR=rg.random((NR,5));RA=malha('rastro',np.zeros((NR*len(PV),3)),(PF[None]+np.arange(NR)[:,None,None]*len(PV)).reshape(-1,3),mp_);RA.visible_shadow=RA.visible_diffuse=False

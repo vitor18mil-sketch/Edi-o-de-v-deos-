@@ -93,3 +93,9 @@ Escolhidas por medição de volume e encaixe, sem escuta humana. Termo do Eleven
 | 7,0 a 10,5 s | a água sobe, a câmera submerge, os peixes saem | cheia |
 | 10,5 a 12,0 s | ela vem até a lente e o brilho toma a tela | cheia |
 | 12,0 a 15,5 s | cartão: frase, logo, @ e "Orçamento na DM" | abre de novo e fecha |
+
+### Correções depois do inspetor (26/12/2026)
+- Câmera submergia num quadro só (9,1 s): agora a linha d'água sobe pela tela em 9 quadros (`cruza.py`).
+- Água que sai: lâmina contínua no lugar das gotas soltas. Subida da água iluminada.
+- Peixes só saem quando a água chega à altura do furo. Alga presa dentro do vidro. Miolo dela macio de perto.
+- Cartão: fundo mais escuro (contraste da logo) e brilho cobrindo a tela antes da frase.
