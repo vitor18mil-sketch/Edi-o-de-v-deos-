@@ -99,3 +99,8 @@ Escolhidas por medição de volume e encaixe, sem escuta humana. Termo do Eleven
 - Água que sai: lâmina contínua no lugar das gotas soltas. Subida da água iluminada.
 - Peixes só saem quando a água chega à altura do furo. Alga presa dentro do vidro. Miolo dela macio de perto.
 - Cartão: fundo mais escuro (contraste da logo) e brilho cobrindo a tela antes da frase.
+
+### Versão 3, entregue em 26/12/2026 (aguardando ok)
+- Água que sai: lâmina fechada em malha própria (`lencol` em `filme.py`), sem bolinhas. Miolo desfia em 48 fios (`fios` em `travessia.py`); os arcos somem no mergulho. Luz azul-água cobre a tela antes do cartão.
+- Inspetor: pode entregar, nenhum defeito grave. Ficaram: água com jeito de fita entre 7,6 e 8,4 s; fios embolados de frente entre 11,3 e 11,8 s; troca do miolo em 8,6 a 9,1 s; ponto branco perto do chão em 8,6 s; cartão completo por 2,3 s (a regra é 3 s).
+- Em aberto: linha extra no cartão dizendo o que ele faz (sugestão da avaliação de cliente).

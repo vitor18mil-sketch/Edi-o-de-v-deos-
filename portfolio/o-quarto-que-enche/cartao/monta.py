@@ -39,9 +39,9 @@ for f in range(0,N,PS):
     t=f/FPS;c=sm((t-11.93)/.12);F=quadro(f) if c<1 else 0
     if t>11.2:
         if c>0:F=F*(1-c)+fundo(t)*c
-        g=sm((t-11.22)/.56)*(1-sm((t-12.02)/.36))           # o brilho dela enche a tela e assenta
+        g=sm((t-11.24)/.74)*(1-sm((t-12.02)/.36))           # o brilho dela enche a tela e assenta
         if g>0:
-            r=260+2600*sm((t-11.22)/.62);G=np.exp(-(((xx-540)/r)**2+((yy-880)/r)**2))[...,None]*g;G=np.clip(G*1.12,0,1);F=255-(255-F)*(1-np.concatenate([G,G**1.35*.98,G**1.9*.93],2))
+            r=260+2600*sm((t-11.24)/.80);G=np.exp(-(((xx-540)/r)**2+((yy-880)/r)**2))[...,None]*g;A=np.clip(G*1.06,0,1);L_=1-(1-F/255)*(1-A*np.array([.95,.80,.45],np.float32));F=255*(L_*(1-A**3)+A**3*np.array([1.0,.90,.70],np.float32))      # luz ciano que cobre tudo por um instante
         for e,x,y,t0 in EL:
             q=(t-t0)/.34;cola(F,e,x,y+46*(1-out(q)),out(q*1.3),9*(1-out(q*1.15)))
         F=F+np.random.default_rng(f).normal(0,1.6,(H//2,W//2)).astype(np.float32).repeat(2,0).repeat(2,1)[...,None]*c

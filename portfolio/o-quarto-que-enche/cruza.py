@@ -11,5 +11,5 @@ for i,f in enumerate(fs):
     # perto da linha a agua entorta o que esta atras
     k=np.exp(-np.clip(d,0,None)/110);yy=np.clip(y+k*min(1,(i+1)/4)*(30*np.sin(x/60+i*.9)+40),0,H-1)*np.ones(W,np.float32);xx=np.clip(x+k*min(1,(i+1)/4)*22*np.sin(y/38+x/90),0,W-1);N=cv2.remap(M,xx.astype(np.float32),yy.astype(np.float32),cv2.INTER_LINEAR)
     R=S*(1-m[...,None])+N*m[...,None];br=np.exp(-(d/(bl*.62))**2)*(.50+.22*np.sin(x/170+i*.9)+.12*np.sin(x/71-i*.6));esc=np.exp(-((d-bl*.9)/(bl*.8))**2)*.10
-    R=R*(1-esc[...,None])+br[...,None]*np.array([190,150,60],np.float32)*.55;R=R if i>2 else R*(1-(.75,.5,.25)[i])+ANT*(.75,.5,.25)[i];cv2.imwrite(b,np.clip(R,0,255).astype(np.uint8))
+    R=R*(1-esc[...,None])+br[...,None]*np.array([190,150,60],np.float32)*.55;R=R if i>2 else R*(1-(.5,.3,.12)[i])+ANT*(.5,.3,.12)[i];cv2.imwrite(b,np.clip(R,0,255).astype(np.uint8))
 print('cruza',n)
