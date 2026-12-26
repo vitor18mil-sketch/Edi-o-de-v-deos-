@@ -3,7 +3,7 @@
 **Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
 **Sentir:** encanto e surpresa. **Entender:** uma ideia pode sair da tela e tomar o lugar inteiro.
 **Frase única (aprovada):** "Sua ideia não cabe no aquário."
-**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. Fazendo os 3 quadros parados; não animar antes do ok deles.
+**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados enviados em 26/12/2026, **aguardando ok; não animar antes**.
 
 ## Estilo: cinema
 Luz, objeto e silêncio. A surpresa só funciona se o começo for calmo e parecer real.
@@ -62,3 +62,9 @@ Não usa: `espiao` (a ideia não vem de vídeo de ninguém), personagem (sem pes
 
 ## Origem dos objetos
 Poly Haven, CC0: wooden_bookshelf_worn, book_encyclopedia_set_01, modern_arm_chair_01, potted_plant_01, potted_plant_04, standing_picture_frame_01 (baixar com `baixa_moveis.py`). O resto é código: `quarto.py`, que usa o aquário de `../teste-aquario/cena.py`.
+
+## Defeitos conhecidos dos quadros parados
+- Livros da estante todos iguais.
+- Quadro 2: as pedras somem no fundo e há um reflexo roxo solto à esquerda; pouca água saindo junto com ela.
+- Quadro 3: o topo está claro e disputa um pouco com ela; o aquário vazio quase não se reconhece atrás.
+- Quadro 1: metade de baixo escura.
