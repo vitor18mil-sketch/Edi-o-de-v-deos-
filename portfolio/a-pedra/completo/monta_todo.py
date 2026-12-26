@@ -19,6 +19,7 @@ def q(f):
     if i is None:return None
     t=np.clip((f-14)/26,0,1);k=1-t*t*(3-2*t) if f<64 else 0
     if k>0:i=1-(1-i)**(1+1.5*k);i=i**(1-.16*k)
+    i=i+.20*i*(1-i)**2*np.clip(i.max(2,keepdims=True)/.03,0,1)                # meios-tons um pouco mais claros, preto igual
     b=cv2.resize(np.clip(i-.62,0,1),(W//4,H//4),interpolation=3);b=cv2.GaussianBlur(b,(0,0),5)*.5+cv2.GaussianBlur(b,(0,0),20)*.5;i=1-(1-i)*(1-.40*cv2.resize(b,(W,H)))
     i=i*vg
     L=cv2.imread(f'{B}{LT}/{f:04d}.png',-1)

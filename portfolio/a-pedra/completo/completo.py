@@ -81,7 +81,11 @@ def giro(f,a,b):
     t=(f-(b-9))/9.
     if t>0:v+=-7*math.sin(min(1,t*2.2)*math.pi)*(1 if t<.4545 else 0)+80*max(0,(t-.35)/.65)**2.6
     return math.radians(e+v)
+def cam(f):
+    k=.55*eo(L(f,90,214))+.45*(f-96)/352
+    return V((mx(-.19,.03,k),mx(-1.27,-1.12,k),mx(.105,.130,k))),V((0,.05,mx(.232,.240,k)))
 def monta(f):
+    ROXA.data.energy=0;FRENTE.data.energy=0
     pele(f)
     s.render.use_motion_blur=any(q-6<=f<=q+7 for q in(192,232,256,296,320,360,384))   # borrao so no giro
     for w in(W1,W2,FIM[0],FIM[2]):w.hide_render=True
@@ -94,13 +98,13 @@ def monta(f):
     TINT=(1,.58,.30)
     if f<64:
         k=ease(L(f,-8,72));ang=mx(-.10,.18,k);p=V((math.sin(ang)*.30,-math.cos(ang)*.30,mx(.150,.188,k)));al=V((mx(-.015,.02,k),0,mx(.177,.178,k)));cd.lens=62;nevoa(0,(1,1,1),0,0)
-        g=mx(.26,.92,ease(L(f,-26,64)));poe(KEY,(math.cos(g*1.35+.5)*-.62,math.sin(1.9-g*1.9)*.62,.22+.30*max(0,g)),(0,0,.13));pu=pul(f,(0,16,32,48),6)
+        g=mx(.26,.92,ease(L(f,-34,56)));poe(KEY,(math.cos(g*1.35+.5)*-.62,math.sin(1.9-g*1.9)*.62,.22+.30*max(0,g)),(0,0,.13));pu=pul(f,(0,16,32,48),6)
         KEY.data.energy=mx(26,8,ease(L(f,10,54)))*(.75+.8*pu);poe(RIM,(.45,.42,.30),(0,0,.15));RIM.data.energy=2.2*(1+.5*pu)*(1+1.6*ease(L(f,26,50)));TOP.data.energy=0;poe(TOP,(0,0,1),(0,0,0))
     elif f<96:
-        k=eo(L(f,60,112));p=V((mx(-.10,.02,k),mx(-.98,-1.10,k),mx(.030,.070,k)));al=V((0,0,mx(.115,.150,k)));cd.lens=38;a=eo(L(f,63,68))*(.72+.22*pul(f,(64,80),8))*(1-.80*ease(L(f,86,96)));h=ease(L(f,80,95))
+        k=ease(L(f,56,96));q0,q1=cam(96);p=V((-.07,-1.06,.034)).lerp(q0,k);al=V((0,.02,.150)).lerp(q1,k);cd.lens=mx(38,36,k);PR.scale=(ESP,)*3;PR.rotation_euler=(0,0,(f-144)*math.radians(.16));a=eo(L(f,63,68))*(.72+.22*pul(f,(64,80),8))*(1-.80*ease(L(f,86,96)));h=ease(L(f,80,95))
         nevoa(1.0*a,tuple(mx(u,v,h) for u,v in zip((1,.58,.30),(.40,.52,1))),.10,.30);poe(KEY,(.40,.62,.40),(0,-.02,.13));KEY.data.energy=12*a;poe(RIM,(-.62,.42,.30),(0,0,.12));RIM.data.energy=10*a;TOP.data.energy=0;poe(TOP,(0,0,1),(0,0,0))
     else:
-        k=.55*eo(L(f,90,214))+.45*(f-96)/352;p=V((mx(-.19,.03,k),mx(-1.27,-1.12,k),mx(.105,.130,k)));al=V((0,.05,mx(.232,.240,k)));cd.lens=36
+        p,al=cam(f);cd.lens=36
         for q,g_ in((128,1.),(384,.8)):
             d=g_*math.exp(-(f-q-1)/4.) if f>=q+1 else 0;al+=V((.0045*d*math.sin(f*2.3),0,.0060*d*math.cos(f*2.9)))
         PR.scale=(ESP,)*3
@@ -108,9 +112,12 @@ def monta(f):
         # a luz faz a troca: cai antes do golpe, volta cheia nele
         for q in TR:
             if q-7<=f<q:a*=1-.90*ease(L(f,q-7,q-1))
-            elif q<=f<q+9:a*=(.55+.45*L(f,q-.5,q+1.5))*(1+.28*math.exp(-(f-q)/3.))
+            elif q<=f<q+9:a*=(.22+.78*eo(L(f,q-.8,q+4)))*(1+.22*math.exp(-abs(f-q-3)/3.)*(f>=q+1))
         if f>=440:a*=1-.22*ease(L(f,440,446))+.22*ease(L(f,447,452))
         nevoa(.16*a,(.50,.62,1),-.25,.62);poe(KEY,(.70,-.16,.46),(0,0,.12));KEY.data.energy=13*a;poe(RIM,(-.60,.34,.34),(0,0,.12));RIM.data.energy=13*a;poe(TOP,(0,.25,.95),(0,0,.1));TOP.data.energy=2.4*a
+        poe(FRENTE,(-.12,-1.25,.62),(0,0,.14));FRENTE.data.energy=(4.2 if k_ is not None else 1.6)*a
+        if f>=448:
+            rx=eo(L(f,447,454));poe(ROXA,(-.10,.36,.52),(0,-.06,.14));ROXA.data.energy=9*rx
         fl=lambda t:0 if f<t else (1.3 if f<t+1 else .7 if f<t+2 else 1.12 if f<t+4 else 1.)
         def acende(o,e,t,fim,g_=2.6):
             v=fl(t)*(1-ease(L(f,fim-5,fim-1)))
@@ -118,7 +125,7 @@ def monta(f):
         if k_ is None and f<192:
             PR.rotation_euler=(0,0,giro(f,96,192) if f>=176 else (f-144)*math.radians(.16));acende(W1,E1,112,190);acende(W2,E2,128,190)
         elif k_ is not None:
-            e,_=OJ[k_];ax=giro(f,TR[k_],TR[k_+1]);e.rotation_euler=(math.radians(3.2)*math.exp(-(f-TR[k_])/6.)*math.sin((f-TR[k_])*.6) if k_==5 else 0,0,ax);l=LET[k_];acende(l[0],l[1],TR[k_],TR[k_+1]-1);acende(l[2],l[3],TR[k_]+(3 if TR[k_+1]-TR[k_]<30 else 5),TR[k_+1]-1)
+            e,_=OJ[k_];ax=giro(f,TR[k_],TR[k_+1]);e.rotation_euler=(math.radians(3.2)*math.exp(-(f-TR[k_])/6.)*math.sin((f-TR[k_])*.6) if k_==5 else 0,0,ax);l=LET[k_];acende(l[0],l[1],TR[k_],TR[k_+1]-1);acende(l[2],l[3],TR[k_]+(1 if k_==5 else 3 if TR[k_+1]-TR[k_]<30 else 5),TR[k_+1]-1)
             if k_==2:
                 for n,v in(('minute_hand',9.),('second_hand',22.),('houd_hand',.75)):
                     if n in PONT:o,m0=PONT[n];o.matrix_basis=m0@M.Matrix.Rotation(math.radians(v*(f-256)*SENT),4,EIXO[n])
@@ -147,8 +154,9 @@ def objeto(n,alto,ang):
     q=[o.matrix_world@V(c) for o in ME for c in o.bound_box];mi=V([min(p[i] for p in q) for i in range(3)]);ma=V([max(p[i] for p in q) for i in range(3)]);k=alto/(ma.z-mi.z);rz.scale=(k,)*3;an=math.radians(ang);rz.rotation_euler=(0,0,an);c=V(((mi.x+ma.x)/2,(mi.y+ma.y)/2,mi.z))*k;c.rotate(M.Euler((0,0,an)));rz.location=-c
     return ex,NO
 TR=(192,232,256,296,320,360,384)
-LI=[('marble_bust_01',.300,22,'sua','arte.'),('dirty_football',.265,0,'seu','time.'),('alarm_clock_01',.290,16,'seu','tempo.'),('treasure_chest',.215,16,'sua','história.'),('Ukulele_01',.300,8,'sua','música.'),('rubber_duck_toy',.280,-30,'sua','ideia maluca.')]
+LI=[('marble_bust_01',.292,22,'sua','arte.'),('dirty_football',.300,0,'seu','time.'),('alarm_clock_01',.308,16,'seu','tempo.'),('treasure_chest',.215,16,'sua','história.'),('Ukulele_01',.293,8,'sua','música.'),('rubber_duck_toy',.288,-30,'sua','ideia maluca.')]
 OJ=[objeto(*l[:3]) for l in LI]
+FRENTE=luz(0,.7,.5,(.86,.90,1));ROXA=luz(0,.40,.10,(.36,.13,1))
 SENT=float(_o.environ.get('SENT','-1'))
 PONT={o.name.split('.')[0]:(o,o.matrix_basis.copy()) for o in OJ[2][1] if 'hand' in o.name}
 EIXO={n:'XYZ'[min(range(3),key=lambda i:o.dimensions[i]/max(1e-9,abs(o.scale[i])))] for n,(o,_) in PONT.items()};print('EIXO',EIXO,{n:[round(x,4) for x in o.dimensions] for n,(o,_) in PONT.items()},{n:[round(x,3) for x in o.location] for n,(o,_) in PONT.items()},file=sys.stderr)
@@ -161,15 +169,15 @@ def par(a,b,tb,zb,ta=.062):
     for o in(o1,o2):o.data.align_x='LEFT';o.location.x=-.215
     return o1,e1,o2,e2
 W1.data.align_x=W2.data.align_x='LEFT';W1.location.x=W2.location.x=-.215
-for n,(a,b) in enumerate([l[3:5] for l in LI]):LET.append(par(a,b,(.150,.150,.140,.112,.130,.082)[n],(.345,.292,.312,.262,.342,.330)[n]))
-FIM=par('Imagina com','o que é seu.',.086,.258)
+for n,(a,b) in enumerate([l[3:5] for l in LI]):LET.append(par(a,b,(.135,.135,.135,.112,.130,.080)[n],(.325,.325,.325,.243,.325,.319)[n]))
+FIM=par('Imagina com','o que é seu.',.086,.243)
 # assinatura dentro da cena: a logo oficial acende atras da pedra, como as frases
 LW=.43;LH=LW*210/1731
 bpy.ops.mesh.primitive_plane_add(size=1);LG=bpy.context.object;LG.scale=(LW,LH,1);LG.rotation_euler=(math.pi/2,0,0);LG.location=(0,YL,.402+LH/2)
 lm=bpy.data.materials.new('logo');lm.use_nodes=True;ln=lm.node_tree.nodes;lk=lm.node_tree.links;[ln.remove(n) for n in list(ln) if n.type!='OUTPUT_MATERIAL'];lo=ln[0]
 li=ln.new('ShaderNodeTexImage');li.image=bpy.data.images.load(B+'a/logo.png');li.interpolation='Cubic';li.extension='CLIP';le=ln.new('ShaderNodeEmission');lt=ln.new('ShaderNodeBsdfTransparent');lx=ln.new('ShaderNodeMixShader')
 lk.new(li.outputs['Color'],le.inputs[0]);lk.new(li.outputs['Alpha'],lx.inputs[0]);lk.new(lt.outputs[0],lx.inputs[1]);lk.new(le.outputs[0],lx.inputs[2]);lk.new(lx.outputs[0],lo.inputs[0]);LG.data.materials.append(lm)
-A1,AE1=palavra('@vitorantonio.edita',MF,.0375,YL,.346);A2,AE2=palavra('Orçamento na DM',MF,.0555,YL,.268)
+A1,AE1=palavra('@vitorantonio.edita',MF,.0450,YL,.335);A2,AE2=palavra('Orçamento na DM',MF,.0580,YL,.2450)
 for o in(A1,A2):o.data.align_x='LEFT';o.location.x=-.215
 if _o.environ.get('CORTE'):
     q=[float(z) for z in _o.environ['CORTE'].split(',')];r.use_border=True;r.use_crop_to_border=True;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=q
