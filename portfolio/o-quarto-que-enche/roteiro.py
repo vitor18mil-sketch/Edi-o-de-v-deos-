@@ -8,4 +8,4 @@ def PCH_FILME(P):
 TAM=lambda t:1.15+.95*float(sm((t-7.1)/3.0))              # ela cresce fora do vidro
 def mapa_filme(V):
     # o sino vai inteirico; o que vem atras segue o caminho
-    E_=TAM(AGORA);z=V[:,2]*E_;s0=anda(AGORA);zb=np.minimum(z,.02);i=np.clip(I0+(s0+zb)/DS,0,len(q)-1.001);k=i.astype(int);w=(i-k)[:,None];m=lambda A:A[k]*(1-w)+A[k+1]*w;return m(CM)+m(TG)*np.maximum(z-.02,0)[:,None]+E_*(V[:,:1]*m(EX)+V[:,1:2]*m(EY))
+    E_=TAM(AGORA);z=V[:,2]*E_;z=np.where(z<0,V[:,2]*(1.15+.25*(E_-1.15))*(1-.36*float(sm((AGORA-8.4)/1.6))),z) if CURTO[0] else z;s0=anda(AGORA);zb=np.minimum(z,.02);i=np.clip(I0+(s0+zb)/DS,0,len(q)-1.001);k=i.astype(int);w=(i-k)[:,None];m=lambda A:A[k]*(1-w)+A[k+1]*w;return m(CM)+m(TG)*np.maximum(z-.02,0)[:,None]+E_*(V[:,:1]*m(EX)+V[:,1:2]*m(EY))

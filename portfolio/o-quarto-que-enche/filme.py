@@ -74,21 +74,27 @@ for n in l2.node_tree.nodes:
 vz=[n for n in l2.node_tree.nodes if n.type=='MATH' and n.operation=='ADD' and not n.inputs[0].links and not n.inputs[1].links];print('caustica Q',len(vz),flush=True)
 # a agua que enche o quarto: uma lamina lisa que escorre pela borda de baixo do furo, afina e ondula ate o nivel
 FA0,FA1,FDT=TR+.22,9.35,.012
-def cortina(t,bola):
-    for n in range(int((min(t,FA1)-FA0)/FDT)+1 if t>FA0 else 0):
-        tb=FA0+n*FDT;ag=t-tb
-        if ag>1.75:continue
-        rc=max(boca(tb)[1],.05);q=float(sm((tb-FA0)/.45))*(1-.75*float(sm((tb-8.6)/.75)));z=CZ0-rc*.86+.02*ag-.5*.95*ag*ag
-        if z<NIVEL-.03:continue
-        es=1-.42*float(sm(ag/1.3));r=(.0125-.0030*min(ag,1.5))*q*float(sm(ag/.08+.35))
-        for j in range(9):
-            u=(j-4)/4;on=math.sin(5.5*tb*1.7+u*2.4)+.6*math.sin(9*tb+u*4.1-ag*2)
-            bola((CX0+u*(rc*.72+.018)*es+.012*on*ag,-.012-.36*ag*(1+.06*on)-.018*(1-u*u)+.010*on*ag,z-.03*(1-u*u)*(ag<.3)*0),r*(1+.30*on*min(ag*1.6,1)+.25*(abs(u)>.9)))
+def cortina(t,bola):pass
+# lamina de agua: folha fechada que nasce na borda de baixo do furo, afina ao cair e termina na superficie
+NU_,NV_=56,170;LEN=malha('lencol',np.zeros((NV_*NU_*2,3)),gf(NV_,NU_*2,True),mg);LEN.visible_shadow=False;LG.objects.link(LEN)
+ul=np.linspace(-1,1,NU_);UL_=np.concatenate([ul,ul[::-1]])[None];LADO=np.concatenate([-np.ones(NU_),np.ones(NU_)])[None];TBT=np.arange(FA0-.2,FA1+.4,.01);RCT=np.array([max(boca(x)[1],.05) for x in TBT])
+def lencol(t):
+    ld=t-FA0;LEN.hide_render=ld<.03 or t>FA1+.2
+    if ld<.03:move(LEN,np.zeros((NV_*NU_*2,3))+[0,.9,-3]);return
+    u=UL_;ld=ld*(1-.16*(.5+.5*np.sin(6.5*u+1))-.10*(.5+.5*np.sin(15*u+2.2)));H_=np.maximum(CZ0-.10-(NIVEL-.015),.01);su=np.sqrt(H_/.475);A_=np.minimum(ld,su);chega=np.clip((ld-su)/.12,0,1)
+    v=np.linspace(0,1,NV_)[:,None];ag=v*A_;tb=t-ag;rc=np.interp(tb,TBT,RCT);q=sm((tb-FA0)/.30)*.0+1.;q=q*(1-.80*sm((tb-8.55)/.7))
+    es=1-.50*sm(ag/1.15);bo=1+(.09*np.sin(9*tb+1)+.06*np.sin(21*tb+u*2))*np.clip(ag*2.5,0,1);w=(rc*.70+.010)*es*bo*(.35+.65*q);x=u*w
+    lip=np.sqrt(np.clip(rc**2-(u*rc*.70)**2,0,None));z=CZ0-rc*.97+(rc-lip)*np.exp(-ag/.16)*.97-.03*ag-.475*ag*ag
+    # veios que descem com a agua: dependem da hora em que ela saiu, nao do lugar
+    ve=.50*np.sin(u*8+2.2*np.sin(3.1*tb))+.34*np.sin(u*17-4.1*tb+1.3)+.26*np.sin(u*5+13*tb)+.16*np.sin(u*27+7*tb)
+    am=np.clip(ag/.30,0,1);th=(.0042+.0024*ve*am+.0060*np.abs(u)**7)*q*np.sqrt(np.clip(1-u**12,0,1))*(1-.25*sm(ag/1.2));th=np.maximum(th,.0006)*(1-(1-sm(chega))*sm((v-.86)/.14)*.96)
+    y=-.010-.34*ag-.014*(1-u*u)*np.exp(-ag/.3)+am*(.016*np.sin(u*3.2+6*tb)+.007*np.sin(u*9-9*tb))
+    move(LEN,np.stack([CX0+x+.010*am*np.sin(5*tb),y+LADO*th,z],-1))
 J0.luz.visible_glossy=False;BRI=[(l.data,l.data.energy) for l in D.objects if l.type=='LIGHT' and l.data.type=='AREA' and l.visible_glossy]      # sem mancha branca no espelho da agua
 _tudo=tudo
 def tudo(t):
     global NIVEL
-    NIVEL=max(nivel(t),-.9);_tudo(t);supQ(t);K3.poe(t);K4.poe(t);bolhasQ(t)
+    NIVEL=max(nivel(t),-.9);_tudo(t);supQ(t);K3.poe(t);K4.poe(t);bolhasQ(t);lencol(t)
 EXTRA=''
 def extra():return EXTRA
 def quadro(t):

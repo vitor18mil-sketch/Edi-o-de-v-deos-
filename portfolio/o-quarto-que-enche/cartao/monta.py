@@ -36,12 +36,12 @@ def fundo(t):
     P=cv2.GaussianBlur(P,(0,0),2.2);return F+P[...,None]*np.array([235,200,120],np.float32)*.5
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS/PS),'-i','-','-c:v','libx264','-crf','17','-preset','slow','-pix_fmt','yuv420p','-r','24','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
 for f in range(0,N,PS):
-    t=f/FPS;c=sm((t-11.86)/.30);F=quadro(f) if c<1 else 0
+    t=f/FPS;c=sm((t-11.93)/.12);F=quadro(f) if c<1 else 0
     if t>11.2:
         if c>0:F=F*(1-c)+fundo(t)*c
-        g=sm((t-11.22)/.56)*(1-sm((t-11.92)/.42))           # o brilho dela enche a tela e assenta
+        g=sm((t-11.22)/.56)*(1-sm((t-12.02)/.36))           # o brilho dela enche a tela e assenta
         if g>0:
-            r=260+2600*sm((t-11.22)/.62);G=np.exp(-(((xx-540)/r)**2+((yy-880)/r)**2))[...,None]*g;F=255-(255-F)*(1-G*np.array([1.0,.90,.66],np.float32))
+            r=260+2600*sm((t-11.22)/.62);G=np.exp(-(((xx-540)/r)**2+((yy-880)/r)**2))[...,None]*g;G=np.clip(G*1.12,0,1);F=255-(255-F)*(1-np.concatenate([G,G**1.35*.98,G**1.9*.93],2))
         for e,x,y,t0 in EL:
             q=(t-t0)/.34;cola(F,e,x,y+46*(1-out(q)),out(q*1.3),9*(1-out(q*1.15)))
         F=F+np.random.default_rng(f).normal(0,1.6,(H//2,W//2)).astype(np.float32).repeat(2,0).repeat(2,1)[...,None]*c
