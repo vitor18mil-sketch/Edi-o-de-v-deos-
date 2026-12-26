@@ -3,7 +3,7 @@
 **Para quem:** qualquer pessoa que precise de um vídeo. Reels do @vitorantonio.edita.
 **Sentir:** encanto e surpresa. **Entender:** uma ideia pode sair da tela e tomar o lugar inteiro.
 **Frase única (aprovada):** "Sua ideia não cabe no aquário."
-**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados **aprovados** em 26/12/2026; ele mandou corrigir os defeitos e animar a travessia. **Teste de 3 s da travessia entregue em 26/12/2026, aguardando ok; não fazer o vídeo inteiro antes.**
+**Situação:** ficha e frase **aprovadas** pelo Vitor em 26/12/2026. 3 quadros parados **aprovados** em 26/12/2026; ele mandou corrigir os defeitos e animar a travessia. Teste de 3 s da travessia **aprovado** em 26/12/2026. Ele pediu rompimento mais lento, mais água, pingos variados (teste de 4 s em produção) e 3 músicas para escolher (enviadas, **aguardando a escolha**). Montar os 15 s só em cima da escolhida.
 
 ## Estilo: cinema
 Luz, objeto e silêncio. A surpresa só funciona se o começo for calmo e parecer real.
@@ -76,3 +76,8 @@ Ela nada por um caminho medido e os tentáculos passam pelo mesmo ponto do vidro
 
 **Medido no MP4 final:** 72 quadros, 3 s, 1080x1920, sem salto e sem piscada. Sem som e ainda sem inspetor.
 **Defeitos restantes:** o rompimento é rápido (cerca de 0,4 s); as gotas são pequenas e escuras, sai pouca água; alguns pingos caem retos demais.
+
+## Músicas (26/12/2026, ElevenLabs Music, pasta `musica/`)
+15,5 s, abertura em 6,0 s (instante em que ela sai), -15 LUFS. Antes disso o som fica abafado, como dentro da água, e abre sem corte nem silêncio. Áudio não vai ao repositório.
+1. **Cristal** (`cristal_3`): piano e celesta. 2. **Cordas** (`cordas_6`): violoncelo e orquestra. 3. **Sonho** (`sonho_2`): sintetizador suave e sinos; abre de novo aos 12 s, na hora do cartão.
+Escolhidas por medição de volume e encaixe, sem escuta humana. Termo do ElevenLabs: conferir de novo antes de publicar.
