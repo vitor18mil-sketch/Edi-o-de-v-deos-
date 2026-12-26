@@ -55,9 +55,12 @@ def pele(t):
     act=float(sm((t-T0+.25)/.5));g1=np.exp(-np.clip(d,0,1)/.045);c=(g1*(.25+.75*np.clip(M/.1,0,1)))[...,None]*np.array([.03,.50,.85])*.62+np.exp(-np.clip(d,0,1)/.22)[...,None]*np.array([.02,.13,.26])+(np.clip(on,0,1)**5*env*BD)[...,None]*np.array([.10,.62,.85])*1.5
     bo=np.exp(-((RO-rh)/.006)**2)*(rh>.004)*(t<TS+.2);c=c*act+bo[...,None]*np.array([.12,.75,1.])*.9;pinta(PV_.data,c.reshape(-1,3));PV_.data.attributes['furo'].data.foreach_set('value',(RO-rh*(1+ond*3)).astype(np.float32).ravel())
 # ---------- agua que sai junto: gotas que nascem na borda, esticam e se soltam
-mg=D.materials.new('gota');mg.use_nodes=True;N=mg.node_tree.nodes;Lk=mg.node_tree.links;b=N['Principled BSDF'];b.inputs['Base Color'].default_value=(.80,.96,1,1);b.inputs['Roughness'].default_value=.02;b.inputs['Transmission Weight'].default_value=1;b.inputs['IOR'].default_value=1.33;lw=N.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.5;b.inputs['Emission Color'].default_value=(.04,.40,.80,1);Lk.new(conta(N,'ADD',conta(N,'MULTIPLY',conta(N,'POWER',lw.outputs['Facing'],5.),.30),.015),b.inputs['Emission Strength'])
-mb=D.metaballs.new('agua');mb.resolution=mb.render_resolution=.0065;mb.threshold=.35;OA=D.objects.new('agua',mb);C.objects.link(OA);mb.materials.append(mg);OA.visible_shadow=False
-rg=np.random.default_rng(11);NG=70;GT=TR-.04+1.05*rg.random(NG)**1.5;GA=rg.uniform(0,TAU,NG);GV=np.stack([rg.uniform(.02,.26,NG),rg.uniform(.22,.78,NG)],1);GR=.0030+.0125*rg.random(NG)**3;GF=rg.uniform(0,TAU,(NG,3))
+mg=D.materials.new('gota');mg.use_nodes=True;N=mg.node_tree.nodes;Lk=mg.node_tree.links;b=N['Principled BSDF'];b.inputs['Base Color'].default_value=(.80,.96,1,1);b.inputs['Roughness'].default_value=.02;b.inputs['Transmission Weight'].default_value=1;b.inputs['IOR'].default_value=1.33;b.inputs['Specular IOR Level'].default_value=.9
+mb=D.metaballs.new('agua');mb.resolution=mb.render_resolution=.0050;mb.threshold=.35;OA=D.objects.new('agua',mb);C.objects.link(OA);mb.materials.append(mg);OA.visible_shadow=False
+# brilho pontual so nas gotas
+LG=D.collections.new('so_gotas');LG.objects.link(OA)
+for p,en,ta in(((-1.3,-1.0,1.75),55,.16),((.9,-1.5,1.6),36,.12)):ar(p,(0,-.3,.8),ta,en,(.80,.95,1));o=C.objects[-1];o.visible_glossy=True;o.light_linking.receiver_collection=LG
+rg=np.random.default_rng(11);NG=70;GT=TR-.04+1.05*rg.random(NG)**1.5;GA=rg.uniform(0,TAU,NG);GV=np.stack([rg.uniform(.02,.26,NG),rg.uniform(.22,.78,NG)],1);GR=.0028+.0092*rg.random(NG)**2.6;GF=rg.uniform(0,TAU,(NG,3))
 def agua(t):
     mb.elements.clear();_,Rc,rh,M=boca(t);k=0
     def bola(p,r):
@@ -65,8 +68,8 @@ def agua(t):
     for i in range(NG):
         ag=t-GT[i]
         if ag<=0:continue
-        _,rc,_,m0=boca(GT[i]);a=GA[i];ex=.55*(1-math.exp(-ag/.55));dr=np.array([math.cos(a),0,math.sin(a)]);p0=np.array([CX0,0,CZ0])+dr*rc+np.array([0,-m0*.8,0]);p=p0+dr*GV[i,0]*ex+np.array([0,-GV[i,1]*ex,.035*ag])+.010*np.sin(3*t+GF[i])*min(ag,1);r=GR[i]*float(sm(ag/.12));v=dr*GV[i,0]-np.array([0,GV[i,1],0]);v/=np.linalg.norm(v);es=1.5*math.exp(-ag/.7)
-        for w in(-.7,-.35,0,.35):bola(p+v*r*es*w,r*(1-.35*abs(w)))
+        _,rc,_,m0=boca(GT[i]);a=GA[i];ex=.55*(1-math.exp(-ag/.55));dr=np.array([math.cos(a),0,math.sin(a)]);p0=np.array([CX0,0,CZ0])+dr*rc+np.array([0,-m0*.8,0]);p=p0+dr*GV[i,0]*ex+np.array([0,-GV[i,1]*ex,.10*ag-.55*ag*ag]);r=GR[i]*float(sm(ag/.12));ve=math.exp(-ag/.55);v=dr*GV[i,0]*ve-np.array([0,GV[i,1]*ve,0])+np.array([0,0,.10-1.1*ag]);vm=float(np.linalg.norm(v));v/=vm+1e-6;es=1.0+1.9*min(vm,1)
+        for w in(-1,-.75,-.5,-.25,0,.2):bola(p+v*r*es*w,r*(1-.62*abs(w)))   # pingo: cabeca cheia, cauda fina
         if ag<.42 and GR[i]>.0045:       # fio de agua ainda preso na borda
             l=1-ag/.42;ba=np.array([CX0,0,CZ0])+dr*Rc+np.array([0,-M*.9,0])
             for w in np.linspace(.08,.92,11):bola(ba*(1-w)+p*w,r*(.42+.45*l)*(.75+.5*abs(w-.5)))

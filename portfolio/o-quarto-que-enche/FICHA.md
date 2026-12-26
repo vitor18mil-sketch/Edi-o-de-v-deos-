@@ -68,6 +68,7 @@ Poly Haven, CC0: wooden_bookshelf_worn, book_encyclopedia_set_01, modern_arm_cha
 - Pedras sumindo: o teto do quarto tapava a luz de cima do aquário.
 - Reflexo roxo solto: laterais do tanque sem espelho.
 - Quadro 1 escuro embaixo: mais luz no chão e no móvel. Quadro 3: topo mais escuro e aquário com moldura acesa.
+- Gotas que pareciam bolhas (pedido dele): sem contorno aceso, esticadas no sentido do voo, brilho pontual e queda.
 - Do aquário: teia de luz macia e corais que balançam (em `../teste-aquario/cena.py`; a v2 entregue é anterior a isso).
 
 ## Como a travessia funciona (`travessia.py`)
