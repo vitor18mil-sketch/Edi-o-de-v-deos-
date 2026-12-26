@@ -5,11 +5,15 @@ Montada em 26/12/2026 a partir de 13 vídeos de referência do Vitor. Copiar só
 ## Regra do Vitor (26/12/2026)
 "Não quero fazer igual os vídeos, quero usar a ideia e criar algo novo para não ter problema futuramente." Os 12 itens abaixo são **técnicas para estudar, não vídeos para refazer**. Teste antes de propor: se alguém que viu a referência reconhecer o vídeo, a ideia volta para o papel. Mudar tudo isto: conceito, objeto principal, cenário, frase, ordem das cenas, paleta e música.
 
+## Sem foco em nicho (Vitor, 26/12/2026)
+"Não quero que fique focando nesses nichos, quero mostrar que podemos fazer edições para qualquer pessoa/nicho/coisa." Vídeo da marca fala com todo mundo. Oficina, salão, estética e pizzaria só entram em peça pedida para eles.
+
 ## Ideias novas propostas (aguardando escolha)
-- **A rua que acende:** rua em miniatura à noite, negócios de luz apagada. A cada golpe da música uma vitrine acende e dentro dela roda um vídeo aprovado (oficina, salão, estética, pizzaria). Frase: "Seu negócio está aberto. Na internet, parece fechado." Técnica estudada: vídeo dentro de objeto.
-- **Raio-X de um vídeo:** um vídeo aprovado para no ar e se abre em camadas (filmagem, cor, letra, ritmo, som), cada uma funcionando sozinha, e fecha no vídeo pronto. Técnica estudada: objeto explodido.
-- **O pedido:** uma comanda de papel com "quero um vídeo" escrito à mão; o papel se dobra e vira o cenário do vídeo. Técnica estudada: rascunho e pronto.
-- **O dedo:** um polegar rola a tela sem parar, vídeos passam em branco, até um fazer o dedo parar. Técnica estudada: comparação.
+- **A pedra:** uma pedra comum de rua ganha tratamento de filme grande: luz, câmera, música, letra. Frase: "Isso é uma pedra. Imagina com o que é seu."
+- **Uma cena, seis mundos:** a mesma cena simples (uma mão pousa uma xícara na mesa) vira suspense, romance, esporte, comercial, documentário e jogo, só com edição. Frase: "A cena é a mesma. A edição muda tudo."
+- **Quero um vídeo de...:** a frase fica e a última palavra troca a cada golpe (casamento, banda, livro, viagem, cachorro, bolo da avó); a palavra vira a cena. Fim com o espaço em branco para quem assiste completar. Cuidado: não repetir a rajada de "Um segundo".
+
+Descartadas por focar em nicho ou loja: a rua que acende, o dedo. Guardadas: raio-X de um vídeo, o pedido.
 
 ## Os 12 templates
 
