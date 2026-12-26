@@ -6,7 +6,13 @@ def q(f):
     i=cv2.imread(f'{B}f/{f:04d}.png',-1)
     if i is None:return None
     i=cv2.resize(i[...,:3].astype('f4')/65535,(W,H),interpolation=cv2.INTER_LANCZOS4);i=i+.45*(i-cv2.GaussianBlur(i,(0,0),1.3));i=np.clip(i,0,1)
+    # abertura mais clara (celular de dia): levanta a luz e volta ao normal ate o quadro 52
+    t=np.clip((f-30)/32,0,1);k=1-t*t*(3-2*t) if f<64 else 0
+    if k>0:i=1-(1-i)**(1+3.4*k);i=i**(1-.24*k)
     b=cv2.resize(np.clip(i-.62,0,1),(W//4,H//4),interpolation=3);b=cv2.GaussianBlur(b,(0,0),5)*.5+cv2.GaussianBlur(b,(0,0),20)*.5;i=1-(1-i)*(1-.55*cv2.resize(b,(W,H)))
+    L=cv2.imread(f'{B}l/{f:04d}.png',-1) if f>=112 else None
+    if L is not None:
+        L=L.astype('f4')/65535;m=np.clip(cv2.GaussianBlur(L[...,3],(0,0),.7)*1.25,0,1)[...,None];o=L[...,3]>.99;q0=o.sum(1);r_=np.where(q0>0)[0];cr=(L[...,:3]*o[...,None]).sum(1)[r_]/q0[r_,None];c=cr[np.abs(np.arange(H)[:,None]-r_[None]).argmin(1)][:,None,:];c=np.maximum(c,.86*c/c.max(-1,keepdims=True));i=i*(1-m)+c*m
     i=i*vg;l=i.mean(2,keepdims=True);n=g[f%6];n=np.roll(n,(f*137%H,f*71%W),(0,1))[...,None]
     return np.uint8(np.clip(i+n*(.006+.016*np.sqrt(l)*(1-l)),0,1)*255+.5)
 if __name__=='__main__':

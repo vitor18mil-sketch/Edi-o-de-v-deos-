@@ -16,7 +16,7 @@ Continuação prevista (só depois do ok do teste): "Imagina com o que é seu." 
 - Pedra `moon_rock_02` e asfalto `asphalt_02`: Poly Haven, licença CC0 (escaneados de verdade).
 - Música e 2 efeitos: ElevenLabs. Música escolhida entre 3 ("cordas") e cena montada em cima dos golpes medidos.
 - Fontes: Montserrat e Playfair Display (OFL).
-- Ordem: `tex.py`, `mus.py`, `sfx.py`, `cena.py`, `som.py 2 2 0.02`, `monta.py`.
+- Ordem: `tex.py`, `mus.py`, `sfx.py`, `cena.py`, `cena_letra.py` (letras em resolução cheia), `som.py 2 2 0.02`, `monta.py`.
 
 ## Lições
 - glTF separa os vértices em cada ilha de textura: soldar antes de aplicar relevo, senão abrem fendas.
@@ -25,3 +25,10 @@ Continuação prevista (só depois do ok do teste): "Imagina com o que é seu." 
 
 ## Plano do vídeo inteiro (proposta, só depois do ok do teste)
 O estudo das referências aponta o ponto fraco: pedra parada só ocupa espaço. Então, depois de "Isso é uma pedra.", ela **muda**: gira e, de perfil, vira outra coisa comum, uma por golpe (sem nicho: um par de tênis, um violão, um livro, um brinquedo, uma xícara), sempre no mesmo lugar, com a mesma luz e o mesmo chão, até voltar a ser pedra em "Imagina com o que é seu." Cartão final.
+
+## Revisão do teste (inspetor, 26/12/2026): 7,5 antes dos últimos ajustes de cor
+Corrigido na cor: abertura clareada; piscada da frase no golpe. **Para o vídeo inteiro:**
+- luz da abertura nasce mais cedo na cena (na cor só dá para ajudar até certo ponto);
+- "pedra." desce até a pedra cobrir um pedaço dela, para a letra parecer atrás de verdade;
+- a pedra mantém o tamanho no corte de 96, e a mudança de laranja para azul fica mais suave;
+- depois da frase nada fica parado: entra a transformação.
