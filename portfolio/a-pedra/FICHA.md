@@ -87,3 +87,6 @@ O cartão com fundo roxo foi **recusado**: "parece que essa minha identidade do 
 | 16,7 a 19,3 s | logo, @ e "Orçamento na DM", 2,7 s |
 - **Música:** nenhum corte no meio; ela começa um compasso depois, num golpe que já existia.
 - **Objetos mantidos:** o vídeo não é de nicho (pedido dele); prova de nicho é papel do portfólio.
+
+## Versão 3 (26/12/2026): só o som, aguardando ok
+Ele disse que a música estava "meio estourada" no volume alto. Causa: uma camada de distorção que eu tinha somado aos tambores (1 a 2,5 kHz até 13 dB acima da música original nos golpes). Saiu a distorção, o subgrave ficou mais leve, os efeitos de luz caíram pela metade e o volume foi de -14 para -15 LUFS (`completo/som_v3.py`).
