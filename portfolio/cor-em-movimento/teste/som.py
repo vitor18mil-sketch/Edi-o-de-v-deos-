@@ -23,11 +23,12 @@ def ramp(x,a,b):
 A,V_,Z=sys.argv[1:4]
 at=dict(a0=.555,a1=.045,b0=.05,b1=.05)[A]
 mu=np.zeros((2,N))
-fl=lufs(le(f'm/{A}.mp3',at,2.6),-17.5);fl=ramp(fl,120,.45*SR);fl=np.concatenate([fl,np.zeros((2,SR))],1);fl=fx(fl,HighpassFilter(160),Reverb(room_size=.7,damping=.4,wet_level=.28,dry_level=.85,width=1.));cola(mu,fl[:,:int(2.9*SR)],0)
+fl=lufs(le(f'm/{A}.mp3',at,2.6),-20.5);fl=ramp(fl,120,.45*SR);fl=np.concatenate([fl,np.zeros((2,SR))],1);fl=fx(fl,HighpassFilter(160),Reverb(room_size=.7,damping=.4,wet_level=.28,dry_level=.85,width=1.));cola(mu,fl[:,:int(2.9*SR)],0)
 # sobe um folego antes da queda: a propria caixinha ao contrario
-rv=fx(np.concatenate([fl[:,:SR],np.zeros((2,SR//2))],1),Reverb(room_size=.9,wet_level=1,dry_level=0))[:,:int(.75*SR)][:,::-1];rv=lufs(rv,-24)*np.linspace(0,1,rv.shape[1])**2;cola(mu,rv,48*Fq-rv.shape[1])
-ve=lufs(le(f'm/{V_}.mp3',.045,3.98),-12.2);n=int(3.5*SR)
-seco=ve[:,:n].copy();seco=fx(seco,HighpassFilter(38),LowShelfFilter(80,-2.5,.7),PeakFilter(1800,1.5,.8));cola(mu,ramp(seco,60,500),48*Fq)
+rv=fx(np.concatenate([fl[:,:SR],np.zeros((2,SR//2))],1),Reverb(room_size=.9,wet_level=1,dry_level=0))[:,:int(.75*SR)][:,::-1];rv=lufs(rv,-18)*np.linspace(0,1,rv.shape[1])**2;cola(mu,rv,48*Fq-rv.shape[1])
+def ale(p,a):return le(f'm/{p}.mp3',a,3.98)
+ve=lufs(ale('ve0',.045),-12.5)+lufs(fx(ale('ve1',.045),HighpassFilter(1800)),-23);ve=ve[:,:int(3.98*SR)];n=int(3.5*SR)   # corpo de uma, brilho da outra
+seco=ve[:,:n].copy();seco=fx(seco,HighpassFilter(38),LowShelfFilter(75,-3,.7),PeakFilter(330,2.,.7),PeakFilter(1900,3.5,.7),HighShelfFilter(5000,2,.7));cola(mu,ramp(seco,60,500),48*Fq)
 sob=ve[:,n-int(.02*SR):];sob=np.concatenate([sob,np.zeros((2,int(1.6*SR)))],1);sob=fx(sob,LowpassFilter(420),LowpassFilter(900),Reverb(room_size=.9,damping=.7,wet_level=.7,dry_level=.5));cola(mu,ramp(sob,300,.8*SR),132*Fq-.02*SR,.8)   # a bateria afunda junto com a bola
 az=lufs(le(f'm/{Z}.mp3',.045,4.2),-22);e_=np.sqrt(uf((az**2).mean(0),SR//2)+1e-9);az=az*np.clip(np.median(e_[:SR*2])/e_,.8,2.2)     # segura o piano por igual ate o fim
 az=fx(az,HighpassFilter(90),LowpassFilter(5200),PeakFilter(700,1.5,.7),Reverb(room_size=.88,damping=.35,wet_level=.38,dry_level=.8,width=1.));cola(mu,ramp(az,120,.3*SR),132*Fq)
