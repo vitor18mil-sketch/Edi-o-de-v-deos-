@@ -43,7 +43,7 @@ def disco(loc,r,m,n=160):
 def emite(n,cor,f):
     t=bpy.data.materials.new(n);t.use_nodes=True;q=t.node_tree;q.nodes.clear();e=q.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(*cor,1);e.inputs[1].default_value=f;o=q.nodes.new('ShaderNodeOutputMaterial');q.links.new(e.outputs[0],o.inputs[0]);return t
 def globo(p,ra,c,f):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=48,radius=ra,location=p);o=bpy.context.object;[setattr(q,'use_smooth',True) for q in o.data.polygons];m=emite('g',c,f);t=m.node_tree;e=[n for n in t.nodes if n.type=='EMISSION'][0];w=t.nodes.new('ShaderNodeLayerWeight');w.inputs[0].default_value=.35;x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';x.inputs[6].default_value=(*[min(1,q+.05) for q in c],1);x.inputs[7].default_value=(*c,1);t.links.new(w.outputs[1],x.inputs[0]);t.links.new(x.outputs[2],e.inputs[0]);o.data.materials.append(m);return o
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=128,ring_count=64,radius=ra,location=p);o=bpy.context.object;[setattr(q,'use_smooth',True) for q in o.data.polygons];m=mat('g',(.01,.05,.4),.18);t=m.node_tree;b=t.nodes['Principled BSDF'];w=t.nodes.new('ShaderNodeLayerWeight');w.inputs[0].default_value=.5;x=t.nodes.new('ShaderNodeValToRGB');e=x.color_ramp.elements;e[0].color=(.10,.36,1,1);e[1].color=(0,.03,.45,1);n=e.new(.35);n.color=(.03,.20,1,1);t.links.new(w.outputs[1],x.inputs[0]);t.links.new(x.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=1.15*f;b.inputs['Coat Weight'].default_value=.6;o.data.materials.append(m);return o
 def mundo(cor,f):
     w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'].inputs;b[0].default_value=(*cor,1);b[1].default_value=f
 def camera(loc,alvo,mm,sh=0):
@@ -52,14 +52,23 @@ def camera(loc,alvo,mm,sh=0):
 def fino(m,esc_,f,d=.004):
     t=m.node_tree;n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=esc_;n.inputs['Detail'].default_value=6;c=t.nodes.new('ShaderNodeTexCoord');t.links.new(c.outputs['Object'],n.inputs[0]);b=t.nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=f;b.inputs['Distance'].default_value=d;t.links.new(n.outputs[0],b.inputs['Height']);t.links.new(b.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
 if T=='poltrona':
-    A,B,C3=lin('#dba67e'),lin('#7c3022'),(0,.20,.78);m=mat('p',A,.85);fino(m,60,.15);ciclo(m,1.9,.5);mundo((1,.90,.82),.95-.10*K)
+    A,B,C3=lin('#dba67e'),lin('#7c3022'),(0,.085,.62);m=mat('p',A,.85);fino(m,60,.15);ciclo(m,1.9,.5);mundo((1,.90,.82),.95-.10*K)
     E,ms,_=carrega('mid_century_lounge_chair',alt=1.25,rz=-28,pos=(0,0,0))
+    for o in ms:                                        # so as almofadas (pecas soltas 2011 e 3387) recebem a cor nova
+        me=o.data;k={};rep=[k.setdefault(tuple(round(c,5) for c in v.co),i) for i,v in enumerate(me.vertices)];p=rep[:]
+        def ra(i):
+            while p[i]!=i:p[i]=p[p[i]];i=p[i]
+            return i
+        for e in me.edges:
+            a,b=ra(rep[e.vertices[0]]),ra(rep[e.vertices[1]]);p[a]=b
+        al={ra(rep[2011]),ra(rep[3387])};at=me.attributes.new('couro','FLOAT','POINT')
+        for i in range(len(me.vertices)):at.data[i].value=float(ra(rep[i]) in al)
     def f(t,b):
-        h=t.nodes.new('ShaderNodeSeparateColor');h.mode='HSV';src=b.inputs['Base Color'].links[0].from_socket;t.links.new(src,h.inputs[0]);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.62;r.inputs[2].default_value=.74;t.links.new(h.outputs[1],r.inputs[0])
+        h=t.nodes.new('ShaderNodeSeparateColor');h.mode='HSV';src=b.inputs['Base Color'].links[0].from_socket;t.links.new(src,h.inputs[0]);r=t.nodes.new('ShaderNodeMapRange');r.inputs[1].default_value=.62;r.inputs[2].default_value=.74;q_=t.nodes.new('ShaderNodeAttribute');q_.attribute_name='couro';t.links.new(q_.outputs['Fac'],r.inputs[0]);r.inputs[1].default_value=1;r.inputs[2].default_value=0
         g=cinza(t,b);out_=[]
-        for c,a,k in((mix(B,C3,K),.55,5.5),(B,.35,3.2)):
+        for c,a,k in((mix(B,C3,K),.45,4.4),(B,.35,3.2)):
             q=t.nodes.new('ShaderNodeMath');q.operation='MULTIPLY_ADD';t.links.new(g,q.inputs[0]);q.inputs[1].default_value=k;q.inputs[2].default_value=a;v=t.nodes.new('ShaderNodeVectorMath');v.operation='SCALE';v.inputs[0].default_value=c;t.links.new(q.outputs[0],v.inputs['Scale']);out_.append(v.outputs[0])
-        x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';t.links.new(r.outputs[0],x.inputs[0]);t.links.new(out_[0],x.inputs[6]);t.links.new(out_[1],x.inputs[7]);t.links.new(x.outputs[2],b.inputs['Base Color']);b.inputs['Specular IOR Level'].default_value=.5-.32*K
+        x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';t.links.new(r.outputs[0],x.inputs[0]);t.links.new(out_[0],x.inputs[6]);t.links.new(out_[1],x.inputs[7]);t.links.new(x.outputs[2],b.inputs['Base Color']);b.inputs['Specular IOR Level'].default_value=.5-.15*K
     [recor(o,f) for o in ms]
     # sol de janela: grade de luz na parede
     L=spot((-4.6,-4.2,4.3),(.15,1.5,1.05),2600-200*K,(1,.90,.78),17,.05,.03)
