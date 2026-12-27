@@ -3,12 +3,12 @@ import sys,subprocess,os,cv2,numpy as np
 from junta import *
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 d,o=sys.argv[1:3];st=int(sys.argv[3]) if len(sys.argv)>3 else 1
-W,H=1080,1920
+W,H=1080,1920;ATE=int(sys.argv[4]) if len(sys.argv)>4 else FIM+48   # 4o argumento: para antes (rascunho)
 def aviso(w,h):
     k=w/1080;fo=ImageFont.truetype('fo/inter-tight-500-normal.ttf',int(26*k));tx='projeto demonstrativo  •  produto fictício';A=Image.new('L',(w,h),0);g=ImageDraw.Draw(A);x=g.textlength(tx,font=fo);g.text(((w-x)/2,222*k-8*k),tx,font=fo,fill=255);S=np.asarray(A.filter(ImageFilter.GaussianBlur(7*k)),'f4')/255;return np.asarray(A,'f4')/255,np.clip(S*1.3,0,.6)
 p=None;rg=np.random.default_rng(3)
 AB=48                                            # quadros da abertura (fim/A/N)
-for g_ in range(0,FIM+AB,st):
+for g_ in range(0,min(ATE,FIM+AB),st):
     f=g_-AB
     if f<0:i=cv2.imread(f'{d}/A/N/{g_:04d}.png',-1)[...,:3];i=i.astype('f4')/(65535. if i.dtype==np.uint16 else 255.)
     else:i=quadro(d,f)
