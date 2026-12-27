@@ -24,7 +24,7 @@ def obj(n,alto,rot=(0,0,0)):
     for m in {m for o in ME for m in o.data.materials if m}:
         if m.name.endswith('_Glass'):
             T_=m.node_tree;t0=T_.nodes.new('ShaderNodeBsdfTransparent');g0=T_.nodes.new('ShaderNodeBsdfGlossy');g0.inputs['Roughness'].default_value=.05;x0=T_.nodes.new('ShaderNodeMixShader');x0.inputs[0].default_value=.05;T_.links.new(t0.outputs[0],x0.inputs[1]);T_.links.new(g0.outputs[0],x0.inputs[2]);T_.links.new(x0.outputs[0],[q for q in T_.nodes if q.type=='OUTPUT_MATERIAL'][0].inputs[0])
-        else:cinza(m,.10 if n=='Drill_01' else 1.12)
+        else:cinza(m,{'Drill_01':.10,'Megaphone_01':.45}.get(n,1.12))
     return ex
 O={'alarme':obj('alarm_clock_01',1.0),'mega':obj('Megaphone_01',1.15),'panela':obj('brass_pan_01',1.45),'martelo':obj('cross_pein_hammer',1.15),'furadeira':obj('Drill_01',1.25)}
 if os.environ.get('PROVA'):
@@ -41,7 +41,7 @@ def area(loc,alvo,tam,e,cor=(1,1,1),ty=None):
     o=bpy.data.objects.new('l',d);s.collection.objects.link(o);o.location=loc;o.rotation_euler=(V(alvo)-V(loc)).to_track_quat('-Z','Y').to_euler();return o
 bpy.ops.mesh.primitive_plane_add(size=1);PA=bpy.context.object;PA.scale=(26,26,1);PA.location=(0,5.0,0);PA.rotation_euler=(math.pi/2,0,0)
 pm=mat('parede',(.5,.5,.5),.85);PA.data.materials.append(pm);T=pm.node_tree;ge=T.nodes.new('ShaderNodeNewGeometry');vs=T.nodes.new('ShaderNodeVectorMath');vs.operation='DISTANCE';vs.inputs[1].default_value=(0,5.0,-.2);T.links.new(ge.outputs['Position'],vs.inputs[0])
-ma=T.nodes.new('ShaderNodeMapRange');ma.interpolation_type='SMOOTHSTEP';T.links.new(vs.outputs['Value'],ma.inputs['Value']);ma.inputs['To Min'].default_value=1;ma.inputs['To Max'].default_value=0;mc=T.nodes.new('ShaderNodeMix');mc.data_type='RGBA';T.links.new(ma.outputs[0],mc.inputs['Factor']);mc.inputs[6].default_value=(.072,.077,.087,1);mc.inputs[7].default_value=(.78,.060,.016,1);T.links.new(mc.outputs[2],T.nodes['Principled BSDF'].inputs['Base Color'])
+ma=T.nodes.new('ShaderNodeMapRange');ma.interpolation_type='SMOOTHSTEP';T.links.new(vs.outputs['Value'],ma.inputs['Value']);ma.inputs['To Min'].default_value=1;ma.inputs['To Max'].default_value=0;mc=T.nodes.new('ShaderNodeMix');mc.data_type='RGBA';T.links.new(ma.outputs[0],mc.inputs['Factor']);mc.inputs[6].default_value=(.072,.077,.087,1);mc.inputs[7].default_value=(.60,.036,.009,1);T.links.new(mc.outputs[2],T.nodes['Principled BSDF'].inputs['Base Color'])
 n_=tex(pm,'ShaderNodeTexNoise',14,Detail=8,Roughness=.65);rel(pm,n_.outputs[0],.35,.05)
 K1=area((-3.6,-3.4,4.2),(0,-.2,.1),1.5,520);K2=area((3.9,-.2,.9),(0,-.3,-.1),.7,330,(1,.93,.84),4.);K3=area((0,2.9,4.4),(0,0,.4),2.2,300);K4=area((-3.2,1.6,-2.4),(0,-.4,-.4),1.6,190,(.86,.92,1));K6=area((-1.3,-7.6,1.6),(0,-2,.2),1.6,75);K5=area((0,2.2,-.5),(0,5.,-.1),1.2,170)
 w=bpy.data.worlds.new('w');s.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.6,.62,.68,1);w.node_tree.nodes['Background'].inputs[1].default_value=.10
@@ -71,7 +71,7 @@ KY={
 'panela':[(16,(-2.8,-4.2,-2.2),(60,0,-60)),(25,(-.55,-2.6,-1.05),(82,0,20)),(29,(-.70,-2.2,-1.22),(98,8,34)),(38,(-1.0,-.6,-1.75),(84,-6,46)),(47,(-.98,-.8,-1.7),(90,4,60)),(60,(-.92,-1.9,-1.35),(110,16,80))],
 'martelo':[(17,(1.4,-4.6,.6),(0,-150,0)),(23,(.35,-2.8,-.35),(0,-95,0)),(26,(-.02,-2.65,-.92),(0,-28,0)),(31,(.25,-2.2,-.55),(0,-70,20)),(40,(.15,-.5,-2.15),(0,-60,50)),(60,(.10,-1.7,-1.75),(20,-20,90))],
 'furadeira':[(27,(2.4,-4.4,2.6),(-30,30,-60)),(35,(.62,-2.7,.98),(0,-8,-10)),(40,(.80,-1.8,1.25),(0,7,-14)),(48,(1.02,-.5,1.72),(4,-5,-16)),(60,(.95,-1.7,1.42),(12,10,-34))]}
-FI={'alarme':((-1.12,-.9,.52),(6,10,22)),'furadeira':((1.17,-.5,.24),(0,-18,8)),'panela':((-.92,-1.7,-1.62),(74,-16,20)),'mega':((1.02,-1.2,-1.72),(8,-12,34)),'martelo':((.16,-2.1,-1.72),(0,-58,14))}
+FI={'alarme':((-1.14,-.9,.40),(6,10,22)),'furadeira':((1.42,.15,.46),(0,36,-6)),'panela':((-.92,-1.7,-1.62),(74,-16,20)),'mega':((1.02,-1.2,-1.72),(8,-12,34)),'martelo':((.16,-2.1,-1.72),(0,-58,14))}
 # batidas da musica: quem toca onde (quadro relativo a T1, 12 por tempo)
 TOCA={'martelo':(0,24,30,48),'panela':(12,36),'alarme':(6,18,30,42,54),'mega':(24,48),'furadeira':(33,36,39,57)}
 def cam_t(f):                                      # tempo do mundo: congela depois que o fone entra
@@ -101,12 +101,16 @@ def monta(f):
     C.location=V((0,yc,0))+tr*.5;C.rotation_euler=((V((0,2,0))+tr)-C.location).to_track_quat('-Z','Y').to_euler();C.rotation_euler.rotate_axis('Z',math.radians(1.6*math.sin(f*.09)) if f<T1 else 0)
     # fone
     if f<T1:
-        a=herm([(40,(0,1.6,5.2),(-30,0,40)),(47,(0,-.4,1.3),(-12,0,10)),(53,(0,-3.0,.42),(-4,0,-2)),(60,(0,-6.35,.50),(0,0,0))],f) if f<T0 else (V((0,yc+.15,.50)),V((0,0,0)));p,r=a
+        a=herm([(40,(0,1.6,5.2),(-30,0,40)),(47,(0,-.4,1.3),(-12,0,10)),(52,(0,-2.7,.44),(-4,0,-2)),(56,(0,-4.35,.50),(0,0,0)),(60,(0,-4.55,.50),(0,0,0))],f) if f<T0 else (V((0,mx(-4.55,yc+.9,ei(L(f,T0+1,T0+4))),.50)),V((0,0,0)));p,r=a
     else:
         k=eo(L(g,0,9));k+=.05*math.sin(math.pi*L(g,6,16));bt=sum(puls(g-b,3.5) for b in(0,24,48));p=V((0,mx(-6.0,-.55,k),mx(.50,-.30,k)-.03*bt));r=V((4,0,mx(0,-42,back(L(g,1,15)))+24*ease(L(g,8,66))))
     F.location=p;F.rotation_euler=[math.radians(x) for x in r];F.scale=(1,)*3 if f<T1 else (1.04+.05*bt,)*3
     ab=(9*math.exp(-abs(f-55)/5.) if f<T1 else 7*math.exp(-g/4.)*math.cos(g*.9))
-    for (gr,_),sg in zip(LD,(1,-1)):gr.rotation_euler=(0,math.radians(sg*(7+0)),math.radians(sg*-6));gr.location=(sg*(.735+.012*ab),0,-.52)
+    if f<T1:
+        ap=mx(0,.045,ease(L(f,48,55)));ap=mx(ap,-.14,ei(L(f,56,60))) if f<=T0 else -.14+.035*math.sin((f-T0)*1.5)*math.exp(-(f-T0)/2.)
+        gx=.735+ap
+    else:gx=.735+.012*ab
+    for (gr,_),sg in zip(LD,(1,-1)):gr.rotation_euler=(0,math.radians(sg*(7+0)),math.radians(sg*-6));gr.location=(sg*gx,0,-.52)
     # objetos
     for i,(n,o) in enumerate(O.items()):
         if not m:
@@ -122,16 +126,16 @@ def monta(f):
     # letras
     for gi,W in enumerate((W1,W2)):
         for i,(e,b,q) in enumerate(W):
-            if gi==0:k=back(L(f,-3+i*.6,4+i*.6),2.);v=f>=-2+i*.6 and not m
-            else:k=back(L(f,13+i*.45,18+i*.45),2.6);v=f>=13+i*.45 and not m
+            if gi==0:k=back(L(f,-3+i*.6,4+i*.6),2.);v=f>=-2+i*.6 and f<T1+4
+            else:k=back(L(f,13+i*.45,18+i*.45),2.6);v=f>=13+i*.45 and f<T1+4
             p=b.copy();r=V((90,0,0))
             for h in GOL:
                 if f>=h and f<48:z=math.exp(-(f-h)/2.8);p+=V((.018*z*math.sin(h+i*2.1+f),0,.09*z*math.cos(h*3+i*1.7)));r+=V((0,0,14*z*math.sin(h+i*2.7)))
             tt=t-49-abs(b.x)*1.2
-            if tt>0:ve,sp=VO[id(e)];sz=1 if (i+gi)%2 else -1;dr=V((b.x*.55+ve.x*.3,ve.y*.55,sz*(1.05+.5*abs(ve.z)))).normalized();dd=2.6*(1-math.exp(-tt/9.));p+=V((dr.x*dd*.75,dr.y*dd,dr.z*dd));r+=sp*tt*5
+            if tt>0:ve,sp=VO[id(e)];sz=1 if (i+gi)%2 else -1;dr=V((b.x*.55+ve.x*.3,ve.y*.55,sz*(1.05+.5*abs(ve.z)))).normalized();dd=2.6*(1-math.exp(-tt/9.));dd+=.9*max(0,f-T1+1);p+=V((dr.x*dd*.75,dr.y*dd,dr.z*dd));r+=sp*tt*5
             e.location=p;e.rotation_euler=[math.radians(x) for x in r];e.scale=(max(.001,k),)*3;q.hide_render=not v;q.keyframe_insert('hide_render',frame=f)
     for i,(e,b,q) in enumerate(W5):
-        a=50+i*.7;k=back(L(f,a,a+6),2.);v=f>=a and f<T1;e.location=b+V((0,-.012*max(0,f-56),0));e.rotation_euler=(math.radians(90-(1-min(1,k))*60),0,0);e.scale=(max(.001,k),)*3;q.hide_render=not v;q.keyframe_insert('hide_render',frame=f)
+        a=50+i*.7;k=back(L(f,a,a+6),2.);g_=max(0,f-T1+1);v=f>=a and f<T1+5;e.location=b+V((b.x*.55*g_+(.12*g_ if i%2 else -.12*g_),-.55*g_-.012*max(0,min(f,T1)-56),(.45 if i%2 else -.45)*g_));e.rotation_euler=(math.radians(90-(1-min(1,k))*60),0,0);e.scale=(max(.001,k),)*3;q.hide_render=not v;q.keyframe_insert('hide_render',frame=f)
     for gi,W in enumerate((W3,W4)):
         for i,(e,b,q) in enumerate(W):
             a=(1 if gi==0 else 11)+i*.8;k=L(g,a,a+8);kk=back(k,1.5);bt=sum(math.exp(-(g-x-i*.35)/3.)*(g>=x+i*.35) for x in(24,36,48));e.location=b+V((0,-(1-kk)*3.,(1-kk)*1.4+.05*bt));e.rotation_euler=(math.radians(90-(1-kk)*110),0,math.radians((1-kk)*30*(-1)**i));e.scale=(max(.001,min(1,k*2.5)),)*3;q.hide_render=not(m and k>0);q.keyframe_insert('hide_render',frame=f)

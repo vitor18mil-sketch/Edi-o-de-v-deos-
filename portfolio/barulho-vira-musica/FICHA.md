@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (26/12/2026): ok na ideia ("pode continuar com a ideia"). Fase: teste de 6 s, em render.**
+**Situação (26/12/2026): ok na ideia ("pode continuar com a ideia"). Fase: teste de 6 s entregue em 27/12/2026, aguardando ok. Vídeo inteiro só depois do ok.**
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)
@@ -43,3 +43,9 @@ Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produt
 - 24 quadros por segundo, 120 batidas por minuto: uma batida a cada 12 quadros. Fone fecha no quadro 60; música e cor entram juntas no 84.
 - "Coloca." fica dentro do vão do fone quando ele passa. As letras de "barulho." se soltam para as bordas e param no ar.
 - Som: volume final perto de -16, limitador abaixo de 1 dB, sem distorção. Os barulhos reais ficam por cima da música do ElevenLabs.
+
+## Para o vídeo inteiro (apontado pelo inspetor no teste, nota 8,0 na primeira versão)
+- Base da música contínua entre as batidas: no teste ela some por instantes perto de 4,9 e 5,1 s.
+- Na parte do produto, tirar objetos de perto do fone: os cinco competem com ele.
+- Apagar o "CE" do megafone.
+- Preencher o centro vazio logo no começo (0,3 a 0,45 s).

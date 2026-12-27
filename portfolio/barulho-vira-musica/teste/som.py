@@ -16,18 +16,20 @@ def poe(D,y,q,g,p=0,desl=0):
 R=np.zeros((2,N),'f4')                                   # mundo barulhento
 mega=Pedalboard([HighpassFilter(500),LowpassFilter(3600),PeakFilter(1700,5,1.),Reverb(room_size=.35,wet_level=.18,dry_level=.9)])
 poe(R,env(S['alarme'],.002,2.9,.3),0,.70,-.35)
-poe(R,mega(env(S['hey'],.002,.53,.15),SR),13,.40,.4);poe(R,mega(env(S['hey'],.002,.53,.15),SR),43,.30,.4)
+poe(R,mega(env(S['hey'],.002,.53,.15),SR),12,.40,.4);poe(R,mega(env(S['hey'],.002,.53,.15),SR),43,.30,.4)
 poe(R,env(S['panela'],0,1.1,.7),26,.40,-.3);poe(R,env(S['panela'],0,.8,.6),45,.28,-.3)
 poe(R,env(S['fur'],.01,.95,.12),34,.42,.45)
-poe(R,env(S['mart'],0,.3,.1),49,.34,0)
+poe(R,env(S['mart'],0,.3,.1),49,.95,0)
 poe(R,env(S['vento'],.01,.85,.2),47,.75,0,.0)
 # o fone entra: o mundo abafa
 ab_=Pedalboard([LowpassFilter(420),LowpassFilter(420),Reverb(room_size=.6,wet_level=.4,dry_level=.8)])(np.pad(R,((0,0),(0,0))),SR)
-f=np.arange(N)/2000;k=np.clip((f-(T0-3))/3.5,0,1);k=k*k*(3-2*k);queda=np.interp(f,[0,T0,T0+3,T1-6,T1],[1,1,.8,.35,0])
+f=np.arange(N)/2000;k=np.clip((f-(T0-4.5))/3.5,0,1);k=k*k*(3-2*k);queda=np.interp(f,[0,T0,T0+3,T1-6,T1],[1,1,.8,.35,0])
 # depois de 60 continua o alarme ao longe, abafado
 poe(R0:=np.zeros((2,N),'f4'),env(S['alarme'][:,int(2.6*SR):],.05,1.3,.5),T0-4,1.0,-.2)
 R0=Pedalboard([LowpassFilter(420),LowpassFilter(420),Reverb(room_size=.6,wet_level=.4,dry_level=.8)])(R0,SR)
 x=R*(1-k)*(f<T1)+(ab_*1.5*k+R0*k)*queda
+fe=ab('s/fecha_2.mp3',.24,.62);poe(x,env(fe/abs(fe).max(),.002,.38,.2),T0,1.9,0,.018)
+ar=Pedalboard([HighpassFilter(250),LowpassFilter(1500),Reverb(room_size=.8,wet_level=.7,dry_level=.4)])(env(S['alarme'][:,int(2.6*SR):],.12,1.05,.25),SR);poe(x,ar,T0+1,.22,0)
 rv=env(S['panela'],0,1.0,.2)[:,::-1].copy();rv=Pedalboard([HighpassFilter(300),LowpassFilter(5000),Reverb(room_size=.7,wet_level=.4,dry_level=.6)])(rv,SR);rv[:,-1200:]*=np.linspace(1,0,1200);poe(x,rv,T1-rv.shape[1]/2000,.22,0)
 # musica: comeca no tempo 84, e os barulhos viram a bateria dela
 mu=ab(sys.argv[1]);on=float(sys.argv[2]);mu=mu[:,int(on*SR):];g=.95;m=np.zeros((2,N),'f4');n=min(N-F(T1),mu.shape[1]);m[:,F(T1):F(T1)+n]=mu[:,:n]/abs(mu).max()*g;m[:,F(T1):F(T1)+96]*=np.linspace(0,1,96)
@@ -53,3 +55,6 @@ def bd(z):
     S=abs(np.fft.rfft(z.mean(0)*np.hanning(z.shape[1])))**2;fq=np.fft.rfftfreq(z.shape[1],1/SR);v=np.array([10*np.log10(S[(fq>=a)&(fq<b)].sum()+1e-9) for a,b in((40,75),(75,150),(150,400),(400,1000),(1000,2500),(2500,6000),(6000,14000))]);return v-v[1:4].mean()
 print('faixas mix-musica',(bd(y)-bd(mm)).round(1))
 print('nivel por 0,25 s',[round(20*np.log10(np.sqrt((x[:,i:i+12000]**2).mean())+1e-6)) for i in range(0,N,12000)])
+
+from scipy.signal import butter,sosfilt
+h=sosfilt(butter(4,300,'high',fs=SR,output='sos'),x.mean(0));print('celular(>300Hz) por quadro 44-86',[round(20*np.log10(np.sqrt((h[F(k):F(k+1)]**2).mean())+1e-6)) for k in range(44,87)]);print('mega',[round(20*np.log10(np.sqrt((h[F(k):F(k+1)]**2).mean())+1e-6)) for k in range(10,18)])
