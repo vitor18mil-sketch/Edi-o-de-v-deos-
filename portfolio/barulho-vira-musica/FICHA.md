@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Fase: prova de imagem do visual novo, render só depois do ok.**
+**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Prova de imagem e remix APROVADOS em 27/12/2026 ("o remix está muito bom", "pode produzir completo"), com o pedido de limpar as partes "sujas" do remix. Fase: render completo em andamento.**
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)
@@ -72,7 +72,7 @@ A paleta "pôr do sol" (vermelhão, coral, violeta chapados) foi descartada junt
 | 324 a 420 | 13,5 a 17,5 s | fone se desmonta **peça por peça**, uma por batida | Eletrônica. | eletrônica crescendo |
 | 420 a 468 | 17,5 a 19,5 s | peças voltam em sequência, cada uma encaixa num golpe | nenhuma | cada encaixe traz um estilo |
 | 468 a 564 | 19,5 a 23,5 s | fone inteiro, as quatro cores na parede, tudo batendo junto | Remix. | os quatro estilos juntos |
-| 564 a 660 | 23,5 a 27,5 s | mesma cena, luz baixa no violeta, logo acende atrás | Esse fone não existe. O comercial, sim. + assinatura | final do remix |
+| 564 a 676 | 23,5 a 28,2 s | mesma cena, luz baixa no violeta, logo acende atrás | Esse fone não existe. O comercial, sim. + assinatura | final do remix |
 
 **Regras do som:** mesmo tom e mesma velocidade nos quatro estilos; a música nunca para, só troca de lado; nada 100% de um lado só (resto baixo no outro, para quem ouve com um fone ou no alto-falante do celular).
 **Fica de fora:** instrumentos flutuando em toda cena, barras de equalizador, neon, glitch, narração, nome de marca inventado ("Remix." ocupa esse lugar).
@@ -98,4 +98,10 @@ Pedido dele: profissional e elegante; coisas mudando conforme as músicas, letra
 **Começo do vídeo (barulho):** refazer no mesmo padrão: preto, objetos escuros com contorno de luz, letra plana.
 **Sai:** paredes chapadas, ondas em relevo, anéis coloridos, letra em 3D, objetos coloridos.
 
-**Prova enviada em 27/12/2026** (6 imagens e rascunho do remix de 27,5 s), aguardando ok. A corrigir no vídeo: no remix, a barra de luz não pode cruzar o "x"; em toda cena falta pôr o aviso "projeto demonstrativo • produto fictício".
+**Prova enviada em 27/12/2026** (6 imagens e rascunho do remix de 27,5 s), **aprovada** no mesmo dia. A corrigir no vídeo: no remix, a barra de luz não pode cruzar o "x"; em toda cena falta pôr o aviso "projeto demonstrativo • produto fictício".
+
+## Produção (27/12/2026)
+- **Remix limpo** (`completo/remix2.py`): a sujeira não era afinação, era excesso (três baterias e dois graves juntos, alarme desafinado por cima). Regra: uma bateria, um grave e um instrumento principal por vez; os outros respondem nos espaços.
+- **Rascunho em movimento antes do render cheio**: corrigiu faixas finas demais (fiapos), letra do Remix perto da borda e final curto (a assinatura ganhou tempo; o vídeo foi para 28,2 s).
+- **Entrou como detalhe do ambiente:** sombras dos objetos do barulho dentro do círculo âmbar, uma por batida (é o barulho virando bateria); no diálogo entre rock e samba, a divisão da tela pende para quem toca.
+- **Arquivos:** `roteiro.py` (tempos e faixas), `intro.py` (barulho), `filme.py` (os quatro ambientes e o final), `junta.py` e `fecha2.py` (montagem), `cheio.sh` (render completo, retomável).
