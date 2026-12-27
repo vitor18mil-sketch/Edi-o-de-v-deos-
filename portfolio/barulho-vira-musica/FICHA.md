@@ -105,3 +105,7 @@ Pedido dele: profissional e elegante; coisas mudando conforme as músicas, letra
 - **Rascunho em movimento antes do render cheio**: corrigiu faixas finas demais (fiapos), letra do Remix perto da borda e final curto (a assinatura ganhou tempo; o vídeo foi para 28,2 s).
 - **Entrou como detalhe do ambiente:** sombras dos objetos do barulho dentro do círculo âmbar, uma por batida (é o barulho virando bateria); no diálogo entre rock e samba, a divisão da tela pende para quem toca.
 - **Arquivos:** `roteiro.py` (tempos e faixas), `intro.py` (barulho), `filme.py` (os quatro ambientes e o final), `junta.py` e `fecha2.py` (montagem), `cheio.sh` (render completo, retomável).
+
+## Gancho novo (27/12/2026, ele respondeu "Sim")
+"O mundo é barulho" era fraco sem som e não deixava pergunta. Entra uma **abertura de 2 s** antes do despertador: fone nítido e "Esse fone não existe.", completo em cerca de 0,6 s; a resposta "O comercial, sim." só vem no fim. O fone gira um passo a cada tique de relógio (4 tiques, gravação CC0, Freesound 417593) e o **disco dele vira o mostrador do despertador**. O vídeo vai para 30,2 s; nada do que já foi renderizado muda. Arquivos: `abertura.py`, `som_abre.py`.
+**Lição para os próximos:** o gancho tem que funcionar no mudo e deixar uma pergunta que só se responde no final.
