@@ -97,3 +97,5 @@ Pedido dele: profissional e elegante; coisas mudando conforme as músicas, letra
 **Quatro fontes de propósito:** cada uma é a voz de um estilo e o remix depende disso. Fora do remix, uma por cena.
 **Começo do vídeo (barulho):** refazer no mesmo padrão: preto, objetos escuros com contorno de luz, letra plana.
 **Sai:** paredes chapadas, ondas em relevo, anéis coloridos, letra em 3D, objetos coloridos.
+
+**Prova enviada em 27/12/2026** (6 imagens e rascunho do remix de 27,5 s), aguardando ok. A corrigir no vídeo: no remix, a barra de luz não pode cruzar o "x"; em toda cena falta pôr o aviso "projeto demonstrativo • produto fictício".

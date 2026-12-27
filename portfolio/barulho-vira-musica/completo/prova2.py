@@ -59,7 +59,7 @@ else:
     if ENV=='H':                                     # circulo de luz quente na parede
         L1=spot((0,-9.,.05),(0,YF,-.35),30000,(1,.50,.20),14.6,.02,.01);so_fundo(L1,[PA]);L2=spot((0,-6.,.05),(0,YF,-.35),900,(1,.55,.28),50,1.,.5);so_fundo(L2,[PA])
     else:
-        L1=spot((0,-3.,5.4),(0,YF,.0),4200,(.42,.20,1.),62,1.,.4);so_fundo(L1,[PA])
+        L1=spot((0,-3.,5.4),(0,YF,.0),1500,(.62,.20,1.),62,1.,.4);so_fundo(L1,[PA])
 NA_=0
 exec(compile(SRC[K1_:K2_].replace("q['Emission Strength'].default_value=.62","q['Emission Strength'].default_value=1.5").replace("if DI!='B'","if ENV!='S'"),'p2','exec'))
 if True:
