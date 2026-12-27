@@ -1,6 +1,6 @@
 # Toda cor tem um jeito de se mexer
 Ideia do Vitor (27/12/2026): "combinação de cores todo mundo mostra; e o estilo de animação, o objeto, a cena, a letra que combina com aquela cor?". Quer algo intuitivo, novo e gostoso de assistir.
-**Fase: proposta enviada, aguardando ele escolher. Nada produzido.**
+**Fase: em 27/12/2026 ele disse "Sim" ao teste de uns 8 s (gancho, vermelho e azul). Só o teste está aprovado: o vídeo completo espera o ok dele.**
 
 ## Conceito proposto
 Uma bola só, sempre a mesma. Muda a cor e muda tudo: o movimento, a letra, o som e o lugar. Primeiro ela aparece no jeito **errado** (quem assiste sente que tem algo estranho), depois no jeito certo.
@@ -28,3 +28,21 @@ Uma bola só, sempre a mesma. Muda a cor e muda tudo: o movimento, a letra, o so
 
 ## De fora
 Combinação de cores, código de cor, texto de aula, pessoa apontando, mais de uma bola, "a ciência diz".
+
+## Ficha do teste (9 s, 24 quadros/s, 120 batidas por minuto)
+- **Estilo:** cinema (um objeto, luz, uma ação contínua). **Técnica principal:** a mesma bola muda de jeito quando muda de cor. **Apoio:** letra que se mexe igual à bola; música que muda de clima na batida.
+- **Uma ação só, sem corte seco:** a bola flutua, cai, dispara, freia na beirada, tomba, cai no mar e a água a tinge de azul.
+
+| Tempo | Imagem | Letra | Som |
+|---|---|---|---|
+| 0 a 2 s | bola vermelha boiando sobre a pista | "Tem algo errado aqui." redonda (Fredoka), boiando | caixinha lenta |
+| 2 a 2,5 s | cai e amassa; as letras caem junto | troca | bola real, entra a bateria |
+| 2,5 a 4,5 s | dispara, freia com borracha voando | "Vermelho não flutua." pesada e inclinada (Barlow Condensed), escapa pela lateral na freada | bateria e baixo, vento, derrapada |
+| 4,5 a 5,5 s | para na beirada, tomba e cai | sem letra | bateria |
+| 5,5 a 9 s | mergulha, o azul sobe pela bola, ela boia | "Azul não tem pressa." fina e espaçada (Urbanist), uma letra por vez | bateria afunda, piano e fundo grave |
+
+- **Fontes:** aqui são três, de propósito: a letra de cada cor é a ideia do vídeo.
+- **Som:** música do ElevenLabs em lá menor (uma parte por clima); efeitos reais do Freesound, todos CC0: 630483 (bola), 877978 (vento), 185346 (derrapada), 243519 (mergulho), 539820 (bolhas).
+- **De fora do teste:** logo e assinatura (só no completo), narração, outras cores, cidade, preço.
+- **Aprendido na prévia:** misturar vermelho e azul passa por rosa e confunde; o azul sobe pela bola com borda definida. Câmera longe na corrida deixa a bola pequena e tira a velocidade.
+- Código em `teste/` (sem música, sem vídeo).
