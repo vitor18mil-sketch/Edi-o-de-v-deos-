@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (26/12/2026): ok na ideia ("pode continuar com a ideia"). Fase: teste de 6 s entregue em 27/12/2026, aguardando ok. Vídeo inteiro só depois do ok.**
+**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Fase: prova de imagem do visual novo, render só depois do ok.**
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)
@@ -49,3 +49,51 @@ Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produt
 - Na parte do produto, tirar objetos de perto do fone: os cinco competem com ele.
 - Apagar o "CE" do megafone.
 - Preencher o centro vazio logo no começo (0,3 a 0,45 s).
+
+# Versão completa (pedido de 27/12/2026)
+Ele pediu: fone desmontando peça por peça, som saindo de cada lado em momentos diferentes, paleta específica com cores que combinam, estilos musicais diferentes que viram um remix.
+
+**Estilo continua um só: produto em ação.** Cada pedido entra como coisa que o fone faz, não como efeito solto.
+- **Principal:** tomada contínua com o fone de âncora.
+- **Apoio 1:** cada som tem um objeto, um lado e uma cor (barulho, estilo musical, lado do fone).
+- **Apoio 2:** fone desmontado no ar; cada peça sai numa batida e, ao voltar, traz um estilo. É a montagem que cria o remix.
+
+## Paleta
+A paleta "pôr do sol" (vermelhão, coral, violeta chapados) foi descartada junto com o visual do teste. Ver "Visual novo".
+
+## Tempo (24 quadros por segundo, 120 batidas por minuto, compasso de 48 quadros)
+| Quadros | Tempo | Vê | Letra | Som |
+|---|---|---|---|---|
+| 0 a 84 | 0 a 3,5 s | barulho e fone fechando (igual ao teste) | O mundo é barulho. / Coloca. | barulhos, clique |
+| 84 a 180 | 3,5 a 7,5 s | cor chega, objetos batem no ritmo | Agora é música. | hip-hop, dos dois lados |
+| 180 a 228 | 7,5 a 9,5 s | câmera vai ao alto-falante **esquerdo**, ele pulsa e a onda sai dele | Rock. | rock, só à esquerda |
+| 228 a 276 | 9,5 a 11,5 s | passa por dentro do arco até o **direito** | Samba. | samba, só à direita |
+| 276 a 324 | 11,5 a 13,5 s | um lado responde ao outro, a cada batida | nenhuma | rock à esquerda, samba à direita, alternando |
+| 324 a 420 | 13,5 a 17,5 s | fone se desmonta **peça por peça**, uma por batida | Eletrônica. | eletrônica crescendo |
+| 420 a 468 | 17,5 a 19,5 s | peças voltam em sequência, cada uma encaixa num golpe | nenhuma | cada encaixe traz um estilo |
+| 468 a 564 | 19,5 a 23,5 s | fone inteiro, as quatro cores na parede, tudo batendo junto | Remix. | os quatro estilos juntos |
+| 564 a 660 | 23,5 a 27,5 s | mesma cena, luz baixa no violeta, logo acende atrás | Esse fone não existe. O comercial, sim. + assinatura | final do remix |
+
+**Regras do som:** mesmo tom e mesma velocidade nos quatro estilos; a música nunca para, só troca de lado; nada 100% de um lado só (resto baixo no outro, para quem ouve com um fone ou no alto-falante do celular).
+**Fica de fora:** instrumentos flutuando em toda cena, barras de equalizador, neon, glitch, narração, nome de marca inventado ("Remix." ocupa esse lugar).
+
+# Visual novo (27/12/2026)
+Pedido dele: profissional e elegante; coisas mudando conforme as músicas, letras remixando, ambiente mudando.
+
+**O que estava amador:** letra gorda em 3D branco, parede laranja chapada, muitas cores fortes juntas, fone com cara de plástico, lente aberta que deforma.
+**Regra nova:** fone igual, metal champanhe igual, câmera igual. Só mudam o lugar, o acabamento do fone e a letra, e mudam **com a música**. Um tom por ambiente, luz de estúdio, letra fina e plana.
+
+| Música | Lugar | Fone | Letra |
+|---|---|---|---|
+| Hip-hop | estúdio preto, círculo de luz âmbar | grafite | Inter Tight 500 |
+| Rock (esquerda) | cortina de veludo vinho, luz de palco | couro bordô | Instrument Serif itálica |
+| Samba (direita) | parede cor de areia, sol e sombra de folhas | osso e caramelo | Bodoni Moda |
+| Eletrônica | preto, barras de luz violeta | cromado | Hanken Grotesk 300, espaçada |
+| Remix | a tela em faixas, um ambiente em cada; as faixas trocam de lugar na batida | cada parte do fone num acabamento | cada letra na fonte da sua faixa, trocando na batida |
+| Final | preto com um fundo roxo discreto | grafite | Instrument Serif; assinatura com a logo |
+
+**Paleta:** preto quente `#0B0A10`, vinho `#4A0A12`, areia `#D3BDA4`, âmbar `#A9713B`, violeta da marca só como luz `#7A36FF`, champanhe `#C9A882` no metal, creme `#EDE6DA` na letra.
+**Fontes:** todas com licença SIL OFL (uso comercial livre). A regra de Montserrat ExtraBold sai **só deste vídeo**, porque ele achou a fonte amadora; a logo não muda.
+**Quatro fontes de propósito:** cada uma é a voz de um estilo e o remix depende disso. Fora do remix, uma por cena.
+**Começo do vídeo (barulho):** refazer no mesmo padrão: preto, objetos escuros com contorno de luz, letra plana.
+**Sai:** paredes chapadas, ondas em relevo, anéis coloridos, letra em 3D, objetos coloridos.
