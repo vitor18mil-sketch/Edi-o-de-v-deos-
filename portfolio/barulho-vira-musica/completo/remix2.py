@@ -18,12 +18,12 @@ def peda(y,b0,b1,off=0):
     a,b=int(b0*BAR),int(b1*BAR);z=y[:,a:b+400].copy();r=288;z[:,:r]*=np.linspace(0,1,r) if a else 1;n=min(z.shape[1],b-a+400);z=z[:,:n];z[:,-400:]*=np.linspace(1,0,400);return z
 D=np.zeros((2,N+BAR*2),'f4')
 def poe(y,b,g=1.):i=T1+int(round(b*BAR));n=min(y.shape[1],D.shape[1]-i);D[:,i:i+n]+=y[:,:n]*g
-def lado(y,p,ou=-13):
+def lado(y,p,ou=-11):
     """p=-1 esquerda, 1 direita: o lado forte leva a soma, o outro fica baixo; grave no meio"""
     lo=fx(y,LowpassFilter(130),LowpassFilter(130));hi=y-lo;m=hi.mean(0)*1.12;f=10**(ou/20);L,R=(1,f) if p<0 else (f,1);return np.stack([m*L,m*R]).astype('f4')+lo.mean(0)*.95
 H,R_,S_,E=ST['hip'],ST['rock'],ST['samba'],ST['eletro']
 # no celular o rock e o samba sumiam: menos grave neles, para o nivel subir na parte que o celular toca
-R_=dict(R_,tudo=fx(R_['tudo'],LowShelfFilter(150,-3.5,.7)));S_=dict(S_,tudo=fx(S_['tudo'],LowShelfFilter(170,-7,.7),HighShelfFilter(1800,2.,.7)))
+R_=dict(R_,tudo=fx(R_['tudo'],LowShelfFilter(150,-5.5,.7)));S_=dict(S_,tudo=fx(S_['tudo'],LowShelfFilter(170,-8,.7),HighShelfFilter(1800,2.,.7)))
 Z=lambda k,ps:sum(k[p] for p in ps if p in k)
 # 0-1 hip-hop; a virada recebe a palheta do rock vindo da esquerda
 poe(peda(H['tudo'],0,2),0);poe(lado(peda(fx(R_['guitar'],HighpassFilter(180)),1.75,2),-1),1.75,.62)
@@ -57,11 +57,15 @@ base(11,1,.5);sint(11,0,.5)
 fim=peda(E['tudo'],0,.22)+peda(H['bass'],0,.22)*.5;fim=np.pad(fim,((0,0),(0,int(1.6*SR))));fim=fx(fim,Reverb(room_size=.7,wet_level=.22,dry_level=.8));poe(fim,11.5,.62)
 mu=D[:,:N]
 # nivel percebido igual em cada trecho (sem compressor)
-c=np.ones(N);al=[(0,2),(2,3),(3,4),(4,5),(5,7),(7,8),(8,11.5)];tg=[-15.3,-16.8,-17.4,-17.2,-15.6,-15.0,-14.3];gs=[]
+c=np.ones(N);al=[(0,2),(2,3),(3,4),(4,5),(5,7),(7,8),(8,11.5)];tg=[-15.3,-16.3,-16.4,-16.5,-15.6,-15.0,-14.3];gs=[]
 for (a,b),t in zip(al,tg):
     v=M.integrated_loudness(mu[:,T1+int(a*BAR):T1+int(b*BAR)].T);gs.append(10**((t-v)/20));c[T1+int(a*BAR):]=gs[-1]
 from scipy.ndimage import uniform_filter1d as uf,maximum_filter1d as mf
-c=uf(c,960);mu=mu*c;print('ganhos dB',np.round(20*np.log10(gs),1))
+c=uf(c,960);mu=mu*c
+# cauda continua: a reverberacao do proprio remix so aparece quando a musica respira, para nunca abrir buraco
+cau=fx(np.concatenate([mu,np.zeros((2,SR))],1).astype('f4'),HighpassFilter(170),LowpassFilter(5000),Reverb(room_size=.86,damping=.45,wet_level=1.,dry_level=0.,width=1.))[:,:N]
+env=np.sqrt(uf((mu**2).mean(0),2400)+1e-12);ec=np.sqrt(uf((cau**2).mean(0),9600)+1e-12);alvo=10**(-29/20);fal=np.clip((alvo-env)/alvo,0,1);fal=uf(fal,2400);fim_=T1+int(11.5*BAR);fal[fim_:]=0;fal[:T1+2000]=0
+mu=mu+cau*np.minimum(alvo/ec,6.)*fal;print('ganhos dB',np.round(20*np.log10(gs),1))
 # barulhos reais por cima do hip-hop: mesma receita do teste
 b=ab('mix.wav');x=np.zeros((2,N),'f4');x[:,:T1]=b[:,:T1];x+=mu
 S={'alarme':ab('s/alarme_743963.mp3')[:,int(.75*SR):6*SR],'panela':ab('s/panela2_148992.mp3')[:,int(.535*SR):int(2.2*SR)],'mart':ab('s/martelo_386226.mp3')[:,:int(.4*SR)]}

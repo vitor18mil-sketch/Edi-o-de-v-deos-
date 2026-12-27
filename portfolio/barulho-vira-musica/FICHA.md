@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Prova de imagem e remix APROVADOS em 27/12/2026 ("o remix está muito bom", "pode produzir completo"), com o pedido de limpar as partes "sujas" do remix. Fase: render completo em andamento.**
+**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Prova de imagem e remix APROVADOS em 27/12/2026 ("o remix está muito bom", "pode produzir completo"), com o pedido de limpar as partes "sujas" do remix. Fase: vídeo completo de 30,2 s ENTREGUE em 27/12/2026, aguardando ok.**
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)
@@ -109,3 +109,8 @@ Pedido dele: profissional e elegante; coisas mudando conforme as músicas, letra
 ## Gancho novo (27/12/2026, ele respondeu "Sim")
 "O mundo é barulho" era fraco sem som e não deixava pergunta. Entra uma **abertura de 2 s** antes do despertador: fone nítido e "Esse fone não existe.", completo em cerca de 0,6 s; a resposta "O comercial, sim." só vem no fim. O fone gira um passo a cada tique de relógio (4 tiques, gravação CC0, Freesound 417593) e o **disco dele vira o mostrador do despertador**. O vídeo vai para 30,2 s; nada do que já foi renderizado muda. Arquivos: `abertura.py`, `som_abre.py`.
 **Lição para os próximos:** o gancho tem que funcionar no mudo e deixar uma pergunta que só se responde no final.
+
+## Entrega (27/12/2026)
+Inspetor: 8,4 antes das correções. Corrigido na montagem (`corrige.py`, `cor_final.py`, `fecha3.py`): logo oficial por cima (dentro do 3D ela saiu com riscos e cor lavada), letras do Remix inteiras (a fonte segue a faixa do centro da letra, a cor inverte sobre a areia), aviso longe da haste do fone, cortina puxada para o vinho, assinatura mais cedo, queda na música perto de 7,1 s preenchida com a cauda dela mesma, rock e samba mais fortes.
+**Ponto fraco conhecido:** o fone desmontado (15,7 a 21 s) ficou pequeno e à esquerda; aproximar e centralizar pede novo render de cerca de 3 h. O "CE" do megafone ainda aparece bem apagado. Ponto final nas palavras soltas saiu de propósito.
+**Lições:** logo sempre aplicada na montagem, nunca como textura no 3D; letra que muda por faixa vai em camada separada; conferir o rascunho em tamanho de celular antes do render longo.
