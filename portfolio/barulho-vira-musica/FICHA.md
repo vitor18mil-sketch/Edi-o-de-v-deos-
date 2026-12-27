@@ -1,6 +1,6 @@
 # Ficha: Barulho vira música (comercial de um fone que não existe)
 
-**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Prova de imagem e remix APROVADOS em 27/12/2026 ("o remix está muito bom", "pode produzir completo"), com o pedido de limpar as partes "sujas" do remix. Fase: vídeo completo de 30,2 s ENTREGUE em 27/12/2026, aguardando ok.**
+**Situação (27/12/2026): ideia e edição aprovadas ("achei criativo", "a edição tá legal"). Visual do teste REPROVADO: "amador demais essas cores ou design, o template e fonte", "não tá com cara de profissional e elegante". Vale a seção "Visual novo" no fim. Prova de imagem e remix APROVADOS em 27/12/2026 ("o remix está muito bom", "pode produzir completo"), com o pedido de limpar as partes "sujas" do remix. Fase: vídeo completo de 30,2 s APROVADO em 27/12/2026 ("Ficou absurdo").**
 Pedido dele: "Quero um vídeo produzido nesses níveis, anunciando algum 'produto'", com duas referências.
 
 ## O que as referências ensinam (só a característica)
