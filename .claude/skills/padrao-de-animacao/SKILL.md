@@ -58,7 +58,7 @@ Pedido do Vitor: "estudar o que tem neles, ler o que ensinam, usar as edições 
 - **Música primeiro.** Marcar batidas, viradas e quedas; o quadro de chegada do movimento cai na batida. Nunca cortar nem silenciar a música para dar impacto.
 - **Uma técnica principal por cena.** Usar as 12 no mesmo vídeo só se o tema for esse.
 - **Troca de cena:** tentar match cut; depois pullback ou wipe; corte seco só na batida.
-- **Identidade:** duas fontes no máximo e uma cor de destaque por vez. O roxo é o destaque da marca, em pouca área: o Vitor **não quer tudo roxo**. Filmagem fica na cor natural. O amarelo é só detalhe pequeno.
+- **Identidade:** duas fontes no máximo e um trio de cores com **um** destaque só (ver `direcao-visual`). O roxo é o destaque da marca, em pouca área: o Vitor **não quer tudo roxo**. Filmagem fica na cor natural. O amarelo é só detalhe pequeno.
 - **Filmagem real** (comida, cabelo, pessoas) segue as mesmas curvas, borrão e batida, sem recorte.
 - **Zona segura:** nada importante atrás dos botões do Reels (a própria referência erra nisso à direita).
 
@@ -72,7 +72,7 @@ Pedido do Vitor: "estudar o que tem neles, ler o que ensinam, usar as edições 
 - [ ] Chegada dos movimentos a no máximo 1 quadro da batida ou da palavra falada
 - [ ] Nenhum trecho com a tela totalmente parada, fora pausa proposital
 - [ ] Cada troca de cena tem ligação de forma, direção ou assunto
-- [ ] No máximo 2 fontes e 1 cor de destaque
+- [ ] No máximo 2 fontes e um trio de cores com 1 destaque só
 - [ ] Uma palavra em destaque por frase
 - [ ] Nenhuma cena que não casa com as outras
 - [ ] Música inteira, sem buraco, com emenda limpa no looping

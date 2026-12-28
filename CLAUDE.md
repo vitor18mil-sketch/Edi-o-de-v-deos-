@@ -17,6 +17,10 @@ Responda sempre em português (Brasil).
 ## Padrão de animação (obrigatório em tudo, pedido do Vitor em 25/12/2026)
 Antes de qualquer vídeo, ler e seguir `.claude/skills/padrao-de-animacao/SKILL.md`: curva em todo movimento, borrão, troca de cena ligada pela forma, letra e corte na batida ou na voz, uma cor de destaque, conferência final.
 
+## Direção visual e referências (obrigatório, pedido do Vitor em 28/12/2026)
+- Depois do diretor, seguir `.claude/skills/direcao-visual/SKILL.md`: 3 cores com função (fundo, apoio e **um** destaque que vira luz), layout de letra, câmera e luz.
+- **Todo vídeo ou imagem que ele mandar é analisado, e sempre se guarda alguma coisa de cada um**, mesmo repetido: lição na skill ou item "guardado" em `moldes/biblioteca-de-templates.md`.
+
 ## Diretor antes de tudo (obrigatório, pedido do Vitor em 26/12/2026)
 Antes de produzir qualquer vídeo, seguir `.claude/skills/diretor/SKILL.md`: analisar o estilo, escolher **um** estilo, dizer quais skills e técnicas entram e por quê, listar o que fica de fora e fechar cada detalhe em `portfolio/<video>/FICHA.md`. Não misturar estilos, salvo se a ideia depender disso. Mandar o resumo da ficha para ele antes do vídeo inteiro; o inspetor confere o vídeo contra a ficha.
 

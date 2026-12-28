@@ -28,13 +28,13 @@ Responder em uma linha cada:
 Um segundo estilo só entra se **a ideia depender dele** (exemplo: mostrar os 5 estilos num vídeo sobre estilos). Se tirar o segundo estilo e o vídeo continuar funcionando, ele sai.
 
 ## Passo 3: escolher as skills e técnicas
-- **Sempre:** `padrao-de-animacao` (curva, borrão, batida, conferência).
+- **Sempre:** `direcao-visual` (trio de cores, letra, câmera, luz) e `padrao-de-animacao` (curva, borrão, batida, conferência).
 - **Só se precisar:** `espiao-engenharia-reversa` (há referência ou nicho para pesquisar), `ferramentas-som/` (há efeito sonoro), `moldes/` (há técnica parecida já estudada), `video-2-estilos/boneco.js` (há personagem).
 - **Técnicas:** 1 principal e no máximo 2 de apoio no vídeo inteiro. Cada uma com o motivo ligado à frase do vídeo. "Fica bonito" não é motivo.
 - **Lista do que fica de fora e por quê.** É obrigatória: é ela que evita a mistura.
 
 ## Passo 4: travar o visual
-Um de cada, para o vídeo inteiro: paleta (e **uma** cor de destaque), tipo de luz, câmera (como ela se move), fontes (no máximo 2), jeito da letra aparecer, jeito de trocar de cena, música, efeitos sonoros (quais e onde), textura.
+Um de cada, para o vídeo inteiro: paleta de **3 cores com função** (fundo, apoio e **um** destaque; ver `direcao-visual`), layout da letra, tipo de luz, câmera (como ela se move), fontes (no máximo 2), jeito da letra aparecer, jeito de trocar de cena, música, efeitos sonoros (quais e onde), textura.
 
 ## Passo 5: cena por cena
 | Tempo | O que se vê | O que se entende | Técnica | Letra | Som | Como vira a próxima |
