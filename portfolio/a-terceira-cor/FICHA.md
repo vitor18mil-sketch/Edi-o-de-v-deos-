@@ -1,6 +1,6 @@
 # A terceira cor
 Pedido do Vitor (27/12/2026): vídeo no estilo de uma referência dele (duas cores básicas, a terceira revoluciona a imagem), bem autoexplicativo, com bastante luz e identidade própria. "Não quero que copie igualmente, as mesmas cores"; pesquisar outras combinações; templates prontos, não cena completa; não precisa ser carro.
-**Fase: teste de 10 s (portal e lago) autorizado em 28/12/2026 ("Pode fazer"). O vídeo inteiro só depois do ok dele no teste.**
+**Fase: teste de 10 s (portal e lago) autorizado em 28/12/2026 ("Pode fazer"). Entregue em 28/12/2026, aguardando ok. O vídeo inteiro só depois do ok dele no teste.**
 
 ## Direção atual (28/12/2026): lugares reais, um dentro do outro
 Pedido dele: as imagens dos cartazes estavam melhores; "como se fosse entrando em cada cidade, os cenários interligados": um lago, uma rua, um prédio, "uma arquitetura", cada um com as suas cores. Mandou uma rolagem de paletas como gosto de cor: quase todas são tiradas de **foto real**, com luz e muitos tons, nunca cor chapada.

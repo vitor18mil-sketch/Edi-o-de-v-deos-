@@ -119,7 +119,7 @@ def cena1(f,quad):
         if mv:A_=RM(A_,X,Y);K2=RM(K2,X,Y)
         cor=mix(np.broadcast_to(c_('#1d2163'),o.shape),np.broadcast_to(c_('#54204f'),o.shape),al*.35*ss(Y,330,520));cor=mix(cor,np.broadcast_to(c_('#dc1236'),o.shape),r(K2,0,1)*1.);o=mix(o,cor,A_)
         cam=np.zeros((90,W,4),'f4');fx=o.copy() if not mv else None
-        base=np.zeros((H,W,3),'f4');u=np.zeros_like(base);u2=u+1;args=(300-12,[('#ecc79b','Areia'),('#1d2163','Índigo'),('#f0263c','Carmim')],'#1d2163',f,6,96,ss(f,47,49));fichas(u,*args);fichas(u2,*args);al_=1-(u2-u)[...,0];u=np.dstack([u,al_])
+        base=np.zeros((H,W,3),'f4');u=np.zeros_like(base);u2=u+1;args=(300-12,[('#ecc79b','Areia'),('#1d2163','Índigo'),('#f0263c','Carmim')],'#1d2163',f,6,96,float(f>=47));fichas(u,*args);fichas(u2,*args);al_=1-(u2-u)[...,0];u=np.dstack([u,al_])
         if mv:u=RM(u,X,Y)
         o=o*(1-u[...,3:])+u[...,:3]
         global SLOT
@@ -131,14 +131,14 @@ def cena1(f,quad):
         U=((xt/eP+228-XP)*kP)/q;V=((yt-Y0_)/eP-YP)*kP/q;t=r(RM(PMp[lv],U,V),.22,.78);tx=RM(PTp[lv],U,V)
         yb=1726.;lw=(w-.35)*26;yr=2*yb-yt;ref=RM(PMp[2],((xt+lw*(1+(yt-yb)/160))/eP+228-XP)*kP/4,((yr-Y0_)/eP-YP)*kP/4)*ss(yt,yb-9,yb+5)*np.exp(-np.clip(yt-yb,0,None)/330)
         o=mix(o,np.broadcast_to(c_('#17184c'),o.shape),ref*np.clip(1.12-.75*w,.12,.92))
-        sg=1.6*min(s,3);borda=np.clip((t-B_(np.roll(t,int(2*min(s,3)),0),sg))*1.5,0,1)*t;cor=rampa(np.clip(.5+tx*.55,0,1),[(0,'#0f1140'),(.5,'#1b1e5c'),(1,'#33387f')]);luz=mix(np.broadcast_to(c_('#8a6a86'),o.shape),np.broadcast_to(c_('#f4405a'),o.shape),al)
+        sg=1.6*min(s,3);borda=np.clip((t-B_(t[np.clip(np.arange(t.shape[0])-int(2*min(s,3)),0,None)],sg))*1.5,0,1)*t;cor=rampa(np.clip(.5+tx*.55,0,1),[(0,'#0f1140'),(.5,'#1b1e5c'),(1,'#33387f')]);luz=mix(np.broadcast_to(c_('#8a6a86'),o.shape),np.broadcast_to(c_('#f4405a'),o.shape),al)
         perto=.35+.65*np.exp(-np.abs(d-RS*.6)/420);cor=mix(cor,luz,np.clip(borda*perto*(.12+.5*al),0,.6))
         molha=ss(yt,yb-34,yb-2);cor=cor*(1-.35*molha[...,None]);t=t*(1-ss(yt+(w-.4)*22,yb-3,yb+4));o=mix(o,cor,t*(1-ss(c,.80,.93)))
     return o
 def bolinha(o,f,xw,yw):
     n=16;ac=np.zeros((H,W),'f4')
     for k in range(n):
-        g=f+k/n*.4;u=ent(g,48,68,2.1);re=-34*np.sin(np.pi*r(g,47,54));x=706+(540-706)*io(g,48,66,2);y=323+re+(HZ+RS+60-323)*u;R=23+(RS-23)*io(g,49,68,2.2);lar=1.7+3.2*(R/RS);d=np.hypot(xw-x,yw-y);an=(np.arctan2(yw-y,xw-x)/(2*np.pi)*14+g*.05)%1
+        g=f+k/n*.4;u=ent(g,48,68,2.1);re=-34*np.sin(np.pi*r(g,47,54));sl=1/(1-cam1(g)[0]/1.45);x0=540+181.8*sl;y0=HZ+(323-HZ)*sl;x=x0+(540-x0)*io(g,48,66,2);y=y0+re+(HZ+RS+60-y0)*u;R=23+(RS-23)*io(g,49,68,2.2);lar=.95+3.9*(R-23)/(RS-23);d=np.hypot(xw-x,yw-y);an=(np.arctan2(yw-y,xw-x)/(2*np.pi)*14+g*.05)%1
         ac+=r(lar-np.abs(d-R),-.7,.7)*r(.5-np.abs(an-.5),.09,.09+1.2*14/(2*np.pi*R))
     ry=np.interp(xw[0],NX,np.minimum(RY,RY2))[None];return mix(o,np.broadcast_to(c_('#1d2163'),o.shape),ac/n*(yw<ry))
 # ------------------------------------------------ cena 2: lago
@@ -222,10 +222,10 @@ def quadro_(f):
             o=mix(o,np.broadcast_to(CAR,o.shape),ac/n_)
     return o
 def quadro(f):
-    n=7 if 118<=f<144 else 1;o=sum(quadro_(f+k/n*.55) if n>1 else quadro_(f) for k in range(n))/n
+    n=24 if 124<=f<132 else 7 if 118<=f<144 else 1;o=sum(quadro_(f+k/n*.55) if n>1 else quadro_(f) for k in range(n))/n
     g=np.random.default_rng(f).normal(0,.0065,(H,W)).astype('f4');return np.clip(o+B_(g,.6)[...,None]*1.3,0,1)
 if __name__=='__main__':
-    cv2.setNumThreads(2)
+    cv2.setNumThreads(1)
     if sys.argv[1]=='v':
         import time;Q=[]
         for f in map(int,sys.argv[3].split(',')):t=time.time();q=quadro(f);print(f,'%.1fs'%(time.time()-t),flush=True);cv2.imwrite(f'q{f:03d}.png',q*255);Q.append(cv2.resize(q,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA))
