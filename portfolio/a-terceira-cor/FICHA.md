@@ -1,6 +1,18 @@
 # A terceira cor
 Pedido do Vitor (27/12/2026): vídeo no estilo de uma referência dele (duas cores básicas, a terceira revoluciona a imagem), bem autoexplicativo, com bastante luz e identidade própria. "Não quero que copie igualmente, as mesmas cores"; pesquisar outras combinações; templates prontos, não cena completa; não precisa ser carro.
-**Fase: ideia preferida pelo Vitor em 28/12/2026 ("as cores estavam casando mais"). Ficha e prova de imagem prontas; produção espera o ok.**
+**Fase: direção nova pedida pelo Vitor em 28/12/2026 (cidade viva, ver logo abaixo). Prova de imagem da cidade em andamento; vídeo NÃO aprovado para produzir.**
+
+## Direção nova (28/12/2026): a cidade que só tinha duas cores
+Pedido dele: "algo mais genial, mais diferente. Com uma cidade, letreiros, e a cidade só existe essas duas cores"; "cenas livres, andando, não parada, como se fosse algo acontecendo mesmo"; "aí a terceira cor entraria, com LEDs"; "cores mais fluorescentes". Gostou do fundo do navio (céu laranja, silhueta azul).
+- **Frase única:** duas cores funcionam, a terceira acende tudo.
+- **Estilo:** cinema. **Técnica principal:** a terceira cor é um **bonde** que atravessa a cidade e acende o que está em volta. **Apoio:** câmera sempre andando; os letreiros da rua contam a história ("FALTA UMA COR"), sem legenda por cima.
+- **Duas cores:** azul-índigo (prédios, chão) e laranja do fim de tarde (céu, reflexo, letras). **Terceira:** rosa fluorescente na prova; testadas também verde e ciano.
+- **Final proposto:** o último letreiro, no alto de um prédio, é a logo oficial (aplicada na montagem) acendendo em roxo: "A terceira cor é a sua."
+- **De fora:** cartazes parados, poltrona, nome de cidade real, marca real, túnel, texto explicando a cor.
+- **Aprendido na prova:** luz laranja em prédio azul vira marrom; a sombra precisa de luz azul própria e a névoa tem que ser azul. Poste não pode ficar na frente das palavras.
+- Prédios, postes e ar-condicionado: Poly Haven (CC0). Código: `prova/cidade.py`.
+
+As partes abaixo são da versão em cartazes, guardada como referência.
 
 ## O que a referência ensina (30,2 s, ouvida e vista quadro a quadro)
 - Mesmo desenho três vezes: cor 1, cor 2, "pode até ficar bom", "agora joga um...", resultado. A repetição faz a pessoa esperar a próxima.
