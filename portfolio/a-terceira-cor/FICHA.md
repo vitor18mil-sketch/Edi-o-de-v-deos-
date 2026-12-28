@@ -27,6 +27,7 @@ Pedido dele: as imagens dos cartazes estavam melhores; "como se fosse entrando e
   - **Pintura:** o final é a cor que já estava na foto; o que se cria é o "antes", pela temperatura de cada pixel (sem contorno de máscara), com a mesma luz e a mesma fibra. A cor chega numa frente larga, a partir da gota.
   - **Mar filmado** (Pexels 17142579) no plano do chão; portal recortado da foto; serra redesenhada para tirar prédios.
   - **Som:** hip-hop com koto (ElevenLabs), abafado pela água no lago e aberto de novo na gota, sem corte. Efeitos do Freesound, CC0: 351256 (passagem), 792932 (ponto pousa), 683102 (gota).
+- **Abertura nova (28/12/2026, depois de "tudo azul, parece muito artificial"):** sai o portal em contraluz pintado de índigo, o sol desenhado e a serra refeita. Entra a foto de dia (Pexels 18714898), com a cor dela: névoa + petróleo + vermelhão. O "antes" é a madeira cinza; o ponto da frase cai no mar e o vermelho sobe pelos pilares; a névoa do vão se abre e o lago já está lá. A cidade e o barco do fundo ficam atrás da névoa. Código em `prova/portal2m.py` e `prova/portal2.py`. **Aguardando ok da prova.**
 - **De fora:** neon, cidade em 3D, nome de cidade, rosto, marca real (apagar a plaquinha da rua).
 - Código: `prova/lugares.py` (as fotos não ficam no repositório).
 
