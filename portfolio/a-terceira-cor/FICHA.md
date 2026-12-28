@@ -1,6 +1,6 @@
 # A terceira cor
 Pedido do Vitor (27/12/2026): vídeo no estilo de uma referência dele (duas cores básicas, a terceira revoluciona a imagem), bem autoexplicativo, com bastante luz e identidade própria. "Não quero que copie igualmente, as mesmas cores"; pesquisar outras combinações; templates prontos, não cena completa; não precisa ser carro.
-**Fase: ficha e prova de imagem; vídeo NÃO produzido, esperando o ok.**
+**Fase: ideia preferida pelo Vitor em 28/12/2026 ("as cores estavam casando mais"). Ficha e prova de imagem prontas; produção espera o ok.**
 
 ## O que a referência ensina (30,2 s, ouvida e vista quadro a quadro)
 - Mesmo desenho três vezes: cor 1, cor 2, "pode até ficar bom", "agora joga um...", resultado. A repetição faz a pessoa esperar a próxima.

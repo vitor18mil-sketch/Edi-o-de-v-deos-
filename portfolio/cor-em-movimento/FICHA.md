@@ -47,3 +47,4 @@ Combinação de cores, código de cor, texto de aula, pessoa apontando, mais de 
 - **Aprendido na prévia:** misturar vermelho e azul passa por rosa e confunde; o azul sobe pela bola com borda definida. Câmera longe na corrida deixa a bola pequena e tira a velocidade.
 - Código em `teste/` (sem música, sem vídeo).
 - **Entregue em 28/12/2026**, 9 s, 1080×1920, -15,6 LUFS. Geração: uns 60 a 80 s por quadro, 2 por vez (cerca de 2 h para 216 quadros); dividir em partes de menos de 2 h.
+- **Reprovado em 28/12/2026:** "ficou uma cor muito chapada, muito estranha". Causa: bola, pista e céu no mesmo tom. Ele voltou para "A terceira cor". Projeto parado.
