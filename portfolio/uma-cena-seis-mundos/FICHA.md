@@ -1,6 +1,6 @@
 # Ficha: Uma cena, seis mundos
 
-**Situação (28/12/2026): ficha e prova de imagem prontas, a pedido do Vitor ("Pode montar a ficha, e procura uma cena pronta"). Aguardando ok. Vídeo não produzido.**
+**Situação (28/12/2026): ficha e prova aceitas ("Pode fazer"). Teste de 7,8 s (cena crua, suspense, esporte) entregue, aguardando ok. Vídeo inteiro não produzido.**
 
 ## Entender
 - **Para quem:** qualquer pessoa ou negócio que tenha uma filmagem comum no celular. Reels.
@@ -10,7 +10,7 @@
 
 ## A cena
 - Pexels 6278951, vertical, 1440x2560, 30 quadros por segundo, 14 s. Mão desce a xícara e pousa no pires. Sem rosto, sem marca. Licença do Pexels: uso comercial liberado.
-- Trecho usado: quadros 216 a 330. A xícara aparece no 216 e **encosta no pires perto do 275** (confirmar quadro a quadro na montagem).
+- Trecho usado: quadros 216 a 330. A xícara aparece no 216 e **encosta no pires no 270** (medido).
 - É um ângulo só. Aproximação até 1,33 vez não amplia a imagem; passar disso é proibido.
 
 ## Estilo: filmagem real editada
@@ -42,7 +42,8 @@ Seis fontes a mais do que o normal: exceção justificada, a letra é parte da t
 | 9 | 19,2 a 21,6 s | um deles abre e toma a tela, a cena volta ao natural | A cena é a mesma. A edição muda tudo. |
 | 10 e 11 | 21,6 a 25,2 s | mesma mesa, a luz baixa e a logo acende | assinatura |
 
-- **Troca de mundo:** a luz muda dentro do gesto, com a xícara parada no lugar.
+- **Troca de mundo (mudou no teste):** a filmagem volta rápido para trás, a xícara sobe, e a luz troca durante a volta.
+- **Letra:** a borda da xícara descobre a frase ao descer e a apaga ao subir.
 - **Música:** uma melodia só, original, tocada em seis estilos, mesmo tom e velocidade. Nunca para nem é cortada.
 - **Efeitos reais:** toque da louça (o mesmo em todos), torcida, moeda de jogo. Só esses.
 
@@ -54,3 +55,9 @@ Seis fontes a mais do que o normal: exceção justificada, a letra é parte da t
 
 ## Travas
 1. Ok do Vitor nesta ficha e na prova de imagem. 2. Teste de cerca de 7 s (cena crua, suspense, esporte). 3. Vídeo inteiro.
+
+## O que o teste definiu
+- Esporte: pouso ao vivo na 2ª batida (o placar vira de 0 para 1) e replay mais perto na 3ª, com "QUE POUSO!". Pequena tremida de câmera só nos dois toques. No teste ele dura 3 s porque é o fim.
+- Música: `m3` do ElevenLabs no suspense e `m1` no esporte, 100 batidas por minuto. São dois trechos gerados em separado: para o vídeo inteiro, garantir a mesma melodia nos seis.
+- Louça: Freesound 460241 (CC0). Torcida: Freesound 494352 (CC0). A torcida cobre parte do toque da louça no esporte.
+- Inspetor: nota 8 antes das correções; pagaria. Corrigidos depois: faixa clara sob a xícara, começo baixo, "1" que sumia, frase cortada por um quadro, contraste do esporte.
