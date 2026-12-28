@@ -1,0 +1,56 @@
+# Ficha: Uma cena, seis mundos
+
+**Situação (28/12/2026): ficha e prova de imagem prontas, a pedido do Vitor ("Pode montar a ficha, e procura uma cena pronta"). Aguardando ok. Vídeo não produzido.**
+
+## Entender
+- **Para quem:** qualquer pessoa ou negócio que tenha uma filmagem comum no celular. Reels.
+- **Sentir:** surpresa e vontade de rir. **Entender:** a filmagem é a mesma; quem muda o filme é a edição.
+- **Frase única:** "A cena é a mesma. A edição muda tudo."
+- **Gancho (funciona no mudo):** cena crua, sem tratamento, com "Nada acontece nesta cena." A resposta só vem no fim.
+
+## A cena
+- Pexels 6278951, vertical, 1440x2560, 30 quadros por segundo, 14 s. Mão desce a xícara e pousa no pires. Sem rosto, sem marca. Licença do Pexels: uso comercial liberado.
+- Trecho usado: quadros 216 a 330. A xícara aparece no 216 e **encosta no pires perto do 275** (confirmar quadro a quadro na montagem).
+- É um ângulo só. Aproximação até 1,33 vez não amplia a imagem; passar disso é proibido.
+
+## Estilo: filmagem real editada
+Os seis gêneros entram porque **são a ideia**: sem eles não há vídeo. O que segura tudo: mesma filmagem, xícara no mesmo lugar, mesmo gesto.
+- **Principal:** o mesmo gesto repetido, trocando de mundo sem a xícara sair do lugar.
+- **Apoio 1:** luz refeita por partes (louça, mão, mesa e fundo separados), nunca um filtro sobre a foto toda.
+- **Apoio 2:** letra e som falando a língua de cada gênero.
+- **Skills:** `padrao-de-animacao` (curva, borrão, batida), `ferramentas-som` (efeitos reais e mixagem).
+- **Fora:** outra filmagem, 3D, personagem, narração, rosto, placar ou marca real, glitch, neon, faixa roxa, cartão final separado, transição de efeito pronta.
+
+## Os seis mundos
+| Mundo | Luz | Letra | Edição | Som |
+|---|---|---|---|---|
+| Suspense | um ponto de luz, resto no escuro | "Tinha alguma coisa no café." (Instrument Serif) | aproxima devagar, o fim do gesto fica lento | nota grave longa, o toque da louça ecoa |
+| Romance | sol baixo pela direita, brilho na borda | "Fica mais um pouco." (Instrument Serif itálica) | lento, sem corte | piano |
+| Esporte | refletor branco, contraste | "QUE POUSO!", placar XÍCARA 1 x 0 PIRES, 89', replay (Barlow Condensed) | rápido, e o replay repete o pouso | bateria e torcida |
+| Comercial | estúdio claro, fundo creme, café mais rico | "Feito para a sua pausa." (Bodoni Moda) | mais perto, cortes nos detalhes | violão leve com palmas |
+| Documentário | luz natural | "Xícara comum. Volta ao pires sempre que alguém dá um gole." (Instrument Serif e Inter Tight) | plano único | cordas calmas e ambiente real de café |
+| Jogo | a própria foto em pixels, com a paleta dela | "+10", "DIA SALVO!", barra de energia (Press Start 2P) | movimento em degraus, barra enche no toque | a mesma melodia em som de videogame antigo |
+
+Seis fontes a mais do que o normal: exceção justificada, a letra é parte da troca de mundo. Abertura, frase final e assinatura usam só Inter Tight e a logo.
+
+## Tempo (100 batidas por minuto, compasso de 2,4 s)
+| Compasso | Tempo | Vê | Letra |
+|---|---|---|---|
+| 1 | 0 a 2,4 s | cena crua, só o som da louça | Nada acontece nesta cena. |
+| 2 a 7 | 2,4 a 16,8 s | um mundo por compasso; a xícara encosta **sempre na 3ª batida** | a de cada mundo |
+| 8 | 16,8 a 19,2 s | os seis juntos na tela; as seis xícaras encostam no mesmo instante | nenhuma |
+| 9 | 19,2 a 21,6 s | um deles abre e toma a tela, a cena volta ao natural | A cena é a mesma. A edição muda tudo. |
+| 10 e 11 | 21,6 a 25,2 s | mesma mesa, a luz baixa e a logo acende | assinatura |
+
+- **Troca de mundo:** a luz muda dentro do gesto, com a xícara parada no lugar.
+- **Música:** uma melodia só, original, tocada em seis estilos, mesmo tom e velocidade. Nunca para nem é cortada.
+- **Efeitos reais:** toque da louça (o mesmo em todos), torcida, moeda de jogo. Só esses.
+
+## Cuidados
+- Placar, frases e nomes são inventados e não lembram marca, campeonato, filme ou jogo real.
+- A pessoa da filmagem não é cliente e nada sugere isso.
+- Letras entre y 220 e 1500.
+- Risco: seis vezes o mesmo gesto pode cansar. Por isso cada mundo tem velocidade e corte próprios.
+
+## Travas
+1. Ok do Vitor nesta ficha e na prova de imagem. 2. Teste de cerca de 7 s (cena crua, suspense, esporte). 3. Vídeo inteiro.
