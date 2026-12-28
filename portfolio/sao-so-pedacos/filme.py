@@ -91,7 +91,7 @@ def sai1(F,t): # os soltos voam para fora
 def c2(t):
     F=fundo();d=t-T(2);q=cor('serra');fim=T(2,15)
     M=lambda k:mat(1.0+.03*d,dy=5*d)
-    if t<fim+U*.5:
+    if t<T(3)+.05:
         on,br,z=golpe(t,T(2),.6);F=poe(F,q,al('!serra_pico'),M(.3),br)
     for u,m,k in((4,'pico-serra_meio',.6),(6,'meio-serra_frente',1.1),(10,'frente',1.7)):
         on,br,z=golpe(t,T(2,u))
@@ -139,7 +139,7 @@ def c5(t,cheio=0):
     if t<T(5,2):
         F=poe(F,quadro('road',64+d*30,84),al('road_a'),mat(1.064+.03*d),1,1)
     if so:return F
-    on,br,z=golpe(t,T(5,10))
+    on,br,z=golpe(t,T(5,10),.4)
     if on:F=poe(F,cor('baloes_ceu'),UM,M,br)
     g=lz("I('baloes_id',0)")
     for k,u in enumerate((2,3,4,6,8)):
@@ -156,7 +156,7 @@ def c6(t,j=None):
     if T(6,10)<=t<T(6,15):return poe(F,q,UM,M)
     ys=((545,1),(985,2),(1290,3));L=[1-onda(551,1),onda(545,1)*(1-onda(991,2)),onda(985,2)*(1-onda(1296,3)),onda(1290,3)]
     for u,f,m in((8,15,L[0]),(6,16,L[1]),(3,15.5,L[2]),(0,15,L[3])):
-        on,br,z=golpe(t,T(6,u),.7)
+        on,br,z=golpe(t,T(6,u),.38)
         if on and t<T(6,f):
             P=M.copy();P[1,2]+=(1-out((t-T(6,u))/.2))*46;F=poe(F,q,m,P,br)
     return F
@@ -231,6 +231,7 @@ def c10(t):
 def cena(t):
     b=min(10,int(t/B)+1)
     F=(c1,c2,c3,c4,c5,c6,c7,c8,c9,c10)[b-1](t)
+    F=np.clip(F,0,255)
     if b in(5,6):F=bigbal(F,t,b==6)
     if b==1:
         k=(t-T(1,14))/.09;rs=8+(26*np.exp(-max(0,k-1)*.5) if k>=1 else 26*out(k) if k>0 else 0)
