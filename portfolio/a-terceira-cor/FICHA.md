@@ -1,6 +1,6 @@
 # A terceira cor
 Pedido do Vitor (27/12/2026): vídeo no estilo de uma referência dele (duas cores básicas, a terceira revoluciona a imagem), bem autoexplicativo, com bastante luz e identidade própria. "Não quero que copie igualmente, as mesmas cores"; pesquisar outras combinações; templates prontos, não cena completa; não precisa ser carro.
-**Fase: a cidade com neon foi reprovada em 28/12/2026. Direção atual: lugares reais interligados (seção abaixo), prova de imagem enviada, aguardando ok.**
+**Fase: teste de 10 s (portal e lago) autorizado em 28/12/2026 ("Pode fazer"). O vídeo inteiro só depois do ok dele no teste.**
 
 ## Direção atual (28/12/2026): lugares reais, um dentro do outro
 Pedido dele: as imagens dos cartazes estavam melhores; "como se fosse entrando em cada cidade, os cenários interligados": um lago, uma rua, um prédio, "uma arquitetura", cada um com as suas cores. Mandou uma rolagem de paletas como gosto de cor: quase todas são tiradas de **foto real**, com luz e muitos tons, nunca cor chapada.
@@ -21,6 +21,12 @@ Pedido dele: as imagens dos cartazes estavam melhores; "como se fosse entrando e
 - **Ligação proposta:** a água do lago reflete a rua e a câmera atravessa o reflexo; na rua ela entra pela porta do fundo e sai no prédio; entra na parte preta do prédio e a logo acende.
 - **Japão** (pedido dele em 28/12/2026: "fica muito bonito, do Monte Fuji", rosa e laranja): o mesmo monte vira de primavera para outono. Prova enviada, aguardando ok. O rosa da foto original é mais claro e foi reforçado; o vermelho das folhas foi puxado para o laranja; um poste foi apagado. Código: `prova/japao.py`.
 - **Paletas preferidas dele** (28/12/2026, "foram as que mais gostei"): **areia + índigo + carmim** e **petróleo + marinho + laranja**, as do navio e do carro coberto. Levadas para o portal e o templo; prova enviada, aguardando ok. No templo, os nomes de empresas nas lanternas e as placas foram apagados; no portal, céu, montanha e sol foram refeitos e a água é da foto. Código: `prova/paletas.py`.
+- **Teste de 10,2 s** (30 q/s, 100 bpm). Pedidos dele: "bem interativo com as letras e cores", "uma cena encaixar na outra", "quando for pintar as cores, não deixa parecer artificial".
+  - **A terceira cor é um personagem:** a bolinha vazia do letreiro cai, vira o sol, a câmera passa pelo portal e entra nele, ele encolhe e vira o ponto do "?", o ponto pinga na água e pinta os barcos.
+  - **Letra:** "Falta uma cor." → "Agora sim." / "Cadê a cor?" → "Vermelho." No lago ela nasce da água e tem reflexo.
+  - **Pintura:** o final é a cor que já estava na foto; o que se cria é o "antes", pela temperatura de cada pixel (sem contorno de máscara), com a mesma luz e a mesma fibra. A cor chega numa frente larga, a partir da gota.
+  - **Mar filmado** (Pexels 17142579) no plano do chão; portal recortado da foto; serra redesenhada para tirar prédios.
+  - **Som:** hip-hop com koto (ElevenLabs), abafado pela água no lago e aberto de novo na gota, sem corte. Efeitos do Freesound, CC0: 351256 (passagem), 792932 (ponto pousa), 683102 (gota).
 - **De fora:** neon, cidade em 3D, nome de cidade, rosto, marca real (apagar a plaquinha da rua).
 - Código: `prova/lugares.py` (as fotos não ficam no repositório).
 
