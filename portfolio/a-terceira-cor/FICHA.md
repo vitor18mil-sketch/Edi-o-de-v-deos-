@@ -14,10 +14,13 @@ Pedido dele: as imagens dos cartazes estavam melhores; "como se fosse entrando e
 | Prédio | azul-céu + carvão | laranja | teto | 3709351 |
 | Japão, primavera | azul-frio + neve | rosa | cerejeiras em frente ao Monte Fuji | 31418360 |
 | Japão, outono | azul-tarde + neve | laranja | folhas em frente ao Monte Fuji | 6602634 |
+| Portal no mar | areia + índigo | carmim | sol grande atrás do portal e reflexo na água | 4026905 |
+| Templo na neve | petróleo + marinho | laranja | lanternas que acendem | 38931866 |
 | Marca | preto + branco | roxo | logo oficial, na montagem | - |
 
 - **Ligação proposta:** a água do lago reflete a rua e a câmera atravessa o reflexo; na rua ela entra pela porta do fundo e sai no prédio; entra na parte preta do prédio e a logo acende.
 - **Japão** (pedido dele em 28/12/2026: "fica muito bonito, do Monte Fuji", rosa e laranja): o mesmo monte vira de primavera para outono. Prova enviada, aguardando ok. O rosa da foto original é mais claro e foi reforçado; o vermelho das folhas foi puxado para o laranja; um poste foi apagado. Código: `prova/japao.py`.
+- **Paletas preferidas dele** (28/12/2026, "foram as que mais gostei"): **areia + índigo + carmim** e **petróleo + marinho + laranja**, as do navio e do carro coberto. Levadas para o portal e o templo; prova enviada, aguardando ok. No templo, os nomes de empresas nas lanternas e as placas foram apagados; no portal, céu, montanha e sol foram refeitos e a água é da foto. Código: `prova/paletas.py`.
 - **De fora:** neon, cidade em 3D, nome de cidade, rosto, marca real (apagar a plaquinha da rua).
 - Código: `prova/lugares.py` (as fotos não ficam no repositório).
 
