@@ -26,7 +26,7 @@ Pedido do Vitor: edição parecida com a referência que ele mandou (troca de im
 |---|---|---|---|---|
 | 1 | Pedaços soltos do dia todo | um a cada meia batida | Isso ainda não é um vídeo. | somem, fica a serra |
 | 2 | Serra ao amanhecer | camadas, do fundo para a frente | São só pedaços. | o preto fica |
-| 3 | Café | xícara, prato, flor, mesa | | a xícara fica |
+| 3 | Café | xícara, prato, guardanapo, flor, mesa | | a xícara fica |
 | 4 | Estrada vista de cima | asfalto curva por curva, floresta | Cada um, | a estrada fica |
 | 5 | Balões | balão grande, pequenos, céu | no tempo certo. | o balão fica |
 | 6 | Mar visto de cima | areia, espuma, água | | o preto fica |

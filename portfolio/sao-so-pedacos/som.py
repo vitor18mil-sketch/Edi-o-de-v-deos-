@@ -8,4 +8,4 @@ def poe(t,g,ini,dur,fi,fo):
 D=o.shape[1]/s
 poe(5*B,d(-31),max(0,pk-1),min(2.4,D-max(0,pk-1)-.01),.15,.8)
 poe(9*B+.1,d(-29),0,min(6.9,D-.05),.4,2)
-L=pl.Meter(s).integrated_loudness(m.T);m*=d(-15.2-L);c=d(-2.6);g=np.minimum(1,c/np.maximum(abs(m).max(0),1e-6));m*=uniform_filter1d(minimum_filter1d(g,400),260);n=int(789/30*s);m=m[:,:n];m[:,-int(.25*s):]*=np.linspace(1,0,int(.25*s));sf.write('fim.wav',m.T,s,subtype='PCM_24');print('LUFS',round(pl.Meter(s).integrated_loudness(m.T),1),'pico',round(20*np.log10(abs(m).max()),1))
+L=pl.Meter(s).integrated_loudness(m.T);m*=d(-15.2-L);c=d(-3.3);g=np.minimum(1,c/np.maximum(abs(m).max(0),1e-6));m*=uniform_filter1d(minimum_filter1d(g,400),260);n=int(789/30*s);m=m[:,:n];m[:,-int(.25*s):]*=np.linspace(1,0,int(.25*s));sf.write('fim.wav',m.T,s,subtype='PCM_24');print('LUFS',round(pl.Meter(s).integrated_loudness(m.T),1),'pico',round(20*np.log10(abs(m).max()),1))

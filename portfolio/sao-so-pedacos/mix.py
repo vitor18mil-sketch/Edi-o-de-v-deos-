@@ -16,8 +16,8 @@ def poe(k,c,b,g=1,dur=1,cau=0,h=0,env=None,rev=0):
     p=max(0,int((b-1)*B*s)-int(.006*s));m=min(n,N-p);O[:,p:p+m]+=(x*e*g)[:,:m];W[:,p:p+m]+=(x*e*g*rev)[:,:m]
 d=lambda x:10**(x/20)
 # 1-2 violao vazio | 3-6 batida | 7-8 respiro | 9 subida | 10-12 queda
-poe('v1',1,1,d(5),1,.0,rev=.5);poe('v1',2,2,d(5),1,rev=.5)
-poe('v1',5,3,1,4,rev=.12)
+poe('v1',1,1,d(5),1,.0,rev=.95);poe('v1',2,2,d(5),1,rev=.95)
+poe('v1',5,3,1,4,rev=.3)
 poe('v0',3,7,d(-3),1,rev=.2);poe('v1',3,7,d(1),1,rev=.3)
 poe('v0',8,8,d(-3),1,rev=.12);poe('v1',4,8,d(1),1,rev=.25)
 poe('v1',11,9,d(-1),1,rev=.15)

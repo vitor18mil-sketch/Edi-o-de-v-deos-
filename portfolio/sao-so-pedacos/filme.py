@@ -50,8 +50,11 @@ def escreve(F,txt,tam,y,t,t0,t1,resto=0,x=W/2,cor=(240,245,245),ant=.16,ini=-9):
     M=np.zeros((H,W),'f4');SH=np.zeros((H,W),'f4');X=x-w/2;Y=y-h/2
     def cola(Z,q,xx,yy):
         T_=np.float32([[1,0,xx],[0,1,yy]]);return np.maximum(Z,cv2.warpAffine(q,T_,(W,H),flags=cv2.INTER_LINEAR))
-    c=a.copy();c[meio:]=0;e=a.copy();e[:meio]=0
-    M=cola(cola(M,c,X-d,Y),e,X+d,Y);SH=cola(SH,sh,X-60,Y-60)
+    Y=round(Y);X=round(X)
+    if d<.6:M=cola(M,a,X,Y)
+    else:
+        c=a.copy();c[meio:]=0;e=a.copy();e[:meio]=0;M=cola(cola(M,c,X-d,Y),e,X+d,Y)
+    SH=cola(SH,sh,X-60,Y-60)
     F=F*(1-(SH*.55*op)[...,None]);return F*(1-(M*op)[...,None])+np.float32(cor)*(M*op)[...,None]
 # ---------- objetos soltos
 def solto(n,m,bx):
@@ -93,18 +96,18 @@ def c2(t):
     for u,m,k in((4,'pico-serra_meio',.6),(6,'meio-serra_frente',1.1),(10,'frente',1.7)):
         on,br,z=golpe(t,T(2,u))
         if on and t<fim:
-            P=M(k);P[1,2]+=(1-out((t-T(2,u))/.22))*60;F=poe(F,q,al('serra_'+m),P,br)
+            P=M(k);F=poe(F,q,al('serra_'+m),P,br)
             # a camada desce alem da borda: completa embaixo
     F=sai1(F,t)
     return F
 def c3(t,cheio=0):
-    F=fundo();d=t-T(3);q=cor('cafe');z0=1.1-.085*out(d/1.9);so=t>=T(3,15) and not cheio;M=mat(z0,dy=20)
+    F=fundo();d=t-T(3);q=cor('cafe');z0=1.1-.085*out(d/1.9);so=t>=T(3,15) and not cheio;M=mat(z0,dy=min(20,(1919.7*z0-1920)/2-1.5))
     if cheio or(t>=T(3,10) and not so):
         F=poe(F,q,UM,M,1 if cheio else golpe(t,T(3,10))[1])
     if cheio:return F
-    for u,m in((0,'xic'),(3,'pano-cafe_prato'),(6,'prato'),(8,'flor')):
+    for u,m in((0,'xic'),(3,'prato'),(6,'pano-cafe_prato'),(8,'flor')):
         on,br,z=golpe(t,T(3,u))
-        if on and(not so or m=='xic'):F=poe(F,q,al('cafe_'+m),mat(z0*z,dy=20) if m[:4]!='pano' else M,br)
+        if on and(not so or m=='xic'):F=poe(F,q,al('cafe_'+m),mat(z0*z,dy=min(20,(1919.7*z0-1920)/2-1.5)) if m[:4]!='pano' else M,br)
     return F
 def xicsai(F,t):
     p=(t-T(4))/(3*U)
@@ -161,12 +164,12 @@ OJ=None
 def ordem():
     global OJ
     if OJ is None:
-        g=lz("I('predio_id',0)");v=cor('predio').max(2);n=g.max();E=[(-(v*(g==i)).sum(),i) for i in range(1,n+1)];big=[i for _,i in sorted(E)];us=[0,0,0,0,2,3,3,4,5,6,6,6,7,8,8,9,9]+[10]*30;OJ=dict(zip(big,us))
+        g=lz("I('predio_id',0)");v=cor('predio').max(2);n=g.max();E=[(-(v*(g==i)).sum(),i) for i in range(1,n+1)];big=[i for _,i in sorted(E)];us=[0,0,0,0,0,1,2,2,3,3,3,4,4,5,5,5,5]+[10]*30;OJ=dict(zip(big,us))
     return OJ
 def c7(t,cheio=0):
-    F=fundo();d=t-T(7);M=mat(1.1-.07*sm(d/2.4),cy=LH/2+40);q=cor('predio')
+    F=fundo();d=t-T(7);M=mat(1.1-.07*sm(d/2.4),cy=LH/2+26);q=cor('predio')
     if cheio:return poe(F,q,UM,mat(1.02))
-    on,br,z=golpe(t,T(7,10),.8)
+    on,br,z=golpe(t,T(7,6),.8)
     if on:F=poe(F,q,UM,M,br)
     g=lz("I('predio_id',0)")
     for u in sorted(set(ordem().values())):
@@ -175,7 +178,7 @@ def c7(t,cheio=0):
             m=np.isin(g,[i for i in ordem() if OJ[i]==u]);F=poe(F,q,al('predio_a')*m,M,br*(1.12))
     return F
 def janestrela(F,t):
-    p=(t-T(8))/(4*U);q=cor('predio');g=lz("I('predio_id',0)");Mb=mat(1.1-.07,cy=LH/2+40);e=sm(p)
+    p=(t-T(8))/(4*U);q=cor('predio');g=lz("I('predio_id',0)");Mb=mat(1.1-.07,cy=LH/2+26);e=sm(p)
     if p>=1.25:return F
     r=np.random.RandomState(5)
     for i,u in ordem().items():
@@ -206,7 +209,7 @@ def c9(t):
         c,t0=(C0[k],T(9,a)) if u<b else (C1[k],T(9,b))
         if c not in C:C[c]=CENAS[c](t)
         on,br,z=golpe(t,t0,.5);y0,y1=int(FX[k]*H+gap*(k>0)),int(FX[k+1]*H-gap*(k<7));e=(1-out((t-t0)/.2))*(1 if k%2 else -1)*220;q=C[c][y0:y1]
-        q=cv2.warpAffine(q,np.float32([[1,0,e],[0,1,0]]),(W,y1-y0),borderMode=cv2.BORDER_REFLECT);F[y0:y1]=q*br+(br-1)*26
+        q=cv2.warpAffine(q,np.float32([[1,0,e],[0,1,0]]),(W,y1-y0),borderMode=cv2.BORDER_CONSTANT,borderValue=(12,9,9));F[y0:y1]=q*br+(br-1)*26
     return F
 LOGO=None
 def c10(t):

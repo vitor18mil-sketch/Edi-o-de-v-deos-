@@ -30,6 +30,9 @@ def serra():
     d=tapa(maior((y<47)&(np.arange(H)[:,None]>900)));b=np.argmax(d,0);b[~d.any(0)]=H;d=np.arange(H)[:,None]>=b[None]
     e=tapa(maior((y<78)&(np.arange(H)[:,None]>900)));b2=np.argmax(e,0);b2[~e.any(0)]=H;e=np.arange(H)[:,None]>=np.minimum(b,b2)[None]
     q=np.clip((q.astype('f4')-128)*1.16+134,0,255);g=q.mean(2,keepdims=True);q=np.clip(g+(q-g)*1.35,0,255).astype('u1')
+    from scipy.ndimage import gaussian_filter1d,median_filter
+    y1=np.minimum(b,b2).astype(float);y2=b.astype(float);pulo=np.abs(np.gradient(y1))>6;pes=np.clip(gaussian_filter1d(pulo.astype(float),22)*14,0,1);y1=np.minimum(y2,y1*(1-pes)+gaussian_filter1d(y1,38)*pes);e=np.arange(H)[:,None]>=y1[None]
+    f=q.astype('f4');gg=f.mean(2,keepdims=True);q=np.where(r1[...,None],np.clip(gg*np.float32([1.07,1.0,.95])+(f-gg)*1.5,0,255),f).astype('u1')
     salva('serra',q,pico=macia(r1),meio=macia(e,1.6),frente=macia(d,1.5))
 def cafe():
     x0,w=880,1725;q=corta('7440376',x0,0,w);k=W/w;hsv=cv2.cvtColor(q,cv2.COLOR_BGR2HSV)
@@ -39,7 +42,7 @@ def cafe():
     faca=np.zeros((H,W),'u1');cv2.fillPoly(faca,[np.int32([[X(a),Y(b)] for a,b in((984,372),(1003,376),(1030,440),(1031,470),(1018,632),(1030,870),(1024,894),(1004,894),(998,870),(997,632),(990,520))])],1)
     m=gc(q,cv2.dilate((prato|(faca>0)).astype('u1'),np.ones((19,19)))>0,el(X(1124),Y(634),R(188),R(187))|(cv2.erode(faca,np.ones((9,9)))>0));prato=tapa(maior(m|(faca>0)))
     az=(q[...,0].astype(int)>q[...,2].astype(int)+2)&(q.max(2)<95);az=cv2.morphologyEx(az.astype('u1'),cv2.MORPH_CLOSE,np.ones((13,13)));az[:int(Y(318))]=0;pano=cv2.morphologyEx(((maior(az|prato|0)>0)).astype('u1'),cv2.MORPH_OPEN,np.ones((9,9)))
-    fl=((hsv[...,0]>140)&(hsv[...,0]<172)&(hsv[...,1]>110)&(hsv[...,2]>90))|((hsv[...,0]>30)&(hsv[...,0]<85)&(hsv[...,1]>70)&(hsv[...,2]>60));fl[:int(Y(660))]=0;fl[int(Y(800)):]=0;fl[:,:int(X(1275))]=0;fl=tapa(cv2.morphologyEx(fl.astype('u1'),cv2.MORPH_CLOSE,np.ones((7,7))));fl=maior(fl,3)
+    pano=maior(cv2.morphologyEx(cv2.morphologyEx(((pano>0)|prato).astype('u1'),cv2.MORPH_OPEN,cv2.getStructuringElement(2,(25,25))),cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(41,41))));pano=cv2.GaussianBlur(pano.astype('f4'),(0,0),5)>.5;fl=((hsv[...,0]>140)&(hsv[...,0]<172)&(hsv[...,1]>110)&(hsv[...,2]>90))|((hsv[...,0]>30)&(hsv[...,0]<85)&(hsv[...,1]>70)&(hsv[...,2]>60));fl[:int(Y(660))]=0;fl[int(Y(800)):]=0;fl[:,:int(X(1275))]=0;fl=tapa(cv2.morphologyEx(fl.astype('u1'),cv2.MORPH_CLOSE,np.ones((7,7))));fl=maior(fl,3)
     salva('cafe',q,xic=macia(cup),prato=macia(prato),pano=macia(pano>0),flor=macia(fl))
 def balao():
     q=cv2.imread('f/11942783.jpg');h,w=q.shape[:2];s=900/h
@@ -76,7 +79,7 @@ def ceu():
     q=corta('27644692',330,0,3510);y=cv2.cvtColor(q,cv2.COLOR_BGR2GRAY).astype('f4');sm=cv2.GaussianBlur(y,(0,0),3);yy=np.arange(H)[:,None]
     e=((sm<34)&(yy>1500));e=tapa(cv2.morphologyEx(e.astype('u1'),cv2.MORPH_CLOSE,np.ones((9,9))));e[2050:]=1;e=maior(e);b=np.argmax(e,0);print('pinh',b[::120])
     e|=yy>=np.maximum(b[None],0)+260
-    st=np.clip((y-cv2.GaussianBlur(y,(0,0),9)-22)/50,0,1)*(yy<1720);viva=cv2.dilate(np.clip((y-cv2.GaussianBlur(y,(0,0),12)-75)/70,0,1).astype('f4'),np.ones((3,3)))*(yy<1700)
+    st=np.clip((y-cv2.GaussianBlur(y,(0,0),9)-22)/50,0,1)*np.clip((1700-yy)/420,0,1);viva=cv2.dilate(np.clip((y-cv2.GaussianBlur(y,(0,0),12)-75)/70,0,1).astype('f4'),np.ones((3,3)))*np.clip((1700-yy)/420,0,1)
     band=np.clip((cv2.GaussianBlur(y,(0,0),45)-38)/28,0,1)
     salva('ceu',q,pin=macia(e,1.2),est=(st*255).astype('u1'),viva=(viva*255).astype('u1'),faixa=(band*255).astype('u1'))
 def seq(n,t0,k,rot,w0):
