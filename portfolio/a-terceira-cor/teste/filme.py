@@ -60,87 +60,88 @@ def fichas(im,y,cs,tx,f,t0,cheia,sem_circulo=0,t1=1e9,sobe=0):
                 d.text(((cx+R+16)*S,(cy+1)*S),n,font=F,fill=tc+(int(al*ss(f,cheia+5,cheia+16)),),anchor='lm')
         x+=w+38
     a=np.asarray(lay.resize((W,h),Image.LANCZOS),'f4')/255;y=int(y);s=im[y:y+h];s[...]=s*(1-a[...,3:])+a[...,2::-1]*a[...,3:];return pos
-# ------------------------------------------------ cena 1: portal
-P=np.load('portal.npz');PM=P['m'].astype('f4');PT=B_(P['tx'].astype('f4'),3.)
-PMp=[PM];PTp=[PT]
-for _ in range(2):PMp.append(cv2.pyrDown(PMp[-1]));PTp.append(cv2.pyrDown(PTp[-1]))
-kP=float(P['k']);eP=1.317;XP,YP=float(P['x0']),float(P['y0']);Y0_=H-1000*eP;HZ=742*eP+Y0_;FH=145.
-R_=np.array([(0,508),(60,503),(130,518),(240,493),(290,497),(380,487),(470,488),(560,490),(600,500),(700,528),(800,533),(893,522),(950,503),(1010,518),(1055,524),(1110,495),(1160,465),(1240,475),(1400,440),(1500,440)],'f4')
-g_=np.random.default_rng(4);NX=np.arange(-200,1280,.5);RY=np.interp(NX/eP+228,R_[:,0],R_[:,1])*eP+Y0_
-for w,a in((9,.5),(21,.7),(61,.9),(161,1.4)):
-    k=np.hanning(w);RY+=np.convolve(g_.normal(size=NX.size+400),k/np.sqrt((k**2).sum()),'same')[200:-200]*a
-RY2=np.interp(NX,np.linspace(-200,1280,9),HZ-np.array([58,74,66,88,72,60,82,70,64]))+np.convolve(g_.normal(size=NX.size+400),np.hanning(41)/3.8,'same')[200:-200]*1.
-NU=np.load('nuvem.npy').astype('f4');MMED=np.load('mar_med.npy');ML=B_(MMED,1)
-kx=np.median(ML[:, 700:1900],1);LIN=cv2.GaussianBlur(kx[:,None],(1,0),0,sigmaY=18)[:,0] if 0 else np.convolve(np.pad(kx,30,'edge'),np.ones(61)/61,'valid')
-_cap={}
-def mar(i):
-    if _cap.get('i')==i:return _cap['q']
-    if 'c' not in _cap or _cap['i']>i:_cap['c']=cv2.VideoCapture('mar.mp4');_cap['i']=-1
-    while _cap['i']<i:o,q=_cap['c'].read();_cap['i']+=1
-    l=q.astype('f4')@G
-    for bx in(1038,1402):
-        a=l[455:500,bx-22:bx+22];a[...]=l[455:500,bx+40:bx+84]
-    _cap['q']=l;return l
-SX,RS=540,392
+# ------------------------------------------------ cena 1: portal de dia, com a cor da propria foto
+le=lambda n:cv2.imread('ab_'+n+'.png',-1).astype('f4')/255
+BG,SEA,VA,NO,GA,CA=[B_(le(n),.7) if n not in('g',) else le(n) for n in('bg','sea','va','no','g','cal')]
+VA=np.dstack([VA,GA]);NO=np.dstack([NO,CA]);g_=np.random.default_rng(4)
+PX_,HZ=556.,1278.
+def campo(ex,ey,sd,larg=3400):                                   # nevoa: ruido largo que desliza
+    q=np.random.default_rng(sd);n=np.zeros((480,larg//4),'f4')
+    for k in range(4):n+=cv2.resize(q.standard_normal((max(3,int(1920/ey*2**k)),max(3,int(larg/ex*2**k)))).astype('f4'),(larg//4,480),interpolation=cv2.INTER_CUBIC)*.55**k
+    return n
+NA,NB_=campo(85,17,5),campo(210,30,6)
+NEV=c_('#a7b2bb')*.35+np.array([.735,.70,.655],'f4')*.65
 def cam1(f):
-    c=.055*io(f,0,104,2)-.03*np.sin(np.pi*ss(f,96,112))+1.75*ent(f,104,142,2.6);p=130*io(f,60,112,2)-225*io(f,104,144,2.2);z=1+2.35*ent(f,110,144,2.5);return c,p,z
-def sol_y(f):return HZ+RS+30-(RS+30+HZ-1140)*sai(f,69,112,3.2)-(1140-960+95)*io(f,104,144,2.2)
-LET1=frase([('Falta ',F1,0),('uma cor.',F2,0)],150)[0];LET2=frase([('Agora ',F1,0),('sim.',F2,1)],150)[0]
-def cena1(f,quad):
-    c,p,z=cam1(f);yw=960+(yy-960)/z+p;xw=SX+(xx-540)/z;cy=sol_y(f);d=np.hypot(xw-SX,yw-cy);v=yw/HZ
-    on=ss(f,70,106);al=(ss(on*2300-d,-500,500) if on<1 else np.ones_like(d)) if on>0 else np.zeros_like(d)      # a luz se espalha a partir do sol
-    a=rampa(v,[(0,'#cb885b'),(.45,'#dda476'),(.85,'#edc79a'),(1,'#f2d0a6')]);b=rampa(v,[(0,'#bd7050'),(.45,'#d5825e'),(.8,'#ec966e'),(1,'#f6ac82')]);o=mix(a,b,al)
-    # nuvens finas filmadas
-    n=RM(NU,(xw+f*.22+40)*.62,(yw-500)*.42);nv=ss(yw,505,700)*(1-ss(yw,1130,1280));n=np.clip(n*nv,-2,2.6);o=o*(1+.021*n[...,None]*np.array([.9,1.,1.1],'f4'))
-    if on>0:
-        o=mix(o,np.broadcast_to(c_('#ff6c55'),o.shape),al*(.42*np.exp(-np.clip(d-RS,0,None)/150)))
-        sb=rampa((yw-cy)/RS/2+.5,[(0,'#ee1f3a'),(.55,'#f52f40'),(1,'#ff5a4a')])*(1+.05*n[...,None]);bor=1.1/z+.6;o=mix(o,sb,r(RS-d,-bor,bor)*(1-.16*ss(yw,HZ-330,HZ-60)))
-    if quad is not None:o=quad(o,d,z,cy)
-    # serra: duas camadas, bruma embaixo
-    for RYk,sm,m1,m2,n1,n2 in((RY,40.,'#5d4c70','#a9826f','#562750','#c0405a'),(RY2,22.,'#443a66','#6f5a6c','#421c4c','#8a2a52')):
-        s=1/(1-min(c,1.7)/sm);xk=540+(xw-540)/s;yk=HZ+(yw-HZ)/s;ry=np.interp(xk[0],NX,RY if RYk is RY else RY2)[None];w=.6/z+.25;m=r(yk-ry,-w,w)*(yw<HZ+1);t=np.clip((yk-ry)/(HZ-ry),0,1);A=rampa(t*.95,[(0,m1),(1,m2)]);Bq=rampa(t*.95,[(0,n1),(1,n2)]);o=mix(o,mix(A,Bq,al),m)
-    # mar filmado, no plano do chao: a camera anda por cima dele
-    dz=np.maximum(yw-HZ,.02);Z=FH/dz;ys=FH/(Z+c);xs=(xw-540)*Z/(Z+c);e=1.42;vy=462+ys*e;vx=1206+xs*e;l=RM(mar(f+4),vx,vy,cv2.BORDER_REFLECT)
-    ll=np.interp(vy[:,0],np.arange(1440),LIN)[:,None];w=l/ll;w=np.clip((w-.52)*.52,0,1.25)
-    yh=ys;w=w*(1-.25*np.exp(-yh/14))+.10*np.exp(-yh/14)
-    A=rampa(w,[(0,'#1b1b4c'),(.14,'#37325f'),(.34,'#836469'),(.66,'#dcab84'),(1.25,'#fde8c6')])
-    if on>0:
-        av=ss(on*1500-(yw-HZ)-.35*abs(xw-540),-260,260) if on<1 else 1.
-        lg=250+.42*ys;pt=np.exp(-(np.abs(xs)/lg)**2.6);w2=np.clip(w*(.72+.75*pt),0,1.3);Bq=rampa(w2,[(0,'#24154c'),(.14,'#5a1c55'),(.34,'#c02a50'),(.62,'#ff4f56'),(.95,'#ff9a80'),(1.3,'#ffe0c4')]);Cq=rampa(w*.95,[(0,'#1f174a'),(.14,'#43265a'),(.34,'#8f4a5e'),(.66,'#e88a72'),(1.3,'#ffd9b8')]);A=mix(A,mix(Cq,Bq,pt),np.broadcast_to(av,w.shape)*1.)
-    ag=r(yw-HZ,-.5/z-.2,.5/z+.2);o=mix(o,A,ag)
-    # letra: fica no ceu, entre o portal e a serra
-    s=1/(1-min(c,1.3)/1.45)
-    if s<4:
-        def poe(im):
-            A1,K1=desenha(LET1,150,540,485,3,90,f,1.1);A2,K2=desenha(LET2,150,540,485,93,999,f,1.3);A_=np.maximum(A1,A2)
-            return A_,K2
-        A_,K2=poe(o);mv=abs(s-1)>1e-3 or p>.1 or z>1
-        X=540+(xw-540)/s;Y=HZ+(yw-HZ)/s
-        if mv:A_=RM(A_,X,Y);K2=RM(K2,X,Y)
-        cor=mix(np.broadcast_to(c_('#1d2163'),o.shape),np.broadcast_to(c_('#54204f'),o.shape),al*.35*ss(Y,330,520));cor=mix(cor,np.broadcast_to(c_('#dc1236'),o.shape),r(K2,0,1)*1.);o=mix(o,cor,A_)
-        cam=np.zeros((90,W,4),'f4');fx=o.copy() if not mv else None
-        base=np.zeros((H,W,3),'f4');u=np.zeros_like(base);u2=u+1;args=(300-12,[('#ecc79b','Areia'),('#1d2163','Índigo'),('#f0263c','Carmim')],'#1d2163',f,6,96,float(f>=47));fichas(u,*args);fichas(u2,*args);al_=1-(u2-u)[...,0];u=np.dstack([u,al_])
-        if mv:u=RM(u,X,Y)
-        o=o*(1-u[...,3:])+u[...,:3]
-        global SLOT
-    # bolinha vazia que cai do letreiro, cresce e mergulha atras da serra
-    if 47<=f<72:o=bolinha(o,f,xw,yw)
+    c=.05*io(f,0,104,2)+.95*ent(f,104,134,2.4) if f<134 else 1.;return c,92+90*io(f,104,140,2)
+LET1=frase([('Falta ',F1,0),('uma cor.',F2,0)],164)[0];LET2=frase([('Agora ',F1,0),('sim.',F2,1)],164)[0];BT=432
+def _pt():
+    F=fonte(F2,164*4);a=Image.new('L',(600,900),0);ImageDraw.Draw(a).text((200,700),'.',font=F,fill=255,anchor='ls');y,x=np.nonzero(np.asarray(a)>127);return (x.mean()-200)/4,(y.mean()-700)/4,np.sqrt(len(x)/np.pi)/4
+pqx,pqy,PR=_pt();P1=(540+LET1[-1][2]+pqx,BT+pqy);P2=(540+LET2[-1][2]+pqx,BT+pqy);TINTA='#10242d'
+VM=c_('#e02a22')
+def cena1(f,quad=None):
+    c,p=cam1(f);bob=3.2*np.sin(f/30*2*np.pi*.42)+1.6*np.sin(f/30*2*np.pi*.71+1);p=p+bob*.5;xw=xx;yw=yy-p;t=f/30.
+    def cam(prof):s=1/(1-min(c/prof,.985));return PX_+(xw-PX_)/s,HZ+(yw-HZ)/s,s
+    al_=ss(f,74,106)
+    # ceu e morro
+    X,Y,_=cam(9.);dr=-f*.16*(1-ss(Y,560,790));o=RM(BG,X*2+dr*2,(Y+99*(1-ss(Y,-99,560)))*2,cv2.BORDER_REFLECT)
+    if al_>0:                                                    # o ceu perto da serra esquenta de leve junto
+        l=(o@G)[...,None];q=(al_*.30*ss(Y,250,760)*(1-ss(Y,800,900)))[...,None];o=np.clip(l+(o-l)*(1+q),0,1)*(1+q*np.array([-.05,.0,.07],'f4'))
+    # nevoa do mar, atras do portal, em duas camadas que deslizam
+    X,Y,_=cam(3.2);n=RM(NA,(X+700+f*.75)/4,Y/4,cv2.BORDER_REFLECT);n2=RM(NB_,(X+900+f*.4)/4,Y/4,cv2.BORDER_REFLECT)
+    nv=ss(Y*2+n*20+n2*52,1870,2310)*.985;nc=(NEV+np.array([.03,.035,.05],'f4')*ss(Y,1075,1280)[...,None])*(1+(.010*n+.034*n2)[...,None]);o=mix(o,nc,nv)
+    # mar: a propria foto, com a onda se mexendo
+    X,Y,s=cam(2.4);d=np.clip(Y-HZ,0,None);am=1.0+d*.030
+    w1=np.sin(X/(34+d*.55)-t*3.1+d*.020)+.6*np.sin(X/(71+d*.9)+t*2.0-d*.031+1.3);w2=np.sin(d/(9+d*.10)-t*4.2+X/(160+d))
+    dx=am*(.75*w1+.35*w2)+t*(1.2+d*.012);dy=am*(.50*w1+.75*w2)*np.clip(d/12,0,1)+bob*(.25+d/520)*np.clip(d/40,0,1)
+    m=RM(SEA,(X+dx)*2,(Y+dy)*2-2500,cv2.BORDER_REFLECT);lu=m@G
+    if f>=72:
+        # o vermelho entra na agua no ponto da queda e corre pela crista ate os pilares
+        T=f-72;q=np.hypot(X-556,(d-9)*9.5);an=np.sin((q-T*15)/11)*np.exp(-((q-T*11)/(26+T*6))**2)*np.exp(-T/16)*(d>0);m=m*(1+.55*an[...,None])
+        k=ss(np.exp(-(q/(40+T*17))**1.7)+.16*n+.5*(lu-.4),.30,.75)*ss(np.exp(-(q/(40+T*17))**1.7),.03,.30)*np.exp(-(T/17)**2)*np.clip(d/5,0,1)
+        m=mix(m,VM*(.42+1.0*np.clip(lu,0,1))[...,None],np.clip(k,0,.85))
+        Xg=PX_+(X-PX_)*s*(1-min(c,.9));ci=np.clip((Xg*2+n*14+(lu-.35)*110),0,2159).astype('i4');k=np.exp(-d/95)*COL[ci]*ss(f,76,92)*.40*ss(lu+.1*n,.10,.75)*(1-.7*ss(lu,.62,1.));m=mix(m,VM*(.35+.75*lu)[...,None],np.clip(k,0,.38))
+    o=mix(o,m,ss(Y+.6*n,HZ-4,HZ+3))
+    br=np.exp(-((Y-1283)/17)**2)*.40*np.clip(1+.35*n,0,1.6);o=mix(o,nc,br)
+    if quad is not None:o=quad(o,.25*n+.9*n2)
+    # letra no ceu
+    sl=1/(1-min(c,1.3)/1.7)
+    if f<126:
+        A1,_=desenha(LET1[:-1],164,540,BT,3,78,f,1.0);A2,K2=desenha(LET2[:-1],164,540,BT,89,999,f,1.2);A_=np.maximum(A1,A2);X=540+(xw-540)/sl;Y=HZ+(yw+bob*.5-HZ)/sl
+        u=np.zeros((H,W,3),'f4');u2=u+1;args=(214,[('#cfd6d8','Névoa'),('#2f5a6b','Petróleo'),('#d4301f','Vermelhão')],TINTA,f,6,96);fichas(u,*args);fichas(u2,*args);u=np.dstack([u,1-(u2-u)[...,0]])
+        A_=RM(A_,X,Y);K2=RM(K2,X,Y);u=RM(u,X,Y);o=mix(o,mix(np.broadcast_to(c_(TINTA),o.shape),np.broadcast_to(c_('#c9281a'),o.shape),r(K2,0,1)),A_);o=o*(1-u[...,3:])+u[...,:3]
     # portal
-    if c<.93:
-        s=1/(1-c);xt=540+(xw-540)/s;yt=HZ+(yw-HZ)/s;esc=kP/eP/(s*z);lv=0 if esc<1.35 else 1;q=2**lv
-        U=((xt/eP+228-XP)*kP)/q;V=((yt-Y0_)/eP-YP)*kP/q;t=r(RM(PMp[lv],U,V),.22,.78);tx=RM(PTp[lv],U,V)
-        yb=1726.;lw=(w-.35)*26;yr=2*yb-yt;ref=RM(PMp[2],((xt+lw*(1+(yt-yb)/160))/eP+228-XP)*kP/4,((yr-Y0_)/eP-YP)*kP/4)*ss(yt,yb-9,yb+5)*np.exp(-np.clip(yt-yb,0,None)/330)
-        o=mix(o,np.broadcast_to(c_('#17184c'),o.shape),ref*np.clip(1.12-.75*w,.12,.92))
-        sg=1.6*min(s,3);borda=np.clip((t-B_(t[np.clip(np.arange(t.shape[0])-int(2*min(s,3)),0,None)],sg))*1.5,0,1)*t;cor=rampa(np.clip(.5+tx*.55,0,1),[(0,'#0f1140'),(.5,'#1b1e5c'),(1,'#33387f')]);luz=mix(np.broadcast_to(c_('#8a6a86'),o.shape),np.broadcast_to(c_('#f4405a'),o.shape),al)
-        perto=.35+.65*np.exp(-np.abs(d-RS*.6)/420);cor=mix(cor,luz,np.clip(borda*perto*(.12+.5*al),0,.6))
-        molha=ss(yt,yb-34,yb-2);cor=cor*(1-.35*molha[...,None]);t=t*(1-ss(yt+(w-.4)*22,yb-3,yb+4));o=mix(o,cor,t*(1-ss(c,.80,.93)))
+    if c<.9:
+        X,Y,s=cam(1.);v=RM(VA,X*2,Y*2-1200);a=v[...,3]
+        if f>=74:
+            b=RM(NO,X*2,Y*2-1200);sg=np.random.default_rng(1);fr=1300-(1300-560)*io(f,73,107,1.7);R_=Y+n*7+9*np.sin(X/21)+abs(X-556)*.10-38
+            k=ss(R_-fr,-6,72);fio=np.exp(-((R_-fr-30)/26)**2)*b[...,3];cor=mix(v[...,:3],b[...,:3],k)*(1+.38*fio[...,None]*np.array([.15,.3,1.],'f4'))
+        else:cor=v[...,:3]
+        pe=ss(Y*2+n*18,2330,2570)*.20;cor=mix(cor,nc,pe*(1-ss(c,.3,.7)));o=mix(o,cor,a*(1-ss(Y+n*.5,1278.5,1281.5)*.9))
     return o
-def bolinha(o,f,xw,yw):
-    n=16;ac=np.zeros((H,W),'f4')
-    for k in range(n):
-        g=f+k/n*.4;u=ent(g,48,68,2.1);re=-34*np.sin(np.pi*r(g,47,54));sl=1/(1-cam1(g)[0]/1.45);x0=540+181.8*sl;y0=HZ+(323-HZ)*sl;x=x0+(540-x0)*io(g,48,66,2);y=y0+re+(HZ+RS+60-y0)*u;R=23+(RS-23)*io(g,49,68,2.2);lar=.95+3.9*(R-23)/(RS-23);d=np.hypot(xw-x,yw-y);an=(np.arctan2(yw-y,xw-x)/(2*np.pi)*14+g*.05)%1
-        ac+=r(lar-np.abs(d-R),-.7,.7)*r(.5-np.abs(an-.5),.09,.09+1.2*14/(2*np.pi*R))
-    ry=np.interp(xw[0],NX,np.minimum(RY,RY2))[None];return mix(o,np.broadcast_to(c_('#1d2163'),o.shape),ac/n*(yw<ry))
+COL=cv2.GaussianBlur((CA*GA)[1180:1260].mean(0)[None],(0,0),36)[0]
+# a cor como personagem: ponto da frase -> mar; ponto de "sim." -> guia a camera -> ponto do "?"
+def ponto(f):
+    """x, y, raio, cor(0 tinta, 1 vermelho)"""
+    def txt(P):
+        c,p=cam1(f);sl=1/(1-min(c,1.3)/1.7);return 540+(P[0]-540)*sl,HZ+(P[1]-HZ)*sl+p,sl
+    if f<72.01:
+        x,y,s=txt(P1);R=PR*s*sai(f,17,25,3)*(1+.55*np.sin(np.pi*r(f,44,54))+.25*ss(f,50,60));pre=-26*np.sin(np.pi*r(f,54,63));u=r(f,57,72)
+        return x+(556-x)*u**1.25,y+pre+(1286+cam1(f)[1]-y)*u**2.3,R*(1+.8*u),ss(f,44,50)
+    if f<97:return None
+    x,y,s=txt(P2) if f<112 else txt_(112);R=PR*sai(f,97,105,3)*(1+.5*np.sin(np.pi*r(f,97,107)));u=r(f,106,162)
+    if u>0:
+        k=[(x,y),(860,560),(300,1010),(560,1120),(QX_,QY_)];tt=[0,.16,.42,.66,1.];e=float(io(u,0,1,1.35));q=[np.interp(np.clip(e+z,0,1),tt,[a[j] for a in k]) for j in(0,1) for z in np.linspace(-.13,.13,9)*min(1,4*e,4*(1-e))];x=np.mean(q[:9]);y=np.mean(q[9:]);R=PR+(QR+2-PR)*u+11*np.sin(np.pi*r(f,108,152))
+    return x,y,R,1.
+def txt_(f):
+    c,p=cam1(f);sl=1/(1-min(c,1.3)/1.7);return 540+(P2[0]-540)*sl,HZ+(P2[1]-HZ)*sl+p,sl
+def poe_ponto(o,f,ob=.5):
+    mv=54<=f<72 or 106<=f<162;ob=.2 if f<72 else .35;n_=12 if mv else 1;ac=np.zeros((H,W),'f4');co=None
+    for k in range(n_):
+        q=ponto(min(f+k/n_*ob,162) if f>=72.5 else min(f+k/n_*ob,72))
+        if q is None:continue
+        ac+=r(q[2]-np.hypot(xx-q[0],yy-q[1]),-.8,.8);co=q[3]
+    if co is None:return o
+    return mix(o,np.broadcast_to(c_(TINTA)*(1-co)+(CAR if f>=106 else VM)*co,o.shape),ac/n_)
 # ------------------------------------------------ cena 2: lago
 L=np.load('lago.npz');LA=L['a'].astype('f4')/65535;LB=L['b'].astype('f4')/65535;LC=L['cal'].astype('f4');EL=1920/3240
 _n=g_.normal(size=(512,512)).astype('f4')
@@ -168,7 +169,7 @@ def lago(f,x0=None):
         fx=.5*RM(N2,(u*.35+t*3)%512,(v*1.6+t*16)%512,cv2.BORDER_WRAP)+.35*n;ba=np.exp(-(q/(46+T*13))**1.6)     # tinta: fiapos que seguem as ondas
         tinta=ss(ba+.34*fx+.30*onda,.40+T*.014,.86+T*.012)*np.exp(-(T/19)**2)*ag*ss(ba,.04,.30)
     X=(xq+dx)/EL+338;Y=(yq+dy)/EL
-    a=RM(LA,X,Y,cv2.BORDER_REPLICATE)
+    a=RM(LA,X,Y,cv2.BORDER_REFLECT)
     if f>=217:
         b=RM(LB,X,Y,cv2.BORDER_REPLICATE);D_=np.hypot(xq-IX,(yq-IY)*1.25)+GR*20;fr=1500*io(f,214,262,1.7);m=ss(fr-D_,-10,230);fio=np.exp(-((fr-D_-45)/60)**2)*RM(LC,X,Y)
         a=mix(a,b,m)*(1+.30*fio[...,None]*np.array([.2,.35,1.],'f4'))     # a frente vem molhada, um pouco mais viva
@@ -188,25 +189,24 @@ def escreve(o,co,n,ag,f,luz=1.):
 def gota(o,f,cen,Rg,rast=0):
     x,y=cen;d=np.hypot(xx-x,yy-y);return mix(o,np.broadcast_to(CAR,o.shape),r(Rg-d,-.8,.8))
 def tela(z):xq,yq=z;return xq,yq
-def tinge(a):                                                   # o lago visto por dentro do sol
-    l=a@G;return rampa(np.clip(l*1.55+.05,0,1),[(0,'#8c1236'),(.2,'#cf1f3c'),(.45,'#f5333f'),(.75,'#ff7a5c'),(1,'#ffd0a8')])
-RT=1115.
+zt0=1.0;QX_,QY_=540+(QX-540),(QY-50-960)+1010
 def quadro_(f):
-    if f<144:
-        def dentro(o,d,z,cy):
-            if f<114:return o
-            s=.80+.20*io(f,114,144,2);a,_,_,_=lago(f,(540+(xx-540)/s,960+(yy-960)/s));a=tinge(a);ed=r(RS-d,-.8,.8)*ss(f,114,138)*(1-.0*d);return mix(o,a,ed)
-        return cena1(f,dentro)
-    a,co,n,ag=lago(f)
-    if f<150 or 1:
-        pass
+    o=None
+    if f<136:
+        def dentro(o,n):
+            if f<108:return o
+            s=.72+.28*sai(f,110,146,3);a,_,_,_=lago(f,(540+(xx-540)/s,960+(yy-960-70*(1-sai(f,110,146,3)))/s));c,p=cam1(f);u=ent(f,108,136,1.9);cy=1075+p+(960-1075-p)*u
+            q=np.hypot((xx-548)/1.,(yy-cy)/1.75)+n*(16+60*u);R=1500*u+110*ss(f,108,118);m=(1-ss(q,R*.62-40,R+30));sg=1/(1-min(c,.97));m=m*np.maximum(ss(HZ+(yy-p-HZ)/sg,655,730),ss(c,.60,.86))
+            veu=np.exp(-((q-R*.85)/(60+R*.22))**2)*.50*(1-ss(f,121,132))*(1-.75*ss(yy,1290+p,1420+p))*np.maximum(ss(HZ+(yy-p-HZ)/sg,655,730),ss(c,.60,.86));o=mix(o,a,m);return mix(o,np.broadcast_to(NEV,o.shape),veu*ss(f,108,114))
+        o=cena1(f,dentro)
+        return poe_ponto(o,f)
+    if f<150:
+        s=.72+.28*sai(f,110,146,3);a,co,n,ag=lago(f,(540+(xx-540)/s,960+(yy-960-70*(1-sai(f,110,146,3)))/s) if s<.9999 else None)
+    else:a,co,n,ag=lago(f)
     o=escreve(a,co,n,ag,f) if f>=146 else a
-    # o sol encolhe ate virar o ponto do "?"
-    zt=1.0+.050*io(f,150,330,2);tx=lambda x,y:(540+(x-540)*zt,1010+(y-1010)*zt) if 0 else (540+(x-540)*zt,(y-50-960)*zt+1010)
+    zt=1.0+.050*io(f,150,330,2);tx=lambda x,y:(540+(x-540)*zt,(y-50-960)*zt+1010)
     alvo=tx(QX,QY)
-    if f<162:
-        u=io(f,143,162,2.4);R=np.exp(np.log(RT)+(np.log(QR+2)-np.log(RT))*u);w=1-(R-QR)/(RT-QR);cx=540+(alvo[0]-540)*w**1.5;cy=960+(alvo[1]-960)*w**1.5
-        d=np.hypot(xx-cx,yy-cy);m=r(R-d,-.9,.9);ti=mix(tinge(a),np.broadcast_to(CAR,o.shape),ss(u,.35,.8)*1.);o=mix(o,ti,m);hal=np.exp(-np.clip(d-R,0,None)/(20+R*.12))*.35*(1-m)*(1-ss(f,156,162));o=mix(o,np.broadcast_to(c_('#ff4a4a'),o.shape),hal)
+    if f<162:o=poe_ponto(o,f)
     elif f<216.5:
         sq=np.exp(-(f-162)/5)*np.cos((f-162)*.9)*.35;pu=1+.06*np.sin((f-162)/18*2*np.pi)
         t0=202;pos=lambda g:None
@@ -222,7 +222,7 @@ def quadro_(f):
             o=mix(o,np.broadcast_to(CAR,o.shape),ac/n_)
     return o
 def quadro(f):
-    n=24 if 124<=f<132 else 7 if 118<=f<144 else 1;o=sum(quadro_(f+k/n*.55) if n>1 else quadro_(f) for k in range(n))/n
+    n=16 if 124<=f<134 else 8 if 114<=f<124 else 1;o=sum(quadro_(f+k/n*.55) if n>1 else quadro_(f) for k in range(n))/n
     g=np.random.default_rng(f).normal(0,.0065,(H,W)).astype('f4');return np.clip(o+B_(g,.6)[...,None]*1.3,0,1)
 if __name__=='__main__':
     cv2.setNumThreads(1)
