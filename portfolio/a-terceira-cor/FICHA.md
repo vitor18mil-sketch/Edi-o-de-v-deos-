@@ -1,8 +1,25 @@
 # A terceira cor
 Pedido do Vitor (27/12/2026): vídeo no estilo de uma referência dele (duas cores básicas, a terceira revoluciona a imagem), bem autoexplicativo, com bastante luz e identidade própria. "Não quero que copie igualmente, as mesmas cores"; pesquisar outras combinações; templates prontos, não cena completa; não precisa ser carro.
-**Fase: direção nova pedida pelo Vitor em 28/12/2026 (cidade viva, ver logo abaixo). Prova de imagem da cidade em andamento; vídeo NÃO aprovado para produzir.**
+**Fase: a cidade com neon foi reprovada em 28/12/2026. Direção atual: lugares reais interligados (seção abaixo), prova de imagem enviada, aguardando ok.**
 
-## Direção nova (28/12/2026): a cidade que só tinha duas cores
+## Direção atual (28/12/2026): lugares reais, um dentro do outro
+Pedido dele: as imagens dos cartazes estavam melhores; "como se fosse entrando em cada cidade, os cenários interligados": um lago, uma rua, um prédio, "uma arquitetura", cada um com as suas cores. Mandou uma rolagem de paletas como gosto de cor: quase todas são tiradas de **foto real**, com luz e muitos tons, nunca cor chapada.
+- **Estilo:** filmagem e foto real editada. **Técnica principal:** a câmera entra num lugar e sai no próximo. **Apoio:** a terceira cor é tirada da própria foto e volta (separação de cor), letra curta.
+- **Texto:** "Falta uma cor." com um círculo vazio; a cor entra; "Agora sim."
+
+| Lugar | Duas cores | Terceira | Onde ela aparece | Foto (Pexels) |
+|---|---|---|---|---|
+| Lago | verde-lago + pedra | vermelho | barcos | 9407826 |
+| Rua | cal + folha | magenta | flores | 38706786 |
+| Prédio | azul-céu + carvão | laranja | teto | 3709351 |
+| Marca | preto + branco | roxo | logo oficial, na montagem | - |
+
+- **Ligação proposta:** a água do lago reflete a rua e a câmera atravessa o reflexo; na rua ela entra pela porta do fundo e sai no prédio; entra na parte preta do prédio e a logo acende.
+- **De fora:** neon, cidade em 3D, nome de cidade, rosto, marca real (apagar a plaquinha da rua).
+- Código: `prova/lugares.py` (as fotos não ficam no repositório).
+
+## Reprovada (28/12/2026): a cidade que só tinha duas cores
+**"Não gostei dessa ideia da rua e do neon, tá muito ruim."**
 Pedido dele: "algo mais genial, mais diferente. Com uma cidade, letreiros, e a cidade só existe essas duas cores"; "cenas livres, andando, não parada, como se fosse algo acontecendo mesmo"; "aí a terceira cor entraria, com LEDs"; "cores mais fluorescentes". Gostou do fundo do navio (céu laranja, silhueta azul).
 - **Frase única:** duas cores funcionam, a terceira acende tudo.
 - **Estilo:** cinema. **Técnica principal:** a terceira cor é um **bonde** que atravessa a cidade e acende o que está em volta. **Apoio:** câmera sempre andando; os letreiros da rua contam a história ("FALTA UMA COR"), sem legenda por cima.
