@@ -135,12 +135,17 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
                 if ty==0:
                     sul=ss(.02,.9,q2);al0*=1-.80*sul;al1*=1-.72*sul;al2*=1-.62*sul
                     e0+=.010*sul;e1+=.17*sul*(1+.8*fr);e2+=.22*sul*(1+.8*fr);bo=ss(.25,.95,q3);al0*=1-.8*bo;al1*=1-.8*bo;al2*=1-.75*bo
-                    ex=(rx-.272)/.0095;ez=(rz+.012)/.0068;er=np.sqrt(ex*ex+ez*ez)
-                    if er<5 and abs(ry)>.03:
-                        olh=np.exp(-er*er/3.2);k1=ss(1.05,.92,er);pr=.5+.5*np.cos((er-1.25)*6.5)*np.exp(-(er-1.2)*.8) if er>1.05 else 0.
-                        q_=(1-k1)*(1-.55*olh+.9*pr*olh);al0*=q_;al1*=q_;al2*=q_;e0*=1-olh;e1*=1-olh;e2*=1-olh
-                        if er<1.05:
-                            esp=1.2*k1;glo=70.;ii=ss(.95,.75,er)*ss(.42,.58,er);e0+=.040*ii;e1+=.024*ii;e2+=.012*ii;hh=np.exp(-((ex-.20)**2+(ez-.34)**2)*60);e0+=1.0*hh;e1+=1.15*hh;e2+=1.25*hh
+                    ex=(rx-.272)/.0098;ez=(rz+.012)/.0074;er=np.sqrt(ex*ex+ez*ez)
+                    if er<5.5 and abs(ry)>.03:
+                        # amêndoa: pálpebra de cima pesada, de baixo suave; o olho fica fundo e escuro
+                        cima=.60-.50*ex*ex-.10*ex;baix=-.66+.62*ex*ex;ab_=min(cima-ez,ez-baix);k1=ss(-.05,.09,ab_)*(abs(ex)<1.25)
+                        olh=np.exp(-er*er/3.6);fora=max(0.,-ab_);dob=np.exp(-((ez-cima-.30-.10*ex*ex)/.085)**2)*ss(1.7,.9,abs(ex))+.6*np.exp(-((ez-baix+.26)/.07)**2)*ss(1.5,.7,abs(ex))+.35*np.exp(-((ez-cima-.62)/.07)**2)*ss(1.6,.8,abs(ex))
+                        borda=np.exp(-((fora-.07)/.055)**2)*(1-k1)
+                        q_=(1-k1)*(1-.45*olh)*(1-.75*dob)+.05*borda;al0*=q_;al1*=q_;al2*=q_;d_=(1-.80*olh)*(1-.5*dob);e0*=d_*(1-k1);e1*=d_*(1-k1);e2*=d_*(1-k1)
+                        lz=np.exp(-((ez-cima-.17)/.09)**2)*ss(1.3,.4,abs(ex));e0+=.006*lz;e1+=.013*lz;e2+=.020*lz
+                        if k1>0:
+                            rr_=np.sqrt(ex*ex+(ez+.04)**2);so=ss(.0,.45,cima-ez);ii=ss(.62,.50,rr_)*ss(.24,.34,rr_)*(.7+.5*pn(np.arctan2(ez,ex)*5,rr_*3,2.));esp=1.2*k1;glo=90.
+                            e0+=k1*so*(.0012+.0065*ii);e1+=k1*so*(.0018+.0050*ii);e2+=k1*so*(.0032+.0060*ii);hh=np.exp(-((ex-.16)**2+(ez-.13)**2)*170)+.035*np.exp(-((ex+.16)**2/.16+(ez+.34)**2/.03));e0+=.75*hh;e1+=.90*hh;e2+=1.0*hh
                 st=pontos(rx,ry,rz,60.,.46,.052,7)*.9+pontos(rx,ry,rz,150.,.42,.070,17)*.42+pontos(rx,ry,rz,330.,.35,.09,27)*.13;fo=(1-.75*ven)
                 g=1.9*fo*(1-olh);st*=2.2*(1-olh);e0+=n0*g+st*fo*.80;e1+=n1*g+st*fo*1.0;e2+=n2*g+st*fo*1.1;fk=1.
             elif ty<20:                                                # arraia
