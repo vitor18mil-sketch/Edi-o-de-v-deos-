@@ -1,6 +1,6 @@
 # Ficha: Uma cena, seis mundos
 
-**Situação (29/12/2026): teste 1 (7,8 s) comentado pelo Vitor: "Ta ficando legal, mas quero mais identidade, mais coisas acontecendo, chamativas, cores, fontes de letras". Teste 2 (10,2 s, com o jogo) entregue, aguardando ok. Vídeo inteiro não produzido.**
+**Situação (29/12/2026): teste 2 comentado pelo Vitor: "Achei legal a ideia, só que o do basquete tá me incomodando os números e as listras na xícara, não está bem feita. Arrume isso e faça o resto". Pintura da xícara refeita e vídeo inteiro (27 s) entregue, aguardando ok.**
 
 ## Entender
 - **Para quem:** qualquer pessoa ou negócio que tenha uma filmagem comum no celular. Reels.
@@ -70,3 +70,15 @@ Seis fontes a mais do que o normal: exceção justificada, a letra é parte da t
 - **Material:** confete Pexels 8516640, fumaça Pexels 3051493. Sons do Freesound (CC0): 460241 louça, 494352 torcida, 402067 moeda, 679970 fita voltando. Música do ElevenLabs.
 - **Aprendido:** aplicar a cor em cada amostra do borrão (senão sobra contorno colorido); confete de trás passa por trás da letra e nenhuma peça da frente cruza o título.
 - Inspetor: 8,3, pagaria, antes das correções (confete cortado, contraste do vermelho, café chapado, letra coberta, som do gol, grave do suspense: tudo corrigido depois).
+
+## Vídeo inteiro: o que ficou (vale mais do que as tabelas acima)
+- **27 s, 810 quadros.** Ordem: cena crua, suspense, esporte, romance, jogo, documentário, comercial (2,4 s cada), os seis juntos (16,8 a 21,6 s), frase (21,3 a 23,8 s), assinatura (24 a 27 s).
+- **Pintura da xícara (`geo.py` e `pintura` em `filme3.py`):** número e listras são desenhados numa superfície que gira em volta da louça (perfil medido quadro a quadro), com a sombra e o brilho da própria foto. A listra fica perto da boca, onde a parede é reta; embaixo, a curva fazia a ponta invadir o pires.
+- **Romance:** casaco rosa antigo, luz quente, pétalas vermelhas, "Fica mais um pouco." (Great Vibes).
+- **Documentário:** casaco verde, sombra de folhas, "Xícara comum / Xicara vulgaris / hábito: voltar ao pires" (Marcellus e Instrument Serif itálica).
+- **Comercial:** casaco vermelho, mesa vinho, grãos de café, selo "Novo!", "Essa pausa é sua." (Shrikhand).
+- **Os seis juntos:** cada clipe sai da linha de edição e cresce até encher a tela; voltam a fita e pousam no mesmo instante (20,4 s).
+- **Frase:** "tudo" passa pelas letras dos seis mundos enquanto o cursor varre a linha.
+- **Assinatura:** mesma mesa, a mão foi embora, a luz baixa e a logo ilumina a xícara.
+- **Material:** Pexels 6278951 (cena), 8516640 (confete), 3051493 (fumaça), 9350531 (sombra de folhas), 30577403 (pétalas), 942733 (grãos). Sons do Freesound, CC0: 460241, 494352, 402067, 679970. Músicas originais do ElevenLabs, todas em lá menor e 100 batidas por minuto; a do final tem 1,2 s de silêncio no começo do arquivo, que precisa ser pulado.
+- **Inspetor:** 8,0 antes das correções. Corrigidos depois: listra fora da louça, borrão do número em cópias, anéis por cima da xícara, vermelho vazando, sobra da linha na grade, mancha na assinatura, silêncios no comercial, frase incompleta.
