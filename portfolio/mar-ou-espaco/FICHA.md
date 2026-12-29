@@ -24,3 +24,5 @@ Pedidos do Vitor (29/12/2026): ideia de "oceano ou espacial, com cores e movimen
 1080 × 1920, 30 s.
 
 Entrou durante a produção e combina: raios de luz de superfície (5 a 9,5 s) e galáxias pequenas ao fundo, que são as outras águas-vivas.
+
+**Versão 2 (29/12/2026, pedido do Vitor):** sem frases. Ficam só a logo e o @, pequenos. As letras da tabela acima valem só para a versão 1. Para refazer: `TX=[]` em `codigo/monta.py`.
