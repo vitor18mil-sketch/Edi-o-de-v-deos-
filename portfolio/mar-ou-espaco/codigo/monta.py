@@ -7,7 +7,7 @@ OURO=np.array([255,190,104.])/255;BR=np.array([245,245,240.])/255
 e=lambda a,b,t:(lambda x:1-(1-x)**4)(np.clip((t-a)/(b-a),0,1));ei=lambda a,b,t:(lambda x:x*x*x)(np.clip((t-a)/(b-a),0,1))
 # texto, tamanho, y do meio, entra, sai, letras douradas (índices)
 B=.625
-L=[("Espaço?",218,372,.18,3.5*B+.1,(6,)),("Ou mar?",218,372,8*B,12*B-.15,(6,)),("É o mesmo lugar.",150,1330,30*B,33.5*B,(15,)),("Olha de novo.",186,1345,43*B-.1,47.3*B,(12,))]
+L=[("Espaço?",218,372,.18,3.5*B+.1,(6,)),("Ou mar?",218,372,8*B,12*B-.15,(6,)),("É o mesmo lugar.",150,1356,31*B,34.4*B,(15,)),("Olha de novo.",186,1345,43*B-.1,47.3*B,(12,))]
 def prep(l):
     tx,s,y,a,b,o=l;f=SE(s*2);xs=[f.getlength(tx[:i]) for i in range(len(tx)+1)];x0=W-xs[-1]/2;G=[]
     for i,c in enumerate(tx):
@@ -49,6 +49,6 @@ if __name__=='__main__':
         cv2.imwrite(sys.argv[2],np.hstack(o))
     else:
         o,ps,crf=sys.argv[1],int(sys.argv[2]),sys.argv[3];fr=range(0,900,ps)
-        p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS/ps} -i - -i mus/final.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf {crf} -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -x264-params aq-mode=3:aq-strength=0.9:deblock=-1,-1 -c:a aac -b:a 256k -t 30 -movflags +faststart {o}'.split(),stdin=subprocess.PIPE)
+        p=subprocess.Popen(f'ffmpeg -y -v error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {FPS/ps} -i - -i mus/final.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf {crf} -maxrate 32M -bufsize 48M -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -x264-params aq-mode=3:aq-strength=0.9:deblock=-1,-1 -c:a aac -b:a 256k -t 30 -movflags +faststart {o}'.split(),stdin=subprocess.PIPE)
         for i in fr:p.stdin.write(junta(cv2.imread(f'q/{i:04d}.jpg'),i/FPS).tobytes())
         p.stdin.close();p.wait()

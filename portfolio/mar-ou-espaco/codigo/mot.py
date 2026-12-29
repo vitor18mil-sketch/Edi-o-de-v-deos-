@@ -129,9 +129,10 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
                 n0,n1,n2=nebula(rx*5.2+2,ry*5.2+1.5,rz*5.2,PAL)
                 if ty==0:ven=ss(.50,.24,abs(q1)+.12*fr)*ss(.72,.50,q0+.1*fr)
                 elif ty==2:ven=.55*ss(.1,-.4,q2)*ss(.95,.4,q0)
-                elif abs(ty)==1:ven=.40*ss(.15,-.35,q2+.5*fr)+.25*ss(.55,.98,q0+.2*fr)
+                elif abs(ty)==1:ven=.40*ss(.15,-.35,q2+.5*fr)*ss(.15,.45,q0)+.25*ss(.55,.98,q0+.2*fr)
                 else:ven=0.
-                po=pn(rx*620,ry*620,rz*620);arr=ss(.60,.92,rid(rx*20+3,ry*7,rz*7+fr,3))*ss(.0,.35,fr);m=(.70+1.0*fr+.22*po)*(1+1.6*arr)*.8;fk=.55;esp=.22;al0=(.006+.034*ven)*m;al1=(.012+.062*ven)*m;al2=(.022+.088*ven)*m
+                pp=ss(16.,6.,dd)*(.55*pn(rx*900,ry*900,rz*900)+.35*pn(rx*2100,ry*2100,rz*2100));fil=rid(rx*44+1,ry*44,rz*44+n0,3)
+                po=pn(rx*620,ry*620,rz*620);arr=ss(.60,.92,rid(rx*20+3,ry*7,rz*7+fr,3))*ss(.0,.35,fr);m=(.70+1.0*fr+.22*po)*(1+1.6*arr)*.8;fk=.55;esp=.22;m*=(1+.8*pp)*(1. if ty==0 else .62);al0=(.006+.034*ven)*m;al1=(.012+.062*ven)*m;al2=(.022+.088*ven)*m
                 if ty==0:
                     sul=ss(.02,.9,q2);al0*=1-.80*sul;al1*=1-.72*sul;al2*=1-.62*sul
                     e0+=.010*sul;e1+=.17*sul*(1+.8*fr);e2+=.22*sul*(1+.8*fr);bo=ss(.25,.95,q3);al0*=1-.8*bo;al1*=1-.8*bo;al2*=1-.75*bo
@@ -147,7 +148,7 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
                             rr_=np.sqrt(ex*ex+(ez+.04)**2);so=ss(.0,.45,cima-ez);ii=ss(.62,.50,rr_)*ss(.24,.34,rr_)*(.7+.5*pn(np.arctan2(ez,ex)*5,rr_*3,2.));esp=1.2*k1;glo=90.
                             e0+=k1*so*(.0012+.0065*ii);e1+=k1*so*(.0018+.0050*ii);e2+=k1*so*(.0032+.0060*ii);hh=np.exp(-((ex-.16)**2+(ez-.13)**2)*170)+.035*np.exp(-((ex+.16)**2/.16+(ez+.34)**2/.03));e0+=.75*hh;e1+=.90*hh;e2+=1.0*hh
                 st=pontos(rx,ry,rz,60.,.46,.052,7)*.9+pontos(rx,ry,rz,150.,.42,.070,17)*.42+pontos(rx,ry,rz,330.,.35,.09,27)*.13;fo=(1-.75*ven)
-                g=1.9*fo*(1-olh);st*=2.2*(1-olh);e0+=n0*g+st*fo*.80;e1+=n1*g+st*fo*1.0;e2+=n2*g+st*fo*1.1;fk=1.
+                g=1.9*fo*(1-olh)*(1+.55*pp)*(.80+.75*fil*fil)*(.18 if ty==3 else 1.);st*=2.2*(1-olh);e0+=n0*g+st*fo*.80;e1+=n1*g+st*fo*1.0;e2+=n2*g+st*fo*1.1;fk=1.
             elif ty<20:                                                # arraia
                 n0,n1,n2=nebula(rx*2.1+8,ry*2.1,rz*2.1+3,PAL);fr=fbm(rx*14,ry*14,rz*14,4);bx=pn(rx*70,ry*70,rz*70)*.06;nx+=bx;ny+=bx*.5
                 ay=abs(ry)
@@ -155,11 +156,11 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
                     if q2>-.02:
                         fo_=.20*fr+.05*pn(rx*60,ry*60,3.);om=ss(.135,.02,abs(rx-.23+.45*(ay-.2)+.35*fo_))*ss(.03,.15,ay+.3*fo_)*ss(.52,.28,ay+.4*fo_)*(.75+1.3*fr);om=min(1.,max(0.,om));al0=.005+.030*om;al1=.011+.052*om;al2=.021+.070*om;g=2.6*(1-.55*om);st=pontos(rx,ry,0.,30.,.40,.11,3)*(1-om)
                     else:
-                        br=ss(.98,.72,ay+.1*fr)*(.9+.4*fr);al0=.012+.10*br;al1=.024+.150*br;al2=.040+.185*br;g=.35;st=0.
+                        br=ss(.98,.72,ay+.1*fr)*(.9+.4*fr);al0=.008+.045*br;al1=.016+.072*br;al2=.028+.092*br;g=1.35;st=pontos(rx,ry,0.,30.,.40,.11,3)*.6
                         gu=0.
                         for kk in range(5):
                             cx=.20-.075*kk;dx=rx-cx-.12*(ay-.16);gu=max(gu,np.exp(-(dx/.010)**2)*ss(.09,.12,ay)*ss(.235,.205,ay))
-                        al0*=1-.93*gu;al1*=1-.9*gu;al2*=1-.86*gu;mn=ss(.26,.4,pontos(rx,ry,0.,15.,.22,.16,5))*ss(.10,-.05,rx);al0*=1-.85*mn;al1*=1-.82*mn;al2*=1-.8*mn
+                        al0*=1-.93*gu;al1*=1-.9*gu;al2*=1-.86*gu
                 else:al0,al1,al2=.007,.013,.024;g=.8;st=0.
                 fk=.8;esp=.25;e0+=n0*g+st*1.2;e1+=n1*g+st*1.5;e2+=n2*g+st*1.6
                 if ty==11 and False:pass
@@ -185,8 +186,8 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
             l=np.sqrt(nx*nx+ny*ny+nz*nz)+1e-9;nx/=l;ny/=l;nz/=l
             nv=nx*vx+ny*vy+nz*vz
             if nv<0 and ty>=20 and ty<30:nx=-nx;ny=-ny;nz=-nz;nv=-nv
-            nv=max(0.,nv);fre=(1-nv)**(5.5 if ty<19 else 3.2);ce=.5+.5*nz
-            aq=.22 if ty>=30 else 1.;c0=al0*aq*(AMB[0,0]*ce+AMB[1,0]*(1-ce))+e0;c1=al1*aq*(AMB[0,1]*ce+AMB[1,1]*(1-ce))+e1;c2=al2*aq*(AMB[0,2]*ce+AMB[1,2]*(1-ce))+e2
+            nv=max(0.,nv);fre=(1-nv)**(5.5 if ty<19 else 3.2)*((1-.92*ss(.50,.40,q1)*ss(.62,.54,q0)) if ty==0 else 1.);ce=.5+.5*nz
+            aq=.40 if ty>=30 else 1.;c0=al0*aq*(AMB[0,0]*ce+AMB[1,0]*(1-ce))+e0;c1=al1*aq*(AMB[0,1]*ce+AMB[1,1]*(1-ce))+e1;c2=al2*aq*(AMB[0,2]*ce+AMB[1,2]*(1-ce))+e2
             for m_ in range(len(LU)):
                 if ty>=30 and m_==0:continue
                 nl=nx*LU[m_,0]+ny*LU[m_,1]+nz*LU[m_,2];di=max(0.,(nl+.12)/1.12);hx_=LU[m_,0]+vx;hy=LU[m_,1]+vy;hz=LU[m_,2]+vz;hl=np.sqrt(hx_*hx_+hy*hy+hz*hz)+1e-6
@@ -195,7 +196,7 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
                 if m_==0 and cau>0 and ty<29 and nz>0:ca=1+cau*nz*caustica(px*1.1,py*1.1,t)*3.2
                 c0+=LC[m_,0]*(al0*di*ca+sp*.30+rm*.55);c1+=LC[m_,1]*(al1*di*ca+sp*.30+rm*.55);c2+=LC[m_,2]*(al2*di*ca+sp*.30+rm*.55)
             if ty>=30:
-                di=max(0.,nx*LU[1,0]+ny*LU[1,1]+nz*LU[1,2]+.30);at=(1-nv)**5.*di*1.8;c0+=at*.75;c1+=at*.55;c2+=at*.55
+                di=max(0.,nx*LU[1,0]+ny*LU[1,1]+nz*LU[1,2]+.30);at=(1-nv)**5.*di*1.8;az=(1-nv)**3*(1-min(1.,di))*.16;c0+=at*.75+az*.35;c1+=at*.55+az*.75;c2+=at*.55+az*1.1
             O[j,i,0]=c0;O[j,i,1]=c1;O[j,i,2]=c2
     return O
 class Malhas:

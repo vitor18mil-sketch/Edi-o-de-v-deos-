@@ -26,26 +26,26 @@ class Baleia:
         d+=.0032*np.clip(tub,0,1)
         boc=.86*np.pi/2+.34*np.clip(S/.21,0,1)**2+.0;db=abs(q)-(np.pi-boc-.18);ml=np.exp(-(db/.042)**2)*np.clip((.215-S)/.012,0,1);d-=.0030*ml
         X=.5-S;R=np.sqrt(Y**2+(Z-m)**2)+1e-6;Y=Y*(1+d/R);Z=m+(Z-m)*(1+d/R)
-        P=np.stack([X,Y,Z],-1).reshape(-1,3);at=np.stack([S,q/np.pi,pl*(-gr),ml],-1).reshape(-1,4)
+        P=np.stack([X,Y,Z],-1).reshape(-1,3);at=np.stack([S,abs(q)/np.pi,pl*(-gr),ml],-1).reshape(-1,4)
         V=[P];F=[grade(ns,nt)[:,::-1]];AT=[at];PT=[np.zeros(len(P))];n=len(P)
         # nadadeiras peitorais
         nu,nv=260,90
         for lado in(1,-1):
             u=np.linspace(0,1,nu);v=np.linspace(0,2*np.pi,nv,endpoint=False);U,Vv=np.meshgrid(u,v,indexing='ij')
-            c=ip(U,[0,.08,.25,.5,.75,.92,1],[.128,.118,.086,.068,.050,.030,.004]);le=.006*np.clip(np.cos(U*2*np.pi*8.5),-.2,1)*np.clip((U-.12)/.1,0,1)*np.clip((1-U)/.1,0,1)
-            sw=-.060*U-.075*U**2.2;xc=np.cos(Vv);th=.0125*(1-.72*U)*np.sin(Vv)*(1+.55*xc)*(1+1.3*np.exp(-U*7))
+            c=ip(U,[0,.18,.28,.38,.50,.66,.82,.94,1],[.040,.042,.050,.066,.076,.068,.050,.028,.004]);le=.0042*(.75+.35*np.sin(U*31))*np.clip(np.cos(U*2*np.pi*8.5+.6*np.sin(U*9)),-.3,1)*np.clip((U-.34)/.12,0,1)*np.clip((1-U)/.1,0,1)
+            sw=-.060*U-.075*U**2.2;xc=np.cos(Vv);th=.0125*(1-.72*U)*np.sin(Vv)*(1+.55*xc)*(1+1.5*np.exp(-(U/.33)**4)+1.2*np.exp(-((U-.22)/.07)**2))
             x=.200+sw+c*.5*xc+np.where(xc>0,le*xc,0);y=.300*U;z=th+.0*U
             P=np.stack([x,y,z],-1).reshape(-1,3);at=np.stack([U,xc,np.sin(Vv),0*U],-1).reshape(-1,4)
             V.append(np.stack([P[:,0],P[:,1]*lado,P[:,2]],1));F.append((grade(nu,nv) if lado>0 else grade(nu,nv)[:,::-1])+n);AT.append(at);PT.append(np.full(len(P),1.*lado));n+=len(P)
         # cauda
         for lado in(1,-1):
             u=np.linspace(0,1,220);U,Vv=np.meshgrid(u,v,indexing='ij')
-            fr=ip(U,[0,.1,.3,.6,.85,1],[-.462,-.470,-.492,-.527,-.562,-.590]);tr=ip(U,[0,.05,.16,.35,.6,.85,1],[-.530,-.541,-.566,-.574,-.578,-.585,-.592]);tr-=.0013*(np.cos(U*58)+.7*np.cos(U*131+1))*np.clip((U-.1)/.1,0,1)*np.clip((.95-U)/.1,0,1)
+            fr=ip(U,[0,.1,.3,.6,.85,1],[-.462,-.470,-.492,-.527,-.562,-.590]);tr=ip(U,[0,.05,.16,.35,.6,.85,1],[-.530,-.541,-.566,-.574,-.578,-.585,-.592]);tr-=.0011*(np.cos(U*37+.6)+.8*np.cos(U*83+1)+.5*np.cos(U*149)+.7*np.cos(U*15))*np.clip((U-.1)/.1,0,1)*np.clip((.95-U)/.1,0,1)
             xc=np.cos(Vv);x=(fr+tr)/2+(fr-tr)/2*xc;y=.176*U*(1-.0*U);z=.0098*(1-.85*U)*np.sin(Vv)*(1+.5*xc)
             P=np.stack([x,y,z],-1).reshape(-1,3);at=np.stack([U,xc,np.sin(Vv),0*U],-1).reshape(-1,4)
             V.append(np.stack([P[:,0],P[:,1]*lado,P[:,2]],1));F.append((grade(220,nv) if lado>0 else grade(220,nv)[:,::-1])+n);AT.append(at);PT.append(np.full(len(P),2.));n+=len(P)
         # dorsal
-        u=np.linspace(0,1,60);U,Vv=np.meshgrid(u,v,indexing='ij');c=.085*(1-U)**.8+.004;xc=np.cos(Vv);x=-.135-.052*U**1.3+c*.5*xc;z=.050+.036*U;y=.006*(1-.8*U)*np.sin(Vv)
+        u=np.linspace(0,1,60);U,Vv=np.meshgrid(u,v,indexing='ij');c=.085*(1-U)**.8+.004;xc=np.cos(Vv);x=-.135-.052*U**1.3+c*.5*xc;z=.050+.036*U;x=x+.012*np.exp(-U*9)*xc;y=(.0065*(1-.8*U)+.012*np.exp(-U*10))*np.sin(Vv)
         P=np.stack([x,y,z],-1).reshape(-1,3);V.append(P);F.append(grade(60,nv)[:,::-1]+n);AT.append(np.stack([U,xc,np.sin(Vv),0*U],-1).reshape(-1,4));PT.append(np.full(len(P),3.))
         b.V=np.concatenate(V).astype('f8');b.F=np.concatenate(F).astype(np.int32);b.A=np.concatenate(AT).astype('f4');b.T=np.concatenate(PT).astype('f4')
         for tp in np.unique(b.T):                       # todas as faces viradas para fora
@@ -61,6 +61,11 @@ class Baleia:
                     if np.sum(np.einsum('ij,ij->i',n[q],(cc-ref)[q]))<0:
                         ix=np.flatnonzero(m[b.F[:,0]])[q];b.F[ix]=b.F[ix][:,::-1]
             elif s_<0:ix=np.flatnonzero(m[b.F[:,0]]);b.F[ix]=b.F[ix][:,::-1]
+        # posição de textura: nadadeira na pose neutra e dorsal colada no lombo, para a pele seguir sem emenda
+        b.R=b.V.copy()
+        for l in(1,-1):
+            m=b.T==l;p=b.V[m];y=abs(p[:,1]);an=-.25;b.R[m]=np.stack([p[:,0],l*(.012+y*np.cos(an)),-.030+p[:,2]+y*np.sin(an)],1)
+        m=b.T==3;b.R[m,2]=ip(np.clip(.5-b.V[m,0],0,1),S0,TOP)+.06*(b.V[m,2]-.06)
         # olho
         b.olho=np.array([.5-.232,0,0])
     def pose(b,fase,amp=1.,nad=0.,arco=0.,gira=0.,abre=0.):
