@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:M;src:url(mo.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#07070b;font-family:M;color:#F5F5F0;overflow:hidden;position:relative}
+.a{position:absolute}#luz{inset:0;background:radial-gradient(700px 620px at 540px 640px,#7a36ff2e,#0000 70%),radial-gradient(900px 420px at 540px 1500px,#7a36ff14,#0000 70%)}
+#top{left:56px;right:56px;top:226px;height:56px;display:flex;align-items:center;gap:16px;font-size:24px;font-weight:500;color:#a9a7b6}
+#prev{left:270px;top:310px;width:540px;height:800px;background:#000;border-radius:10px;box-shadow:0 0 0 1.5px #2b2938,0 40px 120px #000;overflow:hidden}
+#tl{left:40px;right:40px;top:1180px;height:372px;background:#0e0d14;border-radius:14px;box-shadow:0 0 0 1.5px #22202d;overflow:hidden}
+.tr{position:absolute;left:0;right:0;height:1.5px;background:#1c1a25}
+.c{position:absolute;border-radius:7px;overflow:hidden;background-size:cover;box-shadow:0 0 0 1.5px #ffffff30 inset}
+.p{position:absolute;background-size:cover;border-radius:8px;box-shadow:0 20px 60px #000a}
+#ag{width:4px;background:#FFD60A;top:1172px;height:388px;border-radius:2px}
+</style><body><div class=a id=luz></div><div class=a id=top><img src=simbolo-transparente.png style="height:34px"><span>sem título</span><span style="margin-left:auto;font-variant-numeric:tabular-nums" id=tc></span></div>
+<div class=a id=prev></div><div class=a id=tl></div><div id=pc></div><div class=a id=ag></div>
+<script>
+const Q=new URLSearchParams(location.search),S=['gelo','tecido','cavalos','espaco'];let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const F={gelo:'l_gelo.jpg',tecido:'l_tec.jpg',cavalos:'l_cav.jpg',espaco:'l_nasa.jpg'};const cor={gelo:'#3f9ccb',tecido:'#e01a2b',cavalos:'#c9703f',espaco:'#3b66b0'};
+const E=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const tl=document.getElementById('tl'),pv=document.getElementById('prev'),pc=document.getElementById('pc');
+// pecas: cada uma nasce solta e pousa na linha do tempo
+const P=[];let x=14;for(let i=0;i<13;i++){const s=S[(i*3+Math.floor(i/4))%4],w=66+R()*20;P.push({s,x,w,y:118,h:92,t:i*.17,bx:R()*100,by:s=='espaco'?92:20+R()*60,ox:-150+R()*1150,oy:-60+R()*1050,r:-24+R()*48,k:1.7+R()*1.9});x+=w+4}
+const T=[];for(let i=0;i<38;i++)T.push({x:14+R()*900,w:40+R()*110,y:[22,66][i%2],t:.2+i*.075,s:S[(i*5+1)%4],ox:R()*1080,oy:R()*1150});
+window.quadro=t=>{pc.innerHTML='';tl.innerHTML=[60,106,220,296].map(y=>`<i class=tr style="top:${y}px"></i>`).join('');pv.innerHTML='';
+ const vazio=Q.get('v');document.getElementById('tc').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+':'+String(Math.floor(t%1*30)).padStart(2,'0');
+ if(vazio){pv.innerHTML='<div class=a style="inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:500;font-size:62px;line-height:1.12;letter-spacing:-.03em">Todo vídeo<br>começa<br>vazio.</div>';document.getElementById('ag').style.left='58px';return}
+ document.getElementById('ag').style.left=(58+t*250)+'px';
+ // previa: o mundo se monta em pedacos
+ const f=['gelo','cavalos','tecido'][0];const N=5;for(let i=0;i<N;i++){const e=E((t-1.55-i*.16)/.5),yy=i*160;pv.innerHTML+=`<div class=a style="left:${(1-e)*(i%2?620:-620)}px;top:${yy}px;width:540px;height:161px;background:url(s_gelo.jpg) 0 ${-yy-80}px/540px auto"></div>`}
+ let h='';const po=(b)=>`<div class=c style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;background-image:url(${F[b.s]});background-position:${b.bx}% ${b.by}%;background-size:${b.w*2.4}px auto"></div>`;
+ for(const b of P){const e=E((t-b.t)/.85);if(t<b.t-.25)continue;if(e>=1){tl.innerHTML+=po(b);continue}
+  const k=b.k*(1-e)+e,cx=(b.ox+150)*(1-e)+(40+b.x+b.w/2)*e,cy=(b.oy+200)*(1-e)+(1180+b.y+b.h/2)*e-Math.sin(e*Math.PI)*90;h+=`<div class=p style="left:${cx-b.w*k/2}px;top:${cy-b.h*k/2}px;width:${b.w*k}px;height:${b.h*k*(1+.5*(1-e))}px;transform:perspective(1200px) rotateY(${b.r*1.6*(1-e)}deg) rotate(${b.r*(1-e)}deg);background-image:url(${F[b.s]});background-position:${b.bx}% ${b.by}%;background-size:${b.w*k*2.4}px auto;opacity:${Math.min(1,(t-b.t+.25)*5)}"></div>`}
+ for(const b of T){const e=E((t-b.t)/.6);if(t<b.t)continue;const st=`width:${b.w}px;height:32px;border-radius:6px;background:${cor[b.s]}`;if(e>=1)tl.innerHTML+=`<div class=a style="left:${b.x}px;top:${b.y}px;${st}"></div>`;else tl.innerHTML+=`<div class=a style="left:${b.x}px;top:${b.y}px;${st};transform-origin:0 0;transform:scaleX(${e})"></div>`}
+ const w=Math.min(960,t*330);let o='';for(let i=0;i<w/7;i++){const a=(8+30*Math.abs(Math.sin(i*.37)*Math.sin(i*.09+1))+16*Math.abs(Math.sin(i*2.1)));o+=`<rect x=${14+i*7} y=${40-a/1.3} width=4 height=${a*1.54} rx=2 fill="#8f5bff"/>`}tl.innerHTML+=`<svg class=a style="left:0;top:252px" width=1000 height=90>${o}</svg>`;// recortes que atravessam a tela
+ const u=t-2.12;h=`<img class=a src=k_tec.png style="width:1500px;left:${-330-u*900}px;top:${520+u*300}px;transform:rotate(${-7-u*20}deg)">`+h+`<img class=a src=k_ast.png style="width:250px;left:${770+u*500}px;top:${330-u*260}px;transform:rotate(${17+u*40}deg)">`;pc.innerHTML=h};
+quadro(+Q.get('t')||0)</script>

@@ -100,3 +100,9 @@ Dez já tinham vindo na segunda leva (160800, 160802, 160799, 160804, 160805, 16
 O que quase todos têm em comum: algo que se repete e se transforma, uma paleta só e a volta ao começo. Foi a base de `portfolio/mar-ou-espaco/`.
 
 **Ideias guardadas, ainda não produzidas:** "Quase foi pro lixo" (papel amassado que vira obra) e "Você tem 3 segundos." (relógios).
+
+## Quarta leva: 2 vídeos (29/12/2026)
+| Arquivo | O que é | O que ensina | Situação |
+|---|---|---|---|
+| 1000161217 | tela de edição que se monta e vira comercial de videogame | a construção é o gancho; os símbolos da marca abrem as trocas; uma palavra por mundo, atrás do personagem | usar: `portfolio/comeca-vazio/` |
+| 1000161220 | mesmo autor, comercial de app de música | as peças do próprio produto (botão, barra, letra) viram transição; pausa quase preta antes do logo | usar: ferramentas de edição como transição |
