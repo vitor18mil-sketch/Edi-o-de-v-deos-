@@ -49,3 +49,31 @@ Fora da lista: mãos que trocam a cor e as peças de um carro na cena. Depende d
 | Remotion | motor de vídeo em React | grátis para pessoa física e empresa de até 3 pessoas | só por busca |
 | Mixkit | templates de After Effects, Premiere, DaVinci e Final Cut | licença gratuita própria; texto ainda não lido | não abre aqui, só no computador com o programa |
 | Eyecandy | mais de 5.000 exemplos de técnicas visuais | só referência, não usar os clipes | só por busca |
+
+## Segunda leva: 19 vídeos e 1 imagem (28/12/2026)
+Uma lição de cada um. **Usar** = já entrou na skill `direcao-visual`. **Guardado** = técnica para um próximo vídeo. O número é o do arquivo que o Vitor mandou. Valem as mesmas regras: copiar a técnica, nunca o vídeo.
+
+| Arquivo | O que é | O que ensina | Situação |
+|---|---|---|---|
+| 160805 | filme de app criativo | um anel de fotos vira anel de cores, a cor escolhida tinge a tela toda, e o anel termina como logo | guardado: "a cor escolhida pinta o mundo" |
+| 160804 | filme de app de música | uma fita de luz liga todas as cenas; a palavra passa de cinza a branco quando é dita | guardado: fita de luz como fio condutor |
+| 160807 | aula de 20 estilos de design | lista ao lado que se completa: a pessoa fica até o fim para ver o último | usar (layout "lista que se completa") |
+| 160802 | silhuetas com textura | a silhueta recortada vira janela e a textura dentro troca na batida | guardado |
+| 160800 | portfólio de editor | a câmera mergulha no celular e o fundo inverte de preto para branco na virada | usar (câmera "mergulho"); inversão guardada |
+| 160799 | colagem gótica | molduras em espiral, câmera recua girando; rasgo de tinta abre outro mundo | usar (recuo com giro); rasgo guardado para terror e história |
+| 160792 | fone em 3D | a mesma forma troca de material (raio-X, vidro, gelo, pedra); macro com luz rasante; fundo na cor do produto | usar (luz e material) |
+| 160755 | três templates de motion | creme, preto e vermelho; serifada itálica, texto miúdo e um objeto recortado | usar (trio "Papel e tinta", layout "revista") |
+| 160753 | viagem filmada no celular | tela dividida em quadros que se preenchem; a silhueta fica e o céu troca | guardado |
+| 160763 | legenda grande com pessoa | palavra-chave atrás da cabeça, na cor de um objeto da cena | usar (layout "pessoa e legenda") |
+| imagem | 2 cores contra 3 cores | a terceira cor é oposta, pequena e vira luz | usar (base da regra de cor) |
+| 159910 | aula das 3 cores | duas cores ficam boas; a terceira faz parar para olhar. Medido: 70, 10 e 10% | usar (base da regra de cor) |
+| 159696 | logo em tudo | o logo fica parado no centro e o mundo troca atrás, em preto e branco | usar (layout "marca parada") |
+| 159660 | showreel de 88 s, estilo jogo | muitos estilos só funcionam com um tema costurando (cartucho, fases, "nível 1"); 114 trocas fortes | guardado: showreel em fases |
+| 159662 | pôster vivo | imagem quase parada e só a **luz** pisca e muda de cor na batida (66 trocas em 16 s) | guardado. Cuidado: pisca demais, limitar a 3 clarões por segundo |
+| 159359 | vendedora de agência | letra em arco em volta da cabeça, tamanhos muito diferentes, uma cor quente só | usar (letra em arco) |
+| 159361 | agência de imóveis | o trio (preto, vermelho, creme) segura cenários muito diferentes; a imagem mostra o que a fala diz | usar (um trio por vídeo) |
+| 159357 | comercial de lata, feito com IA | cada item do rótulo abre uma cena; contador de conteúdo cai até o fim e prende | guardado: "o rótulo conta a história" e contador |
+| 159354 | corte de entrevista | fina, pesada e manuscrita na mesma frase; número subindo atrás da pessoa | guardado: número que conta atrás da pessoa |
+| 157732 | desenho e resultado | rascunho à mão ao lado do vídeo pronto, sincronizados | já era o template 7; guardado para bastidor |
+
+Como foi visto: 1 folha de quadros por vídeo, cor e trocas medidas em todos, fala transcrita em 8 (as outras são só música ou não foram ouvidas). A contagem de trocas inclui clarões de luz, não só cortes.
