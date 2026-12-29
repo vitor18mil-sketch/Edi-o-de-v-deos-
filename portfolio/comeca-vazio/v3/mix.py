@@ -1,11 +1,11 @@
 import numpy as np,librosa,soundfile as sf,pyloudnorm as P
 from pedalboard import Pedalboard as B,Reverb,HighpassFilter as H,LowShelfFilter as L,PeakFilter as K,Limiter
-s=44100;D=28.0;N=int(D*s)
+s=44100;D=29.2;N=int(D*s)
 def le(f,**k):
     y,_=librosa.load(f,sr=s,mono=False,**k);return (np.stack([y,y]) if y.ndim==1 else y).astype('f4')
 m=le('rf/m.wav',offset=3.735);n=int(.03*s);m[:,:n]*=np.linspace(0,1,n);q=int(.20*s);T=m.shape[1]
 cauda=np.zeros((2,N),'f4');cauda[:,T-int(.55*s):T]=m[:,-int(.55*s):]*np.hanning(int(.55*s)*2)[:int(.55*s)]
-cauda=B([Reverb(room_size=.88,damping=.45,wet_level=.55,dry_level=0,width=1)])(cauda,s);f=np.ones(N);a=int(26.2*s);f[a:]=np.linspace(1,0,N-a)**1.5;cauda*=f
+cauda=B([Reverb(room_size=.88,damping=.45,wet_level=.55,dry_level=0,width=1)])(cauda,s);f=np.ones(N);a=int(26.6*s);f[a:]=np.linspace(1,0,N-a)**1.5;cauda*=f
 M=np.zeros((2,N),'f4');m[:,-q:]*=np.linspace(1,0,q)**.8;M[:,:T]=m;M=B([H(30),L(75,-1.5),K(420,1.2,.7)])(M,s)+cauda
 X=np.zeros((2,N),'f4')
 def poe(f,t,pk,pico=None,g0=0,pan=0,corta=None):
@@ -19,7 +19,7 @@ for i in range(8):poe('b/puxa_%d.mp3'%(3 if i%2 else 1),4.62+i*.17+.2,-25,pan=(-
 for t in(6.3,6.58,6.86):poe('b/encaixa_1.mp3',t,-19)
 poe('fs/mouseclick_534103.mp3',7.12,-13,.031,corta=.12)
 X=B([H(120),Reverb(room_size=.35,damping=.6,wet_level=.10,dry_level=.95)])(X,s)
-X*=2.0;me=P.Meter(s);g=10**((-15-me.integrated_loudness(M.T))/20);o=M*g+X
+X*=3.7;me=P.Meter(s);g=10**((-15-me.integrated_loudness(M.T))/20);o=M*g+X
 for _ in range(3):o=o*10**((-15-me.integrated_loudness(o.T))/20);o=B([Limiter(-3.4,90)])(o,s) if np.abs(o).max()>10**(-3.4/20) else o
 pk=np.abs(librosa.resample(o,orig_sr=s,target_sr=4*s)).max();print('LUFS',round(me.integrated_loudness(o.T),2),'pico',round(20*np.log10(pk),2))
 for a,b in((0,2),(2,4.6),(4.7,8.6),(8.8,12.4),(12.5,16.4),(16.7,20.6),(20.6,22.4),(22.6,24.4),(24.5,25.5),(25.7,28)):

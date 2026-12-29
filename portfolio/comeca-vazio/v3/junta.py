@@ -11,6 +11,6 @@ def um(n):
     o+=(np.random.default_rng(n).random((1920,1080,1))-.5)*.02;cv2.imwrite(f'v/fi/{n:04d}.jpg',np.clip(o*255,0,255).astype('u1'),[1,97])
 def mix(a,b,t):return a+(b-a)*t
 if __name__=='__main__':
-    L=[int(x) for x in sys.argv[1:]] or range(265)
+    L=[int(x) for x in sys.argv[1:]] or range(264)
     L=[n for n in L if os.path.exists(f'v/pu/{n:04d}_0.jpg')]
     with P(2) as x:list(x.map(um,L));print(len(L))
