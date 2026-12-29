@@ -106,3 +106,7 @@ O que quase todos têm em comum: algo que se repete e se transforma, uma paleta 
 |---|---|---|---|
 | 1000161217 | tela de edição que se monta e vira comercial de videogame | a construção é o gancho; os símbolos da marca abrem as trocas; uma palavra por mundo, atrás do personagem | usar: `portfolio/comeca-vazio/` |
 | 1000161220 | mesmo autor, comercial de app de música | as peças do próprio produto (botão, barra, letra) viram transição; pausa quase preta antes do logo | usar: ferramentas de edição como transição |
+
+**Segunda leitura das duas (29/12/2026), depois da reprovação do "ponto amarelo":** a tela convence pela densidade (texto miúdo, trilhas com nome, medidores vivos, miniaturas reais que passam de cinza a colorido, vários cursores ao mesmo tempo), não pelo monitor; cada cena tem **uma cor só, muito saturada**; a forma de luz cresce e vira a janela da próxima cena; tudo converge num clarão antes do mergulho. As duas músicas têm o mesmo pulso (86, sensação de 172) e a segunda abaixa por 2 s e volta.
+
+**Técnica nossa que nasceu daqui: pele que vira pele.** Mergulhar na textura de um bicho até as manchas virarem as manchas do outro (pena de coruja → casco de tartaruga → escama de camaleão → pena de pavão), trocando primeiro as partes escuras e com o mesmo giro de câmera. A luz da marca ilumina a foto pelo relevo dela mesma.

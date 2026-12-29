@@ -65,3 +65,20 @@ Passagens: tela → gelo (mergulho na prévia), gelo → neve (corte da lâmina)
 
 Fora: símbolos e menus de videogame, triângulo antes do fim, neon, túnel, marca, rosto, preço, cidade.
 
+
+# Direção 3: "Uma coisa vira outra" (29/12/2026)
+
+A direção 2 foi **reprovada**: "não ficou igual ao primeiro", o começo não parece tela real de edição, imagens, cores e trocas abaixo da referência; a frase do ponto "tá muito ruim", "você tá focando muito em colocar legendas e não em editar um vídeo bom. Eu quero mais edição e menos legenda". Pedidos seguintes: **sem mão, sem mesa, sem computador filmado** (só o que está dentro da tela); efeitos de clique e arraste no começo; jogos de luz; várias imagens passando e se conectando; música **cantada**, mais acelerada, que abaixa, abre no reverb e volta.
+
+- **Estilo:** rajada (uma coisa vira outra). **Frase na tela: nenhuma.** Só a logo no fim.
+- **Técnica principal:** uma textura ou forma da imagem vira a seguinte (azul do peito do pavão vira mar; casco vira pele do camaleão; olho gira e abre). **Apoio 1:** pedaços e recortes saltam do quadro na batida. **Apoio 2:** luz que atravessa e revela.
+- **Tela de edição:** programa completo e denso (menus, biblioteca, trilhas com nome, medidores, escopos), visto de perto, com a câmera passeando; cursor clica, arrasta e solta de verdade.
+- **Imagem:** bicho como personagem, **uma cor dominante por cena**. Vídeo real em 4K (Pexels 8051173 coruja, 15099714 tartaruga, 3191352 camaleão, 7242899 pavão) e foto real em alta na rufada e no final (792381 tigre, 1335971 betta, 2954458 arara, 12048492 zebra, 40330580 flamingo, 2759315 onça, 2222452 tucano, 2270848 leão).
+- **Fio condutor:** a luz roxa da marca. Nasce no rastro do cursor, dá a volta em cada bicho, ilumina a pele de verdade e termina em volta da logo.
+- **Música:** escolhida pelo Vitor em 29/12/2026: "Training Season", ao vivo no Royal Albert Hall, trecho a partir de 0:54 (na gravação dele, usar só da **segunda** entrada, em 3,74 s; ele começou duas vezes sem querer). Antes ele recusou 3 músicas originais de 150 batidas; 5 amostras no pulso das referências (86) ficaram sem resposta. Música de catálogo: a edição é sincronizada com ela, mas a publicação precisa da faixa liberada no próprio aplicativo, e não serve para anúncio.
+- **Mapa do tempo (segundos do filme):** 0 a 4,7 voz sozinha (cliques e arrastes na tela) · 4,7 a 8,8 silêncio que incha (tudo entra na linha do tempo, câmera mergulha no visor) · 8,81 pancada grave: coruja vira a cabeça e abre em leque · 12,48 segunda pancada: pena vira casco, tartaruga, faixas de outros mundos · 16,72 entra a batida (123 por minuto): camaleão muda de cor em cada uma · 18,67 pavão se multiplica · 20,62 rufada: 8 bichos, meia batida cada, um saindo de dentro do outro · 22,5 só a voz: leão no escuro · 24,48 explosão: todos juntos · 25,94 a luz baixa e a logo acende na frente deles.
+- **Efeitos:** clique de mouse, pegar, arrastar, encaixar: gravação real (CC0), só na abertura; depois, a música manda.
+
+Fora: frases, ponto amarelo como guia, mesa, mão, monitor, neon, símbolo de jogo, foto parada (as fotos só entram em movimento rápido ou no quadro final).
+
+**Aprendido na referência:** a tela dele convence pela densidade (textos miúdos, trilhas nomeadas, medidores vivos, miniaturas reais que passam de cinza a colorido, vários cursores ao mesmo tempo); cada cena tem uma cor só, muito saturada; a forma de luz cresce, vira janela e traz a próxima cena; tudo converge num clarão antes do mergulho.
