@@ -9,6 +9,14 @@
 - **Gancho (funciona no mudo):** botoeira de elevador com um bilhete colado: "Não aperte o último!". Alguém aperta. O que tem lá em cima só aparece no fim.
 - **Comentário natural:** "em qual andar você descia?"
 
+## História (passo 0 do diretor)
+Três ideias pensadas: (1) uma porta de geladeira que dá em lugares diferentes, descartada por parecer truque solto; (2) um rolo de fita que desenrola mundos, descartada por não ter pergunta; (3) **o elevador proibido, escolhida**: tem alguém dentro (quem assiste), um desejo (ver o último andar), um obstáculo (ele para em todos os outros) e um final que o começo preparou.
+- **Regra própria do vídeo:** o que tem no andar entra na cabine e deixa marca. A cabine começa limpa e chega ao topo chamuscada, com neve no canto e névoa no chão.
+- **Nunca para:** porta aberta, a câmera anda; porta fechada, a cabine sobe. O visor contando os andares segura até o fim.
+
+## Cores (skill direcao-visual)
+Fundo aço escuro, apoio creme (bilhete, visor), destaque roxo, sempre luz e só no botão proibido e na seta. Dentro da porta, cada mundo fica na cor natural da filmagem: a troca de cor é a história.
+
 ## Estilo: cinema (um cenário só, uma pergunta)
 - **Principal:** a porta que abre. O elevador é sempre o mesmo e cada andar é um mundo gigante.
 - **Apoio 1:** a luz de cada mundo entra e bate no aço, no chão e no corrimão de verdade (cálculo de luz, não filtro).
