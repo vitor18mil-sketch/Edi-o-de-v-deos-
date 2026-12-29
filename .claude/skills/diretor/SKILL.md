@@ -8,6 +8,16 @@ Pedido do Vitor (26/12/2026): "Sempre analise o estilo de vídeo que vai produzi
 
 **Sem ficha pronta, não se renderiza, não se gera música e não se baixa material.** Prova rápida de imagem para decidir a ficha pode.
 
+## Passo 0: pensar como criador de animação profissional (regra permanente, 29/12/2026)
+Pedido do Vitor: "mude seus pensamentos para um criador de animações profissionais... sempre buscando melhores roteiros e direção... fazer o público se impressionar". Ele ajuda no roteiro e na produção; a direção é responsabilidade de quem produz.
+1. **Mergulhar no cliente.** Do perfil sai uma lista do que só ele tem: o que mais posta, o post que mais rendeu, o lugar, a cidade, a gíria, o prato, a tradição. Depois, pesquisar fora do perfil (site, notícias, humor local, símbolos). O que serviria para qualquer concorrente não entra como centro.
+2. **Escrever 3 histórias, ficar com 1.** Descartar a primeira que vier se ela pareceria igual com o nome de outro cliente.
+3. **História com alguém dentro:** quem é, o que quer, o que atrapalha, como piora ou surpreende a cada cena, e um final que o começo preparou. Objeto que só se mexe não é história.
+4. **Uma transformação com regra própria** (a assinatura do vídeo) que leva de um cenário a outro. Pelo menos 3 cenários diferentes em vídeo de 20 s ou mais.
+5. **Não se repetir:** comparar com os vídeos já entregues. Se dois destes forem iguais, mudar: personagem, lugar, luz, hora do dia, câmera, letra, final.
+6. **Imagem parada antes de animar.** Primeiro a luz, as cores, a letra e o personagem; só depois as horas de produção.
+7. **Teste do cliente:** ele se reconhece nos primeiros 3 s? Mostraria para um amigo sem ninguém pedir?
+
 ## Passo 1: entender o vídeo
 Responder em uma linha cada:
 - Para quem é e onde vai passar?
