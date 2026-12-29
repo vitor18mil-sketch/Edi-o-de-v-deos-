@@ -80,3 +80,23 @@ Como foi visto: 1 folha de quadros por vídeo, cor e trocas medidas em todos, fa
 
 ## Template nosso: a porta que abre (29/12/2026)
 Um lugar fechado e sempre igual (elevador) com uma proibição na abertura; cada porta que abre é um mundo filmado, com a luz e um pedaço dele entrando; um contador segura até o segredo final. Trocar bilhete, mundos, palavras e final. Código em `portfolio/o-ultimo-andar/teste/`. **Reprovado pelo Vitor em 29/12/2026**: filmagem dentro de cenário 3D não se conecta.
+
+## Terceira leva: 20 vídeos (29/12/2026)
+Dez já tinham vindo na segunda leva (160800, 160802, 160799, 160804, 160805, 160807, 160792, 160763, 160755, 160753). Os novos:
+
+| Arquivo | O que é | O que ensina | Situação |
+|---|---|---|---|
+| 160751 | borboletas que se multiplicam | uma forma só se repete com pequena variação, a mudança se espalha do centro e no fim a câmera recua e revela o todo: a melhor estrutura **hipnótica** | usar: repetição, variação e revelação |
+| 160749 | escala do cosmo | cada mundo tem a sua cor e o último volta ao primeiro: loop | usar: o fim é o começo |
+| 160790 | pôsteres escuros | 46 trocas em 9,5 s sem virar bagunça porque tudo é preto e laranja; a palavra fica pequena e uma vez explode | guardado: uma paleta costura imagens soltas |
+| 160808 | tocador de música com clipes | a moldura fica fixa e só o conteúdo troca; a letra entra linha por linha | guardado: moldura fixa |
+| 160823 | tocador, outra música | luz quente e baixa; a linha cantada fica grande e clara, as outras apagadas | guardado: legenda que acende |
+| 160757 | visita a um imóvel | número forte nos primeiros segundos, câmera voa de um cômodo a outro, palavra grande atrás da pessoa, pede uma palavra no comentário | guardado: comentário com palavra-chave |
+| 159913 | notebook com sites de bebida | a cor da tela ilumina o quarto; o gesto da mão causa a troca | guardado: gesto que causa a troca |
+| 159911 | 5 ferramentas grátis | lista com contador e tela dividida entre fala e animação | guardado (layout "lista que se completa") |
+| 159916 | "a IA substitui o editor?" | três vídeos em pé rodando juntos e a volta ao título fecha o loop | guardado: três telas ao mesmo tempo |
+| 159908 | "o cliente só pediu um motion simples" | frase irônica parada na tela, rosto no escuro, e só depois o resultado: humor como gancho | guardado: bom para mostrar trabalho pronto |
+
+O que quase todos têm em comum: algo que se repete e se transforma, uma paleta só e a volta ao começo. Foi a base de `portfolio/mar-ou-espaco/`.
+
+**Ideias guardadas, ainda não produzidas:** "Quase foi pro lixo" (papel amassado que vira obra) e "Você tem 3 segundos." (relógios).
