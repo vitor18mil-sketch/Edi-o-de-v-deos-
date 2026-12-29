@@ -1,0 +1,22 @@
+exec(open('somt.py').read().split("M=np.zeros")[0].replace('T=7.8','T=10.2'))
+M=np.zeros((2,n));X=np.zeros((2,n));m3=L('m3');m1=L('m1');j=L('j3');lu=lambda y:pl.Meter(sr).integrated_loudness(y.T)
+B1=ini(m3,4.84,.06);E1=ini(m1,14.445,.06)+.055;J1=ini(j,.045,.045);print('ataques',B1,E1,J1)
+su=ate(m3,B1-2.4,B1+2.4);es=ate(m1,E1-.004,E1+2.42);jo=ate(j,J1-.004,J1+3.0)
+rv=lambda y:Pedalboard([Reverb(room_size=.8,wet_level=1,dry_level=0)])(np.pad(y[:,-int(.8*sr):],((0,0),(0,int(1.2*sr)))).astype('f4'),sr)[:,int(.8*sr):]
+su=Pedalboard([LowShelfFilter(75,-7),PeakFilter(260,4.5,.5),PeakFilter(900,4.,.6)])(su.astype('f4'),sr);es=es.copy();gs=-18.5-lu(su[:,int(2.4*sr):]);ge=-14.5-lu(es);gj=-15.2-lu(jo)
+poe(M,fade(su,.05,.02),0,gs);poe(M,fade(rv(su),.01,.4),4.8,gs-3);poe(M,fade(es,0,.02),4.796,ge);poe(M,fade(rv(es),.01,.4),7.2,ge-6);poe(M,fade(jo,0,.6),7.196,gj)
+tt=np.arange(n)/sr;M*=db(6.5*np.clip(1-tt/2.2,0,1))
+for q,f in((5.4,.45),(6.0,.30),(8.4,.30)):M*=1-f*np.exp(-np.maximum(tt-q,0)/.09)*(tt>q-.012)
+hp=Pedalboard([HighpassFilter(180)]);cu=L('460241_9117851');at=ini(cu,1.9577,.04);c=fade(ate(cu,at-.02,at+.45),.008,.2);c/=abs(c).max();c=hp(c.astype('f4'),sr)
+ec=Pedalboard([Reverb(room_size=.93,damping=.35,wet_level=.55,dry_level=.8,width=1)])(np.pad(c,((0,0),(0,int(1.3*sr)))),sr)
+for t,g in((1.2,-5),(5.4,-1.5),(6.0,-4.5),(8.4,-8)):poe(X,c,t-.02,g)
+poe(X,fade(ec,0,.5),3.58,-9)
+g=L('494352_1402315');to=fade(ate(g,5.23,5.23+2.3),.12,.7);to=Pedalboard([HighpassFilter(160)])(to.astype('f4'),sr);e=np.arange(to.shape[1])/sr+4.8;to=to*(1-.55*np.clip((e-5.12)/.16,0,1)*(e<5.40)-.55*np.clip(1-(e-5.40)/.05,0,1)*(e>=5.40));poe(X,to,4.8,-19.5-lu(to))
+mo=L('402067_6142149');am=ini(mo,.03,.03);mo=ate(mo,am-.002 if am>.002 else 0,.44);mo/=abs(mo).max();poe(X,fade(mo.astype('f4'),0,.1),8.4,-13);poe(X,fade(mo.astype('f4'),0,.1),8.55,-17)
+rw=L('679970_13632374')
+for a,b,o in((58,72,.3),(130,144,.75),(202,216,1.2)):
+    y=ate(rw,o,o+.5);y=Pedalboard([HighpassFilter(250)])(y.astype('f4'),sr);y=fade(y/abs(y).max(),.22,.06);poe(X,y,b/30-.5+.02,-17)
+Y=M+X;Y=Pedalboard([HighpassFilter(32),LowShelfFilter(75,-2),PeakFilter(700,1.5,.6)])(Y.astype('f4'),sr);Y=Y*db(-15.0-lu(Y))
+from scipy.ndimage import maximum_filter1d,uniform_filter1d
+p=abs(Y).max(0);w=int(.005*sr);al=db(-3.3);k=np.minimum(1,al/np.maximum(maximum_filter1d(p,2*w+1),1e-9));k=uniform_filter1d(k,2*w+1);Y=np.clip(Y*np.minimum(k,al/np.maximum(p,al)),-al,al)
+sf.write('t2.wav',Y.T,sr);print('LUFS',lu(Y),'ganho min',20*np.log10(k.min()));r=librosa.feature.rms(y=Y.mean(0),hop_length=9600,frame_length=9600)[0];print(np.round(20*np.log10(r+1e-5)).astype(int))

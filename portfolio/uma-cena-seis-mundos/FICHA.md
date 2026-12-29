@@ -1,6 +1,6 @@
 # Ficha: Uma cena, seis mundos
 
-**Situação (28/12/2026): ficha e prova aceitas ("Pode fazer"). Teste de 7,8 s (cena crua, suspense, esporte) entregue, aguardando ok. Vídeo inteiro não produzido.**
+**Situação (29/12/2026): teste 1 (7,8 s) comentado pelo Vitor: "Ta ficando legal, mas quero mais identidade, mais coisas acontecendo, chamativas, cores, fontes de letras". Teste 2 (10,2 s, com o jogo) entregue, aguardando ok. Vídeo inteiro não produzido.**
 
 ## Entender
 - **Para quem:** qualquer pessoa ou negócio que tenha uma filmagem comum no celular. Reels.
@@ -61,3 +61,12 @@ Seis fontes a mais do que o normal: exceção justificada, a letra é parte da t
 - Música: `m3` do ElevenLabs no suspense e `m1` no esporte, 100 batidas por minuto. São dois trechos gerados em separado: para o vídeo inteiro, garantir a mesma melodia nos seis.
 - Louça: Freesound 460241 (CC0). Torcida: Freesound 494352 (CC0). A torcida cobre parte do toque da louça no esporte.
 - Inspetor: nota 8 antes das correções; pagaria. Corrigidos depois: faixa clara sob a xícara, começo baixo, "1" que sumia, frase cortada por um quadro, contraste do esporte.
+
+## Teste 2: o que mudou (vale para o vídeo inteiro)
+- **Identidade:** linha de edição embaixo (y 1480 a 1665) com cursor amarelo. Cada mundo vira um clipe novo, e é o cursor que puxa a cena de volta. São 7 espaços: a cena crua e os seis mundos. A miniatura só mostra o final depois do pouso.
+- **Paleta por mundo, na própria cena** (tecido trocado de cor guardando dobra, luz e textura; pele natural): suspense petróleo e carmim; esporte azul e laranja; jogo roxo, turquesa e laranja. Romance, comercial e documentário ainda precisam da deles.
+- **Letra grande atrás da mão e da xícara:** Abril Fatface e DM Serif Display itálica (suspense), Anton e Barlow Condensed (esporte), Press Start 2P (jogo), Inter Tight (cena crua). Substituem a Instrument Serif do suspense.
+- **Uma coisa acontecendo na xícara em cada mundo:** café vira vinho a partir do meio (suspense), xícara com camisa 10 e confete filmado (esporte), moedas e barra de vida (jogo).
+- **Material:** confete Pexels 8516640, fumaça Pexels 3051493. Sons do Freesound (CC0): 460241 louça, 494352 torcida, 402067 moeda, 679970 fita voltando. Música do ElevenLabs.
+- **Aprendido:** aplicar a cor em cada amostra do borrão (senão sobra contorno colorido); confete de trás passa por trás da letra e nenhuma peça da frente cruza o título.
+- Inspetor: 8,3, pagaria, antes das correções (confete cortado, contraste do vermelho, café chapado, letra coberta, som do gol, grave do suspense: tudo corrigido depois).
