@@ -62,3 +62,6 @@ Antes de produzir qualquer vídeo, seguir `.claude/skills/diretor/SKILL.md`: ana
 - Personagem animado: play da camiseta roxo, brinco só na orelha esquerda dele (direita de quem vê), sem colar, tênis amarelo.
 - Reaproveitar `video-2-estilos/boneco.js` para fazer o personagem andar, correr, pular e acenar.
 - Antes de entregar: olhar quadros em tamanho real (contorno do personagem), conferir LUFS, buracos na trilha, voz igual à original e transcrição do MP4 final.
+
+## Olhar de quem paga (regra permanente do Vitor, 29/12/2026)
+Antes de mostrar qualquer coisa, analisar como o cliente que vai pagar pela animação: cada quadro, material, luz, contato, encaixe e sincronismo. Corrigir sozinho todo defeito visível; não entregar com lista de defeitos que dava para ver antes. Com a ideia aceita, seguir até o fim sem pedir aprovação a cada passo: perguntar só o que muda o rumo ou o que só ele sabe.
