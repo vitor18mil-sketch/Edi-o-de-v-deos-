@@ -38,3 +38,30 @@ Marcas, jogos, personagens e logos famosos (são de terceiros e o Vitor não que
 
 ## Material
 Pexels 3824620 (gelo), 36457118 (tecido), 14233053 (cavalos), sem rosto reconhecível nem marca. NASA S84-27031 (astronauta): foto pública; não usar para sugerir apoio da NASA.
+
+---
+
+# Direção 2: "O ponto amarelo" (29/12/2026)
+
+Resposta do Vitor à prova de imagem: "Eu quero algo mais criativo, cheio de adições diferentes igual o vídeo da Sony", "cheio de ideia que se transforma no final", "várias coisas que casam com o vídeo". A frase e as fotos ficam; a construção muda.
+
+- **Gancho:** "Não perca o ponto amarelo." O ponto final da frase é o próprio ponto. No fim ele é o triângulo amarelo da logo VA: a pergunta (o que é esse ponto?) só se responde ali.
+- **Regra da mistura:** muitas adições, **um vocabulário só**: tudo que aparece é ferramenta de quem edita, e cada ferramenta vira uma coisa do mundo. O que não for ferramenta nem parte da foto não entra.
+- **Técnica principal:** a ferramenta vira o mundo. **Apoio 1:** palavra dentro da foto. **Apoio 2:** fotos separadas em camadas, com profundidade.
+- **Ritmo:** 90 batidas por minuto (bateria em dobro), compasso de 2,67 s.
+
+| Compasso | O que acontece | Ferramenta que vira mundo | O ponto amarelo |
+|---|---|---|---|
+| 1 | tela de edição vazia, frase | | ponto final da frase; cai e quica |
+| 2 | painéis ligam, clipes brotam, pedaços voam | clipes viram fotos | vira o cursor da linha do tempo |
+| 3 | caverna de gelo, "Você" | moldura de recorte vira a boca da caverna; a lâmina corta o gelo ao meio | lanterna na mão da pessoa |
+| 4 | neve, "imagina" | curva de animação vira o tecido vermelho | corre na ponta da curva |
+| 5 | cavalos, "eu" | camadas abertas no espaço se fecham numa foto só; roda de cor vira o sol | o sol |
+| 6 | espaço, "edito" | o cursor deita e vira o horizonte; poeira vira estrela; clipes viram anel em órbita | luz no visor, mira de rastreio |
+| 7 | tudo é sugado para o ponto | "edito" vira "edita", completa o @ | vira o triângulo da logo |
+| 8 | a cena recua e volta a ser a tela de edição vazia | | sai da logo e volta a ser o ponto final da frase: o vídeo emenda sozinho |
+
+Passagens: tela → gelo (mergulho na prévia), gelo → neve (corte da lâmina), neve → cavalos (roda de cor abre como janela), cavalos → espaço (poeira vira estrela, a Terra sobe). Duração: 8 compassos, 21,3 s, em loop. Efeitos sonoros: só gravação real CC0 (quique, mergulho, lâmina, tecido, sucção).
+
+Fora: símbolos e menus de videogame, triângulo antes do fim, neon, túnel, marca, rosto, preço, cidade.
+
