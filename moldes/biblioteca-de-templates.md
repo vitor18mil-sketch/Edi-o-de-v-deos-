@@ -77,3 +77,6 @@ Uma lição de cada um. **Usar** = já entrou na skill `direcao-visual`. **Guard
 | 157732 | desenho e resultado | rascunho à mão ao lado do vídeo pronto, sincronizados | já era o template 7; guardado para bastidor |
 
 Como foi visto: 1 folha de quadros por vídeo, cor e trocas medidas em todos, fala transcrita em 8 (as outras são só música ou não foram ouvidas). A contagem de trocas inclui clarões de luz, não só cortes.
+
+## Template nosso: a porta que abre (29/12/2026)
+Um lugar fechado e sempre igual (elevador) com uma proibição na abertura; cada porta que abre é um mundo filmado, com a luz e um pedaço dele entrando; um contador segura até o segredo final. Trocar bilhete, mundos, palavras e final. Código em `portfolio/o-ultimo-andar/teste/`. Aguardando ok do Vitor.

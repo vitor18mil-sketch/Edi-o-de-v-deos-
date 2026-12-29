@@ -1,6 +1,6 @@
 # Ficha: Uma cena, seis mundos
 
-**Situação (29/12/2026): teste 2 comentado pelo Vitor: "Achei legal a ideia, só que o do basquete tá me incomodando os números e as listras na xícara, não está bem feita. Arrume isso e faça o resto". Pintura da xícara refeita e vídeo inteiro (27 s) entregue, aguardando ok.**
+**Situação (29/12/2026): teste 2 comentado pelo Vitor: "Achei legal a ideia, só que o do basquete tá me incomodando os números e as listras na xícara, não está bem feita. Arrume isso e faça o resto". Pintura da xícara refeita e vídeo inteiro (27 s) entregue. Resposta: "esse estilo de vídeo não me pegou muito não". Parado.**
 
 ## Entender
 - **Para quem:** qualquer pessoa ou negócio que tenha uma filmagem comum no celular. Reels.

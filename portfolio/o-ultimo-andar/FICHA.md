@@ -1,6 +1,6 @@
 # Ficha: O último andar
 
-**Situação (29/12/2026): ideia nova, criada depois que o Vitor viu "Uma cena, seis mundos" inteiro e disse "esse estilo de vídeo não me pegou muito não. Monte um template e algo muito criativo". Teste em produção. Vídeo inteiro só com o ok dele.**
+**Situação (29/12/2026): teste de 11,4 s entregue, aguardando ok do Vitor. O vídeo inteiro só com o ok dele. Nasceu do pedido "Monte um template e algo muito criativo", depois que "Uma cena, seis mundos" não o convenceu.**
 
 ## Entender
 - **Para quem:** qualquer pessoa que passa o dedo no Reels.
@@ -50,5 +50,12 @@ Porta fechada: a música toca abafada, como caixinha de elevador. Porta aberta: 
 - Música e efeitos: ElevenLabs, originais.
 
 ## Cuidados
-- Não lembra nenhuma referência enviada: cenário, objeto, frase, ordem e final são nossos. O vídeo do submarino que ele citou não estava entre os arquivos recebidos.
+- Cenário, objeto, frase, ordem e final são nossos. Do vídeo do submarino ficou só a lógica: nunca parar, um medidor que avança e um segredo no fim.
 - Sem promessa de número de visualizações.
+
+## Teste (código em `teste/`)
+- `cab.py` e `bot.py` modelam e renderizam a cabine e a botoeira (Blender). A luz de cada mundo sai de 45 imagens, uma por pedaço da porta (`bl.sh`, cerca de 13 min); depois disso, trocar o mundo não exige render novo.
+- `mundo.py` recorta a filmagem e põe a palavra dentro dela; `comp.py` junta tudo; `som.py` mixa; `fim.sh` gera o MP4.
+- Medido: 342 quadros a 30 por segundo, -15,1 LUFS, pico -2,8 dB, nenhum quadro parado, sons a menos de 75 ms da imagem.
+- **Erro que não pode voltar:** trocar a imagem de textura entre renders com dados persistentes no Blender não atualiza a luz; usar valores no material.
+- **Pontos fracos:** 1,5 s de cabine fechada antes da primeira porta (dá para encher com a luz dos andares passando); o surfista aparece pouco.
