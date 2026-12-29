@@ -75,5 +75,6 @@ Uma lição de cada um. **Usar** = já entrou na skill `direcao-visual`. **Guard
 | 159357 | comercial de lata, feito com IA | cada item do rótulo abre uma cena; contador de conteúdo cai até o fim e prende | guardado: "o rótulo conta a história" e contador |
 | 159354 | corte de entrevista | fina, pesada e manuscrita na mesma frase; número subindo atrás da pessoa | guardado: número que conta atrás da pessoa |
 | 157732 | desenho e resultado | rascunho à mão ao lado do vídeo pronto, sincronizados | já era o template 7; guardado para bastidor |
+| prints, 29/12 | perfil de hamburgueria | frase em anel branco girando em volta do lanche, passando na frente e atrás; o fundo repetido das fotos (parede de cartazes) já é um personagem do lugar | guardado: letra em anel. Lição: procurar o que se repete no fundo das fotos do cliente |
 
 Como foi visto: 1 folha de quadros por vídeo, cor e trocas medidas em todos, fala transcrita em 8 (as outras são só música ou não foram ouvidas). A contagem de trocas inclui clarões de luz, não só cortes.
