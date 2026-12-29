@@ -1,6 +1,6 @@
 # Ficha: O último andar
 
-**Situação (29/12/2026): teste de 11,4 s entregue, aguardando ok do Vitor. O vídeo inteiro só com o ok dele. Nasceu do pedido "Monte um template e algo muito criativo", depois que "Uma cena, seis mundos" não o convenceu.**
+**Situação (29/12/2026): teste de 11,4 s REPROVADO pelo Vitor: "estranho essa estética do elevador", "muita cara de IA amadora", "não está tendo uma conexão com as imagens dentro". Parado. Motivo: cabine em 3D e filmagens têm luz, câmera e textura diferentes, então o mundo parece uma TV na porta; a cabine é parada e a palavra parece colada.**
 
 ## Entender
 - **Para quem:** qualquer pessoa que passa o dedo no Reels.
