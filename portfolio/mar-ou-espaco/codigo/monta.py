@@ -35,7 +35,7 @@ def junta(q,t):          # q: BGR uint8
                 dy=(1-e(a+d,a+d+.9,t))*46-ei(b-.45+d*.4,b+d*.4,t)*34;C_=np.zeros((H,W),'f4');cola(C_,g*al,x,yy+dy);np.maximum(A,C_,out=A)
             if not A.any():continue
             halo=cv2.GaussianBlur(A,(0,0),26)[...,None]
-            tras=np.clip(1-1.15*np.clip(lum-.16,0,1),.16,1) if y<900 else 1.      # a luz dos bichos passa na frente da letra
+            tras=np.clip(1-.62*np.clip(lum-.22,0,1),.55,1) if y<900 else 1.      # a luz dos bichos passa na frente da letra
             I=I*(1-.42*np.clip(halo*1.5,0,1));A=(A*tras)[...,None];I=I*(1-A)+A*col+halo*.05*OURO
     a=PLq[...,3:];z=I[PY:PY+104,PX:PX+104];z[:]=z*(1-a)+PLq[...,:3]*a
     z=I[1452:1512];z[:]=z*(1-.62*HD[...,None])+BR*.62*HD[...,None]

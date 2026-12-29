@@ -22,3 +22,5 @@ Pedidos do Vitor (29/12/2026): ideia de "oceano ou espacial, com cores e movimen
 | 25 a 30 s | o rastro gira e vira a galáxia | Olha de novo. | o último quadro emenda no primeiro |
 
 1080 × 1920, 30 s.
+
+Entrou durante a produção e combina: raios de luz de superfície (5 a 9,5 s) e galáxias pequenas ao fundo, que são as outras águas-vivas.
