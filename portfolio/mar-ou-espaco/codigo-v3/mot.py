@@ -190,6 +190,7 @@ def pele(Z,I,B,F,V,N,R,A,T,C,o,LU,LC,AMB,t,cau,PAL):
             nv=nx*vx+ny*vy+nz*vz
             if nv<0 and ty>=20 and ty<30:nx=-nx;ny=-ny;nz=-nz;nv=-nv
             nv=max(0.,nv);fre=(1-nv)**(5.5 if ty<19 else 3.2)*((1-.92*ss(.50,.40,q1)*ss(.62,.54,q0)) if ty==0 else 1.);ce=.5+.5*nz
+            if ty==10 and t>67:q_=.30+.85*nv*nv;q_*=ss(1.15,.35,abs(ry)*.8+.35*(1-nv));e0*=q_;e1*=q_;e2*=q_
             aq=.40 if ty>=30 else 1.;c0=al0*aq*(AMB[0,0]*ce+AMB[1,0]*(1-ce))+e0;c1=al1*aq*(AMB[0,1]*ce+AMB[1,1]*(1-ce))+e1;c2=al2*aq*(AMB[0,2]*ce+AMB[1,2]*(1-ce))+e2
             for m_ in range(len(LU)):
                 if ty>=30 and m_==0:continue

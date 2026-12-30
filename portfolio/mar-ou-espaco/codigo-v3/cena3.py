@@ -133,7 +133,7 @@ def monta_cores():
     for t,d,x,y,R,m,p in((1.93,25,-330,-560,3.6,0,'lima'),(3.80,26,350,-620,5.2,4,'mar'),(5.15,30,-400,560,5.,1,'fogo'),(9.22,19,-60,-160,6.2,4,'rosa'),(12.0,30,330,-560,6.,5,'mar'),(14.99,72,-330,520,15,6,'rosa'),(16.85,78,330,-620,15,2,'lima'),(18.73,85,260,-420,26,5,'mar'),(20.63,90,-430,-620,20,4,'doce'),(23.40,75,-330,560,18,6,'lima'),(26.7,80,300,-640,15,3,'fogo'),
      (29.87,80,320,-560,21,4,'rosa'),(31.80,90,-330,-640,22,6,'lima'),(33.63,85,330,-620,19,1,'doce'),(35.36,85,260,520,23,5,'fogo'),(39.2,80,-260,-560,19,4,'mar'),(41.06,80,330,480,19,6,'rosa'),(42.95,80,-330,620,15,0,'doce'),(44.81,90,300,-560,27,6,'doce'),(46.61,80,-340,-640,18,1,'fogo'),(48.55,85,330,-300,19,4,'lima'),(50.35,95,-380,-420,28,5,'rosa')):X.append((t,vista(t+1.2,d,x,y),R,m,p,3.2,1.5,.12,.75));gira(t,t+1.2,m)
     for t,c,R,m,p,v,tau,g,f in((54.14,NV,47,0,'arco',2.0,.50,.14,1.),(56.01,vista(56.55,62,120,-230),25,4,'mar',1.7,.50,.2,1.25),(56.94,(35,205,36),18,2,'lima',2.4,.6,-.2,1.),(57.87,(0,157,-17),13.5,3,'fogo',2.6,.55,.0,1.),(59.73,(-27,178,17),21,1,'doce',2.0,.60,.15,1.),(60.66,(-30,203,2),14,4,'lima',1.6,.5,.3,1.),(61.60,(0,184,-14),17,0,'rosa',2.0,.50,0,1.),
-     (69.05,(1,283,-7),17,3,'fogo',2.4,.6,.4,1.),(70.91,(1.5,283,6),9.,2,'lima',1.2,.5,.8,1.),(72.78,(5.5,290,17),7.5,1,'doce',1.05,.5,-.8,1.),(74.65,(-2,282,10),9.,0,'mar',1.3,.5,.8,1.),(76.51,(0,280,1),12.5,3,'rosa',.95,.55,1.2,1.),(78.38,(0,280,3),11.5,2,'lima',1.0,.42,1.6,1.3),(80.29,(0,280,-7),9.5,0,'arco',.95,.42,2.6,1.)):X.append((t,np.array(c,float),R,m,p,v,tau,g,f))
+     (69.05,(1,283,-7),17,3,'fogo',2.4,.6,.4,1.),(70.91,(1.5,283,6),9.,2,'lima',1.2,.5,.8,1.),(72.78,(5.5,290,17),7.5,1,'doce',1.05,.5,-.8,1.),(74.65,(-2,282,10),9.,0,'mar',1.3,.5,.8,1.),(76.51,(0,280,1),12.5,3,'rosa',.95,.55,1.2,1.),(78.38,(0,280,3),9.2,2,'lima',.62,.36,1.6,1.35),(80.29,(0,280,-7),9.5,0,'arco',.95,.42,2.6,1.)):X.append((t,np.array(c,float),R,m,p,v,tau,g,f))
     for t,d,x,y,R,m,p in((62.07,60,-160,-60,20,5,'doce'),(63.47,75,330,480,20,2,'fogo'),(64.87,80,-330,-560,28,6,'rosa'),(66.26,80,360,-420,26,4,'mar'),(67.67,85,-330,520,22,1,'doce')):X.append((t,vista(t+.9,d,x,y),R,m,p,1.9,.5,.2,.9));gira(t,t+.9,m)
     for i,(t,c,S,k) in enumerate(FG):X.append((t,np.array(c,float),(3.5 if i!=6 else 6.2)*S/1.8,i%4,('fogo','mar','lima','rosa','doce','fogo','doce','rosa')[i],.80,.30,.3,1.))
     gira(56.01,56.55,4);gira(60.66,61.1,4)
@@ -212,8 +212,13 @@ def quadro(t,limpo=False):
             else:B=base3(d,.10*np.sin(t*.35+f)-.06+1.15*(1-e(63.4,66,t))*(L>20)-.35*e(66,70,t))
             f_=TAU*(t-.07)/(4*BAR)*(1 if L>20 else 2)*1.+f+(TAU*1.0*e(50,58,t));P=G['bal'].pose(-f_,1.+.6*sal,.55*np.sin(f_*.5+na)-.05,.05*np.sin(t*.4)+.10*sal,.0,.26-.20*e(20.0,22.0,o)+.45*sal)*L;M.add(P@B+q,G['bal'].F,G['bal'].R,G['bal'].A,G['bal'].T)
     # ---- golfinhos
-    for p,S,f,ic,ta,tb in golf(t):
-        q=p(t);d=p(t+.02)-p(t-.02);B=base3(d,.15*np.sin(t+f));tm=np.clip((t-ta)/.5,0,1)*np.clip((tb-t)/.5,0,1);tm*=float(np.clip((np.linalg.norm(q-c.o)-3.6)/3.4,0,1))
+    for p0,S,f,ic,ta,tb in golf(t):
+        d0=float(np.linalg.norm(p0(t)-c.o))
+        def p(x,p0=p0):
+            q=p0(x)
+            if t>52:return q
+            v=q-c.o;l=np.linalg.norm(v)+1e-6;return c.o+v/l*8.6*(1+(l/8.6)**4)**.25
+        q=p(t);d=p(t+.02)-p(t-.02);B=base3(d,.15*np.sin(t+f));tm=np.clip((t-ta)/.5,0,1)*np.clip((tb-t)/.5,0,1);tm*=float(np.clip((d0-3.6)/3.4,0,1) if t>52 else e(3.2,6.4,d0))
         if tm<=.01:continue
         P=G['gol'].pose(-t*7.5+f,1.,-.12)*S*tm;M.add(P@B+q,G['gol'].F,G['gol'].V,G['gol'].A,G['gol'].T)
         nr=9000;r=np.random.default_rng(ic+3);u=r.random(nr)**1.3;ca=np.stack([p(x) for x in t-np.linspace(0,1.5,26)]);k=u*25;i0=np.minimum(k.astype(int),24);fu=(k-i0)[:,None];P=ca[i0]*(1-fu)+ca[i0+1]*fu;an=u*22+r.integers(0,3,nr)*TAU/3+t*2;d_=d/np.linalg.norm(d);y=np.cross(d_,[0,0,1.]);y/=np.linalg.norm(y)+1e-6;zq=np.cross(y,d_);ra=S*(.02+.10*u)[:,None]
@@ -266,7 +271,7 @@ def quadro(t,limpo=False):
         if zz[0]<-4 or abs(x[0]-W/2)>W*2.2:continue
         S_=S*(1-np.exp(-a/.28));ab=1-e(.10,1.25,a);s=G['pq'][k_];P,C,w,fa=s.forma(t,ab,.5*t+i,i*.21);P=inclina(P,i+2)*S_+q;zz=(P-c.o)@c.d;v=min(1.,a/.25)*(1+3.*np.exp(-a/.45))*(1-e(71.5,73.5,t));I=luzes(P,C,np.minimum(w*np.clip(9*S/np.maximum(zz,.8),.05,3)**1.7*1.25*v,.6).astype('f4'),c,Z);Lay.append((max(.2,float(np.linalg.norm(q-c.o))-2.2*S*e(.15,.8,a)),'p',I))
     # ---- explosoes
-    Zm=None
+    Zm=Zx=None
     for (t0,q,R,m_,p,v,tau,g,f) in XP:
         a=t-t0
         if not 0<a<v*2.3:continue
@@ -288,7 +293,12 @@ def quadro(t,limpo=False):
         fino=np.float32(1. if R>14 else 0.);marcha(*ar_,Zi,I,Tr,par,RU,um,fino)
         up=lambda A,ip_:cv2.resize(A,(W,H),interpolation=ip_);T1=up(Tr,1);I1=up(I,2).clip(0);im=im*T1[...,None]+I1
         if mk.any():
-            I2=np.zeros((h,w,3),'f4');Tf=np.ones((h,w),'f4');marcha(*ar_,Zm,I2,Tf,par,RU,mk,fino);b_=mk[...,None]>0;I2=np.where(b_,I2,I);Tf=np.where(mk>0,Tf,Tr);F_=F_*up(Tf,1)[...,None]+up(I2,2).clip(0)*m[...,None]
+            I2=np.zeros((h,w,3),'f4');Tf=np.ones((h,w),'f4');marcha(*ar_,Zm,I2,Tf,par,RU,mk,fino);b_=mk[...,None]>0;I2=np.where(b_,I2,I);Tf=np.where(mk>0,Tf,Tr);F0=F_;F_=F_*up(Tf,1)[...,None]+up(I2,2).clip(0)*m[...,None]
+            if t>67:
+                if Zx is None:
+                    Zx=cv2.dilate(np.where(Z<1e8,Z,0).reshape(h,2,w,2).max((1,3)).astype('f4'),np.ones((5,5)));mk2=((mk>0)&(Zx>Zm*1.04+.3)).astype('u1');zn,zf=up(Zm.clip(0,1e4),0),up(Zx,0);lon=(np.clip((Z.clip(0,1e4)-zn)/np.maximum(zf-zn,1e-3),0,1)*(zf>zn*1.04+.3)).astype('f4')[...,None]
+                if mk2.any():
+                    I3=np.zeros((h,w,3),'f4');T3=np.ones((h,w),'f4');marcha(*ar_,Zx,I3,T3,par,RU,mk2,fino);b3=mk2>0;I3=np.where(b3[...,None],I3,I2);T3=np.where(b3,T3,Tf);A_=up(Tf,1)[...,None]*(1-lon)+up(T3,1)[...,None]*lon;B_=up(I2,2).clip(0)*(1-lon)+up(I3,2).clip(0)*lon;F_=F0*A_+B_*m[...,None]
         else:F_=F_*T1[...,None]
     im=im*(1-m[...,None])+F_
     a=t-B0;ex=1.+(.9*np.exp(-a/.10) if a>=0 else 0)
