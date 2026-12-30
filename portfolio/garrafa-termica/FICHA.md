@@ -9,8 +9,8 @@ Pedido de 30/12/2026: um motion de produto, no nível do vídeo da lata que ele 
 - **Estilo:** produto em ação. O produto nunca sai da tela.
 - **Técnica principal:** câmera contínua em volta da garrafa, num mundo 3D só, sem corte aparente.
 - **Apoio 1:** a brasa. As linhas gravadas acendem na batida e são a única luz quente do vídeo: é o "LED" dele.
-- **Apoio 2:** a garrafa abre em fatia e mostra o interior.
-- **Fica de fora:** narração, filmagem colada em 3D, telas flutuantes, raio desenhado, outra cor forte, preço, hora de duração inventada, café servido (bebida é sempre filmagem real). Dentro da garrafa o que se vê é calor, como brasa, e não bebida.
+- **Apoio 2:** o casco da garrafa abre em duas metades e mostra o interior de cobre escovado, com um vão vazio no meio.
+- **Fica de fora:** narração, filmagem colada em 3D, telas flutuantes, raio desenhado, outra cor forte, preço, hora de duração inventada, café servido (bebida é sempre filmagem real). Dentro da garrafa só há metal e luz quente, nunca líquido. A fatia com "brasa líquida" da prova saiu: ele achou "muito falso" e "muito amador".
 - **Da referência ficou só a lógica:** pergunta respondida no fim, produto sempre na tela, um número que muda e segura quem assiste. Lata, frase, ingredientes e telas são deles e não entram.
 
 ## Visual
@@ -26,7 +26,7 @@ Pedido de 30/12/2026: um motion de produto, no nível do vídeo da lata que ele 
 | 0 a 2,5 | garrafa tomada de gelo na nevasca, quase apagada | está congelando | "Ainda tá quente?" + termômetro de fora caindo | uma linha acende por baixo do gelo |
 | 2,5 a 5 | linhas acendem uma por batida, o gelo racha por cima delas | tem calor ali | nenhuma | a última linha estoura o gelo |
 | 5 a 7,5 | gelo voa em câmera lenta, a câmera gira meia volta | a garrafa aparece | nome na própria garrafa | a câmera mergulha na parede |
-| 7,5 a 11,5 | a garrafa abre em fatia: aço, vazio, aço, brasa presa | por que ela segura o calor | "Parede dupla." / "O calor não sai." | a fatia fecha no giro |
+| 7,5 a 11,5 | o casco abre em duas metades: aço, vazio, garrafa interna de cobre | por que ela segura o calor | "Duas paredes." / "Entre elas, nada." | o casco fecha de uma vez, no grave, e já vira |
 | 11,5 a 14 | vira de cabeça para baixo, nenhuma gota | a tampa veda | "Não vaza." | ela cai |
 | 14 a 16,5 | bate no lago, o gelo racha em volta e as rachaduras acendem | aguenta uso | "Aguenta." | a câmera sobe pela rachadura |
 | 16,5 a 19 | a tampa gira e sai, vapor quente sobe na nevasca | a resposta | "Ainda." | o vapor limpa o quadro |
@@ -36,6 +36,9 @@ Pedido de 30/12/2026: um motion de produto, no nível do vídeo da lata que ele 
 - **Som:** música licenciada para post e anúncio na internet, sem voz; vento, gelo rachando, metal, tampa e vapor em gravação real.
 
 ## Situação
-- 30/12/2026: prova de imagem com 4 quadros enviada. **Aguardando ok** para animar.
-- Para a animação: pôr o pino da alça na tampa, neve com borrão real de movimento, "Ainda." abaixo de y 220, medir o tempo de render antes (quadro cheio da prova: 66 a 121 s).
-- Lição técnica: número negativo elevado a potência quebrado vira ponto inválido na malha e trava o render; floco e serra não podem contar como lâmpada (`emission_sampling='NONE'`).
+- 30/12/2026: prova de imagem com 4 quadros **aprovada para animar** ("Pode sim, mas acho que o interior da garrafa está muito falso e parece muito amador"). Interior refeito. Vídeo inteiro em produção (22 s, 30 quadros por segundo).
+- **Regra tirada daqui: por dentro do produto, material de verdade (metal escovado, luz de estúdio refletida). Nada de líquido brilhante nem corte cinza liso.**
+- Música: "Soul Damage" (Diego Nava, Mixkit, nº 483), a partir de 11,471 s. Licença lida: serve para post e anúncio na internet, inclusive de cliente; não para TV e rádio.
+- Efeitos: gravações CC0 do Freesound (nº 97397, 177211, 177217, 637612, 719973, 448402, 392240, 855719, 855720, 641040, 164425, 666289). Vapor (Pexels 4490626) e névoa (Pexels 9694807) filmados.
+- Código: `mundo.py` (cena), `tempo.py` (todo o movimento e os toques da música), `anima.py` (quadros), `monta.py` (neve, pó, vapor, letra, aviso e assinatura), `trilha.py` (som).
+- Lições técnicas: número negativo elevado a potência quebrado vira ponto inválido na malha e trava o render; floco e serra não podem contar como lâmpada (`emission_sampling='NONE'`); mudar o número de amostras depois do primeiro quadro, com dados persistentes, não faz efeito (medir sempre em processo novo); com redução de ruído, 4 amostras ficaram quase iguais a 5.
