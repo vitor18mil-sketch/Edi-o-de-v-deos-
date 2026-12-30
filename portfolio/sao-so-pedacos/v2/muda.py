@@ -3,22 +3,22 @@ s=open('/home/user/Edi-o-de-v-deos-/portfolio/sao-so-pedacos/filme.py').read()
 def t(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]);s=s.replace(a,b)
-t("B=60/112*4;U=B/16;NF=int(round((B*12+.6)*FPS));K=.9","U=.13;NF=552;K=.9;VIRA=13.833")
+t("B=60/112*4;U=B/16;NF=int(round((B*12+.6)*FPS));K=.9","U=.13;NF=567;K=.9;VIRA=13.833")
 t("T=lambda b,u=0:(b-1)*B+u*U","""# cada cena: passo do roteiro -> instante do toque na musica (s)
 EV={1:{0:0,1:.067,2:.177,3:.284,4:.392,5:.479,6:.604,7:.708,8:.821,14:1.42,15:1.84,16:2.264},
  2:{0:2.264,4:2.485,6:2.708,10:3.126,15:3.47,16:3.556},
  3:{0:3.556,3:3.976,6:4.194,8:4.42,10:4.838,15:5.14,16:5.265},
  4:{0:5.265,2:5.474,3:5.689,4:5.80,6:5.912,8:6.121,15:6.87,16:6.995},
  5:{0:6.995,1:7.097,2:7.204,3:7.308,4:7.404,5:7.520,6:7.634,7:7.735,10:7.848,15:8.58,16:8.699},
- 6:{0:8.699,1:8.806,2:8.914,3:9.021,4:9.120,5:9.236,6:9.343,7:9.451,10:9.564,15:10.28,16:10.403},
+ 6:{0:8.699,1:8.806,2:8.914,3:9.021,4:9.120,5:9.236,6:9.343,7:9.451,10:9.564,15:10.31,16:10.403},
  7:{0:10.403,1:10.51,2:10.626,3:10.73,4:10.832,5:10.94,6:11.053,16:11.697},
  8:{0:11.697,2:11.80,4:11.903,6:12.124,8:12.333,10:12.547,16:12.974},
- 9:{0:12.974,7:13.395,8:13.45,15:13.79,16:VIRA},
- 10:{0:VIRA,6:15.186,16:15.60},11:{0:15.60,6:16.03,10:16.251,16:17.28},12:{0:17.28,16:19}}
+ 9:{0:12.974,1:13.03,2:13.073,3:13.12,4:13.21,5:13.30,6:13.407,7:13.47,8:13.56,9:13.65,10:13.74,16:VIRA},
+ 10:{0:VIRA,6:15.05,16:15.186},11:{0:15.186,6:15.606,10:15.606,16:17.31},12:{0:17.31,16:20}}
 def T(b,u=0):k=EV[b];return float(np.interp(u,list(k),list(k.values())))
 INI=[T(b) for b in range(1,13)]
 # toques em que nenhuma peca entra: a imagem inteira pulsa de leve
-PUL=[(.604,.5),(.708,.6),(.821,.7),(1.84,.9),(6.548,1),(8.266,1),(9.982,1),(11.262,1),(12.771,.9),(14.258,.35),(15.186,.7),(16.471,.5),(16.892,.5),(17.28,.9)]""")
+PUL=[(.604,.5),(.708,.6),(.821,.7),(1.84,.9),(6.548,1),(8.266,1),(9.982,1),(11.262,1),(12.771,.9),(14.17,.3),(14.258,.42),(14.38,.3),(14.474,.34),(14.587,.36),(14.68,.4),(16.03,.4),(16.251,.55),(16.471,.45),(16.892,.55),(17.32,1),(17.75,.4),(17.96,.45)]""")
 # abertura: 1 peca por nota da subida, e depois cada uma pisca de novo na sua nota
 t("SOL=[('bal',735,470,690,.0,0,-1),('est',215,430,760,.0,4,-1),('xic',235,1500,580,-.12,0,1),('jan',850,1345,430,.0,6,1),('prato',700,1750,640,.25,10,1)]",
   "SOL=[('bal',735,470,690,.0,0,-1),('est',215,430,760,.0,2,-1),('xic',235,1500,580,-.12,1,1),('jan',850,1345,430,.0,3,1),('prato',700,1750,640,.25,4,1)]\nREP=dict(prato=.604,xic=.708,jan=.821,bal=1.84,est=1.84)")
@@ -60,4 +60,22 @@ t("R=[(T(2)-.03,T(2)+.2),(T(4)-.01,T(4,3)),(T(6,4),T(6,8))]","R=[(T(2)-.03,T(2)+
 t("    r=np.random.RandomState(n);g=cv2","""    p=sum(f*np.exp(-(t-a)/.075) for a,f in PUL if 0<=t-a<.6)
     if p>.01:F=cv2.warpAffine(np.clip(F,0,255).astype('f4'),np.float32([[1+.016*p,0,-540*.016*p],[0,1+.016*p,-960*.016*p]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)*(1+.10*p)
     r=np.random.RandomState(n);g=cv2""")
+# correcoes do inspetor
+t("(6,'meio-serra_frente',1.1),(10,'frente',1.7)):\n        on,br,z=golpe(t,T(2,u))","(6,'meio-serra_frente',1.1),(10,'frente',1.7)):\n        on,br,z=golpe(t,T(2,u),.5)")
+t("golpe(t,T(5,10),.4)","golpe(t,T(5,10),.22)")
+t("golpe(t,T(10),.62)","golpe(t,T(10),.5)")
+t("((0,'xic'),(3,'prato'),(6,'pano-cafe_prato'),(8,'flor'))","((0,'xic'),(3,'prato'),(6,'flor'),(8,'pano-cafe_prato'))")
+t("E1=[4,1,7,2,6,0,3,5]","E1=[6,0,2]")
+t("8+E1.index(k)","8+E1.index(k) if k in E1 else 99")
+t("sm((u-11)/4.6)","sm((t-13.5)/.28)")
+t("(C1[k],T(9,b))","(C1.get(k),T(9,min(b,16)))")
+t("q=C[c][y0:y1]\n","q=C[c][y0:y1]*br+(br-1)*26\n")
+t("F[y0:y1]=q*br+(br-1)*26","F[y0:y1]=q")
 open('filme2.py','w').write(s)
+# guardanapo: fecha os furos da mascara (sombra e contorno das flores)
+import cv2,numpy as np
+m=cv2.imread('l/cafe_pano.png',0);k=m.shape[1]/400
+for x0,y0,x1,y1 in((34,520,76,598),(326,452,400,626)):m[int(y0*k):int(y1*k),int(x0*k):int(x1*k)]=255
+b=cv2.morphologyEx(m[int(600*k):],cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(91,91)));m[int(600*k):]=b
+cv2.imwrite('l/cafe_panoc.png',m)
+s=open('filme2.py').read();assert s.count("'pano-cafe_prato'")==1;open('filme2.py','w').write(s.replace("'pano-cafe_prato'","'panoc-cafe_prato'"))

@@ -20,13 +20,21 @@ P=lambda y:np.abs(librosa.stft(y.astype('f4'),n_fft=4096)).mean(1)
 a,b=10.45,13.38;g=P(rm[int(a*SR):int(b*SR)])/(P(om[int((a+D)*SR):int((b+D)*SR)])+1e-6);g=np.exp(np.convolve(np.log(g+1e-6),np.ones(25)/25,'same'));f=np.linspace(0,SR/2,len(g));g=np.clip(g,.2,6);g[f>9000]=g[f>9000].min();fir=firwin2(2049,f,g,fs=SR)
 oe=fftconvolve(om,fir)[1024:1024+len(om)]
 np.save('v.npy',v)
-V=v;C=13.40;IN=.067;FIM=18.4;n=int(FIM*SR);Y=np.zeros((n,2))
+V=v;C=13.40;IN=.067;FIM=18.9;n=int(FIM*SR);Y=np.zeros((n,2))
 def poe(seg,t,fi=.004,fo=.01,k=1.):
     seg=seg*k;i=int(fi*SR);j=int(fo*SR);seg=seg.copy();seg[:i]*=np.sin(np.linspace(0,np.pi/2,i))[:,None];seg[-j:]*=np.cos(np.linspace(0,np.pi/2,j))[:,None];p=int(t*SR);m=min(len(seg),n-p);Y[p:p+m]+=seg[:m]
 x=.02
 poe(r[:int(C*SR)],0,.001,x)
 lv=np.sqrt((rm[int(13.05*SR):int(13.38*SR)]**2).mean()/(oe[int((13.05+D)*SR):int((13.38+D)*SR)]**2).mean());print('nivel',lv)
-poe(np.repeat(oe[int((C-x+D)*SR):int((V+D-.006)*SR),None],2,1),C-x,x,.012,lv)
+# a gravacao e mono e abafada: os agudos (>7 kHz) e a abertura estereo continuam com a propria cauda do repique, caindo
+seg=np.repeat(oe[int((C-x+D)*SR):int((V+D-.006)*SR),None],2,1)*lv;m=len(seg);a0,a1=int(13.17*SR),int((C-.005)*SR);g_=r[a0:a1];w=int(.05*SR);U=np.zeros((m+len(g_),2));pp=0
+ga=np.sqrt((sosfiltfilt(butter(4,7000,'high',fs=SR,output='sos'),rm)[int(13.15*SR):int(13.22*SR)]**2).mean()/(sosfiltfilt(butter(4,7000,'high',fs=SR,output='sos'),rm)[int(13.32*SR):int(13.39*SR)]**2).mean());tau=.17/np.log(max(ga,1.05));print('queda dos agudos tau',round(tau,3))
+b_=r[int(12.70*SR):a1];S0=b_[::-1][:m]*1.0;S0=np.pad(S0,((0,max(0,m-len(S0))),(0,0)))   # lado: o mesmo acorde, espelhado no tempo (emenda sem salto)
+e=np.exp(np.arange(len(g_))/SR/tau)[:,None];g_=g_*e;fa=np.ones(len(g_));fa[:w]=np.sin(np.linspace(0,np.pi/2,w));fa[-w:]=np.cos(np.linspace(0,np.pi/2,w))
+while pp<m:U[pp:pp+len(g_)]+=g_*fa[:,None];pp+=len(g_)-w
+U=U[:m]*np.exp(-(np.arange(m)/SR+C-x-13.17)/tau)[:,None];lp=butter(4,7000,'low',fs=SR,output='sos');hi=butter(4,7000,'high',fs=SR,output='sos');mid=U.mean(1,keepdims=True)
+seg=sosfiltfilt(lp,seg,axis=0)+sosfiltfilt(hi,U,axis=0)+sosfiltfilt(lp,S0*.92-(S0*.92).mean(1,keepdims=True),axis=0)
+poe(seg,C-x,x,.012)
 pre=.006;t0=V-pre
 dur=3.52-IN+pre
 poe(r[int((IN-pre)*SR):int((IN+dur+.02-pre)*SR)],t0,.003,.02,1.45)
@@ -35,6 +43,8 @@ tf=t0+dur-pre;s=r[int(3.514*SR):int((3.514+FIM-tf)*SR)].copy();m=len(s);e=np.one
 poe(s*e[:,None],tf,.003,.02,1.45)
 print('ultimo acorde',round(tf,3))
 M=pl.Meter(SR);Y*=10**((-14.6-M.integrated_loudness(Y))/20)
+# passagem quieta por baixo da assinatura: sobe 3 dB, devagar, sem mexer nos toques fortes
+q_=np.arange(n)/SR;Y*=(10**(3.2/20*np.clip(np.minimum((q_-14.75)/.5,(17.28-q_)/.12),0,1)))[:,None]
 # limitador suave, so nos picos
 L=10**(-2.6/20);env=np.abs(Y).max(1);w=int(.004*SR);from scipy.ndimage import maximum_filter1d,uniform_filter1d
 G=np.minimum(1,L/np.maximum(uniform_filter1d(maximum_filter1d(env,2*w),w),1e-6));G=np.minimum(uniform_filter1d(G,w),1);Y*=G[:,None]
