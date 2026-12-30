@@ -21,14 +21,20 @@ Pedido do Vitor: "um comercial, não precisa ser longo", para Reels e Stories, e
 | 8 a 12 | a estampa grande, de perto, e recuo |
 | 12 a 16 | a sombra passa e vira a azul-acinzentada |
 | 16 a 20 | a preta cai; perto das letras |
-| 20 a 23 | as seis caem na mesa, uma por toque |
-| 24 ao fim | "Qual é a sua?", nome da loja e contato |
+| 20 a 23 | as seis caem na mesa, uma por toque (20, 20,5, 21, 22, 22,5, 23) |
+| 23,4 ao fim | "Qual é a sua?", nome da loja, "Joias • Roupas • Perfumaria" e contato |
 
 ## Regras da peça
 - A imagem reta vem de IA e erra: colocou símbolo de outra marca na gola, embaralhou letras e inventou etiquetas. Comparar sempre com a foto real.
 - **A estampa sai da foto real:** endireitar, separar branco e preto do tecido e aplicar na camiseta reta com o interior da estampa da IA apagado (`p_estampas.py`).
 - Etiqueta e adesivo somem com a cor da volta mais a trama de um pedaço vizinho (`limpa.py`).
 - Assinatura com a logo oficial da loja (falta o arquivo); por enquanto, só o nome escrito.
+
+- Tecido de perto leva trama fina de malha presa à peça: imagem de IA ampliada fica lisa e parece plástico.
+- Limpeza de tecido preto não pode borrar as costuras da gola (aconteceu; `tex.py` devolve o detalhe).
+- Sombra de peça que cai cresce aos poucos; se nasce pronta, a mesa pisca.
+- `cena.py v i n 1` é a resolução cheia; o último número 2 é só prévia em meia resolução.
+- Marcas conhecidas nas peças: a loja precisa confirmar que são originais antes de anunciar.
 
 ## Arquivos
 `amplia.py` aumenta, `limpa.py`, `p_simples.py` e `p_estampas.py` corrigem, `alfa.py` recorta, `tex.py` prepara, `cena.py` anima e `trilha.py` monta o som. `base.py`, `estampa.py` e `prova.py` são da primeira camiseta e da prova de imagem.

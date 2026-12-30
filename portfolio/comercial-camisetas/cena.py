@@ -59,7 +59,7 @@ CAM=[(-6,A-14,-300,3.25,-.085,.09,'i'),(-4.7,A+4,-398,z1,-.055,.05,'q'),(-1.2,A+
  (0,A,10,1.10,0,0,'q'),(3.2,A,6,1.02,.018,.01,'l'),(4,A,4,1.10,0,0,'q'),(5.6,A,0,1.06,-.012,.0,'l'),(6.35,A+2,-190,2.05,.05,.07,'q'),(7.4,A+14,-172,1.95,.04,.06,'l'),
  (8.15,Bx-34,-165,2.75,-.12,.13,'q'),(9.7,Bx+26,-105,2.45,-.07,.10,'l'),(10.4,Bx,8,1.10,0,0,'q'),(12.6,Bx,5,1.05,.015,.01,'l'),(13.5,Bx+120,-185,1.72,.05,.06,'q'),(15.3,Bx+98,-165,1.62,.03,.04,'l'),
  (16.1,Cx,4,1.10,0,0,'q'),(16.9,Cx,0,1.07,-.01,0,'l'),(17.7,Cx-26,-255,2.75,.06,.12,'q'),(19.1,Cx+30,-250,2.6,.04,.10,'l'),
- (20,Fx,0,.425,0,0,'q'),(24,Fx,0,.402,0,0,'l'),(31,Fx,0,.394,0,0,'l')]
+ (20,Fx+22,0,.405,0,0,'q'),(24,Fx+22,0,.386,0,0,'l'),(31,Fx+22,0,.379,0,0,'l')]
 def cam(t):
     n=(t-D)/B
     for i in range(1,len(CAM)):
@@ -97,6 +97,10 @@ def amostra(k,u,v,z):   # u,v em unidades a partir do centro da peca
     c=cv2.remap(t,(u*f+w/2).astype('f4'),(v*f+h/2).astype('f4'),cv2.INTER_CUBIC if l==0 and px<1 else 1,borderMode=0).astype('f4');return c[...,:3],c[...,3]/255
 def meio(f,*a):   # calcula em 1/4 e amplia (campos suaves)
     return f
+def malha(n=1024):   # trama fina de malha, repetivel
+    r=np.random.RandomState(5);y,x=np.mgrid[:n,:n].astype('f4');b=lambda sx,sy:(lambda q:q/q.std())(np.real(np.fft.ifft2(np.fft.fft2(r.normal(0,1,(n,n)))*np.exp(-2*np.pi**2*((np.fft.fftfreq(n)[None]*sx)**2+(np.fft.fftfreq(n)[:,None]*sy)**2)))))
+    c=np.sin(2*np.pi*x*(n//8)/n)*np.sin(2*np.pi*y*(n//8)/n+np.sin(2*np.pi*x*(n//8)/n));return (.45*c+.55*b(1.1,3.2)+.40*b(3.5,1.1)+.12*b(14,5)).astype('f4')
+TR=malha()
 class Peca:
     def __init__(s,k,x,y,ini,fim=1e9,esc=1.,modo='ja',troca=None,rot=0.,hit=None,de=(0,0,0)):
         s.k,s.x,s.y,s.ini,s.fim,s.e,s.modo,s.troca,s.rot,s.hit,s.de=k,x,y,ini,fim,esc,modo,troca or [],rot,hit,de
@@ -137,7 +141,7 @@ def faixa(X,Y,t,P):   # sombra que passa com o vento na hora da troca
     return f
 SOPRO=dict(jd=bt(0),ad=bt(8.1));d1=(.84,.54);d2=(-.80,.60)
 def lista():
-    P=[Peca('jd',A,0,-9,bt(7.99),troca=[(bt(2),d1,'nk')]),Peca('ve',A,0,bt(4)-.5,bt(7.99),modo='cai',hit=bt(4),de=(620,-1500,.50)),
+    P=[Peca('jd',A,0,-9,bt(4)+.45,troca=[(bt(2),d1,'nk')]),Peca('ve',A,0,bt(4)-.5,bt(7.99),modo='cai',hit=bt(4),de=(620,-1500,.50)),
        Peca('ad',Bx,0,bt(7),bt(15.99),troca=[(bt(12),d2,'di')]),Peca('hb',Cx,0,bt(14),bt(19.99),modo='cai',hit=bt(16),de=(-620,-1500,-.50))]
     for (k,i,j),n in zip([('jd',-1,0),('ve',0,0),('nk',1,0),('ad',-1,1),('hb',0,1),('di',1,1)],(20,20.5,21,22,22.5,23)):
         P.append(Peca(k,Fx+i*858,-705+j*838,bt(n)-.5,esc=.935,modo='cai',hit=bt(n),de=(i*1200+200,-2300 if j==0 else 2700,i*.4+.25)))
@@ -145,6 +149,7 @@ def lista():
 PE=lista()
 AMB=np.float32([.745,.755,.785]);DI=np.float32([.965,1.02,1.085]);CREME=np.float32([219,226,239])
 def quadro(t,rapido=1):
+    PE[0].e=1-.09*float(suave((t-bt(4)-.02)/.22))   # a de baixo recolhe, escondida pela que caiu
     cx,cy,z,ro,ti=cam(t);w,h=W//rapido,H//rapido;sx=(xx[:h,:w]*rapido-540)/z;sy=(yy[:h,:w]*rapido-960)/z;d=1/(1+ti*(960-yy[:h,:w]*rapido)/960*-1*-1);d=1/(1-ti*(yy[:h,:w]*rapido-960)/960)
     d=d.astype('f4');sx,sy=sx*d,sy*d;co,se=np.cos(ro),np.sin(ro);X=(sx*co-sy*se+cx).astype('f4');Y=(sx*se+sy*co+cy).astype('f4');zz=z/rapido
     V=(luz(X,Y,t,cx)*faixa(X,Y,t,[p for p in PE if p.ini<=t<p.fim])).astype('f4');C=CREME*(1+cv2.remap(ME,X*.9,Y*.9,1,borderMode=MR))[...,None]
@@ -155,7 +160,7 @@ def quadro(t,rapido=1):
     if t>bt(19.5):
         m=cv2.remap(L2,((X-Fx+1250)*.62),((Y+2080)*.62),1,borderMode=0);u=(X-Fx+1250)/2500
         topo=(Y<-1150);p=float(np.clip((t-bt(23.4))/.75,0,1));p=p*.5+.5*float(suave(p));r1=m[...,1]*topo*np.clip((p*1.14-.09-(u-.10)/.80)/.03,0,1)
-        q=lambda n,dt=.40:float(suave((t-bt(n))/dt));linha=np.where(Y<900,q(24),np.where(Y<1080,q(24.6),q(25.2)));rv=np.clip((linha*1.5-np.abs(u-.5)*2)/.4,0,1);r0=m[...,0]*rv;r1=r1+m[...,1]*(~topo)*rv
+        q=lambda n,dt=.40:float(suave((t-bt(n))/dt));linha=np.where(Y<900,q(23.5),np.where(Y<1080,q(24),q(24.4)));rv=np.clip((linha*1.5-np.abs(u-.5)*2)/.4,0,1);r0=m[...,0]*rv;r1=r1+m[...,1]*(~topo)*rv
         C=C*(1-r0[...,None])+MAR*r0[...,None];C=C*(1-r1[...,None])+COB*r1[...,None]
     AO=np.ones_like(X);ND=np.ones_like(X);NZ=np.ones_like(X);ES=np.zeros_like(X);PM=np.zeros_like(X)
     for p in PE:
@@ -169,10 +174,13 @@ def quadro(t,rapido=1):
         un=q*rapido/z;gy_,gx_=np.gradient(hh);gx_,gy_=gx_/un,gy_/un   # inclinacao na tela ~ mesa (giro pequeno)
         up=lambda a:cv2.resize(a.astype('f4'),(w,h),interpolation=1);Pa=up(pa);gx,gy=up(gx_),up(gy_);Xs=cx+(X-cx)*Pa;Ys=cy+(Y-cy)*Pa;u,v=loc(Xs,Ys);u,v=u+gx*9,v+gy*9
         cc,al=p.cor(u,v,t,zz*(1+l/DC))
+        fo=float(np.clip((zz*(1+l/DC)-.75)/.55,0,1))
+        if fo>0:cc=cc*(1+.026*fo*cv2.remap(TR,((u*2.6)%1024).astype('f4'),((v*2.6)%1024).astype('f4'),1,borderMode=MR))[...,None]
         # sombra no que esta embaixo: contato e sol
         hs=l+9+float(np.clip(am,0,40))*.3;uu,vv=loc(Xq+SOL[0]/SOL[2]*hs,Yq+SOL[1]/SOL[2]*hs);_,as_=p.cor(uu,vv,t,z/(q*rapido)*.9);as_=cv2.GaussianBlur(as_,(0,0),max(.6,(2.2+hs*.10)*z/(q*rapido)))
         uu,vv=loc(Xq,Yq);_,ac=p.cor(uu,vv,t,z/(q*rapido)*.9);con=np.exp(-l/60);b1=cv2.GaussianBlur(ac,(0,0),max(.6,5*z/(q*rapido)));b2=cv2.GaussianBlur(ac,(0,0),max(.8,22*z/(q*rapido)))
-        V*=1-.90*up(as_);AO*=(1-.34*up(b1)*con)*(1-(.12+.14*con)*up(b2))
+        nasce=float(suave((t-p.ini)/.24)) if p.modo=='cai' else 1.
+        V*=1-.90*nasce*up(as_);AO*=(1-.34*up(b1)*con)*(1-(.12+.14*con)*up(b2))
         no=np.sqrt(1+gx*gx+gy*gy);nd=np.clip((-gx*SOL[0]-gy*SOL[1]+SOL[2])/no/SOL[2],.25,1.75);nz=np.clip(1-.5*(gx*gx+gy*gy)-.25*gy,.6,1.2)
         X2,Y2=X+SOL[0]/SOL[2]*(l+6),Y+SOL[1]/SOL[2]*(l+6);Vp=V if l<1 else luz(X2,Y2,t,cx).astype('f4')
         if l<1:Vp=(luz(X,Y,t,cx)*faixa(X,Y,t,[p])).astype('f4')
@@ -188,7 +196,7 @@ def velocidade(t):
         if p.modo=='cai' and p.hit-.46<t<p.hit+.02:v=max(v,34*b[2]**.5)
     return v
 def final(i,rapido=1):
-    t=i/FPS;v=velocidade(t);n=int(np.clip(round(v/3.1),1,26));o=0
+    t=i/FPS;v=velocidade(t);n=int(np.clip(round(v/2.0),1,40));o=0
     for j in range(n):o=o+quadro(t+((j+.5)/n-.5)*.5/FPS if n>1 else t,rapido)
     o=o/n;g=np.random.RandomState(i).normal(0,1,o.shape[:2]).astype('f4');return (o+(cv2.GaussianBlur(g,(0,0),.7)*2.0)[...,None]).clip(0,255).astype('u1')
 if __name__=='__main__':
