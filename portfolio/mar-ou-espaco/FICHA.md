@@ -56,7 +56,7 @@ Pedido dele: pegar o mesmo vídeo, aumentar até a duração da música que ele 
 - **Marca:** só o símbolo e o @ pequenos, como na versão 2, aplicados por último.
 
 ### Ajustes da versão 3 depois das duas inspeções (30/12/2026)
-- Explosões em 5 formatos (bola, anel, jato duplo, espiral, coluna) para não repetir a mesma nuvem.
+- Explosões em 4 formatos (bola, anel, jato duplo, espiral) para não repetir a mesma nuvem.
 - Primeira cor já em 1,9 s; câmera passa por baixo da baleia em 38 s; golfinhos entram mais cedo.
 - Golfinho nunca chega colado na câmera: o caminho dele é empurrado para fora.
 - 78,38 s: explosão menor, que some antes de encher a tela. Os peixes fecham num anel escuro e só então vem a última explosão (80,29 s).
