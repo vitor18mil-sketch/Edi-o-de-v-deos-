@@ -5,7 +5,7 @@ from nz import *
 from mot import hx,ss,W,H,rampa
 N=256;ESC=1.45                     # cubo vai de -ESC a ESC raios
 @njit(parallel=True,fastmath=True,cache=True)
-def assa(N,ESC,sd,ach):
+def assa(N,ESC,sd,ach,fo):
     D=np.zeros((N,N,N),np.float32);C=np.zeros((N,N,N),np.float32)
     for i in prange(N):
         for j in range(N):
@@ -20,8 +20,15 @@ def assa(N,ESC,sd,ach):
                 for o in range(5):
                     n=1-abs(pn(X*f+s,Y*f+o*3.1,Z*f))*2.1;b+=a*n;f*=2.07;a*=.5
                 jt=1-abs(pn(u*6.5+q1*1.2+s,v*6.5+q2*1.2,w*6.5+q3*1.2))*2.4;jt=max(0.,jt)       # jatos radiais
-                d=(lob-r)*2.0+(b-.42)*1.05+.38*jt*ss(.2,.9,r)
-                oco=ss(.10,.42,r+.22*(b-.4));d=d*1.;d=min(d,1.4)*oco
+                rh=np.sqrt(x*x+y*y);oco=ss(.10,.42,r+.22*(b-.4))
+                if fo==0:d=(lob-r)*2.0+(b-.42)*1.05+.38*jt*ss(.2,.9,r)
+                elif fo==1:                                     # anel
+                    q=np.sqrt((rh-.88-.10*q1)**2+(z*1.15)**2);d=(.21+.16*q2+.10*pn(u*3+s,v*3,1.)-q)*3.1+(b-.42)*1.15+.30*jt*ss(.75,1.2,rh);oco=ss(.30,.62,rh+.15*(b-.4))
+                elif fo==2:                                     # jato duplo
+                    ab=abs(w);q=rh/(.10+.40*abs(z)**1.15+.05);d=(1.02-q)*.95+(b-.42)*1.25-ss(.80,1.38,abs(z)+.25*q2)*1.5+.25*jt;oco=1.
+                else:                                           # espiral
+                    an=np.arctan2(y,x);br=.5+.5*np.cos(2*an-5.2*np.log(rh+.12)+2.2*q1);d=(br-.42)*1.7-abs(z)*(4.2+2.*rh)+(b-.42)*1.0+.55*ss(.35,.05,r)-ss(.95,1.38,rh+.2*q2)*1.6+.25;oco=1.
+                d=min(d,1.4)*oco
                 D[i,j,k]=max(0.,d)*ss(1.43,1.28,r)
                 C[i,j,k]=min(1.,max(0.,.5+1.45*fbm(X*.95+s*2,Y*.95+5,Z*.95,2)+.32*pn(X*2.9,Y*2.9+s,Z*2.9)+.10*(r-.6)))
     return D,C
@@ -45,10 +52,10 @@ def acende(D,ESC):
                     t+=min(1.,D[a,b,d]*1.5)
                 B[i,j,k]=np.exp(-t*2.6*h*6.)
     return A,B
-def molde(sd,ach=1.):
+def molde(sd,ach=1.,fo=0):
     f=f'vol{sd}.npy'
     if not os.path.exists(f):
-        D,C=assa(N,ESC,float(sd),ach);A,B=acende(D,ESC);np.save(f,(np.stack([D/1.4,C,A,B],-1).clip(0,1)*255+.5).astype('u1'))
+        D,C=assa(N,ESC,float(sd),ach,fo);A,B=acende(D,ESC);np.save(f,(np.stack([D/1.4,C,A,B],-1).clip(0,1)*255+.5).astype('u1'))
     return np.load(f,mmap_mode=None)
 @njit(fastmath=True,cache=True,inline='always')
 def dens(V,N,X,Y,K):
@@ -60,7 +67,7 @@ def dens(V,N,X,Y,K):
 @njit(parallel=True,fastmath=True,cache=True)
 def marcha(V,ESC,o,M,f,c,R,g,PT,Z,im,Tr,par,ruid,usa,fino):
     """im (h,w,3) e Tr (h,w) em meia tela; frente para tras. par: limiar, opac, nucleo, fora, brilho_borda, detalhe, passos, tempo, quente rgb"""
-    h,w=Tr.shape;N=V.shape[0];th,op,nu,fo,bo,de,ns,tp,q0,q1,q2=par;nc=len(PT)-1;R2=(R*ESC)**2;S=.5*N/ESC;NP=int(ns);rel=2.1
+    h,w=Tr.shape;N=V.shape[0];th,op,nu,fo,bo,de,ns,tp,q0,q1,q2=par;nc=len(PT)-1;R2=(R*ESC)**2;S=.5*N/ESC;NP=int(ns);rel=2.1+1.1*fino
     for j in prange(h):
         for i in range(w):
             if usa[j,i]==0:continue

@@ -45,7 +45,7 @@ class Baleia:
             P=np.stack([x,y,z],-1).reshape(-1,3);at=np.stack([U,xc,np.sin(Vv),0*U],-1).reshape(-1,4)
             V.append(np.stack([P[:,0],P[:,1]*lado,P[:,2]],1));F.append((grade(220,nv) if lado>0 else grade(220,nv)[:,::-1])+n);AT.append(at);PT.append(np.full(len(P),2.));n+=len(P)
         # dorsal
-        u=np.linspace(0,1,60);U,Vv=np.meshgrid(u,v,indexing='ij');c=.085*(1-U)**.8+.004;xc=np.cos(Vv);x=-.135-.052*U**1.3+c*.5*xc;z=.050+.036*U;x=x+.012*np.exp(-U*9)*xc;y=(.0065*(1-.8*U)+.012*np.exp(-U*10))*np.sin(Vv)
+        u=np.linspace(0,1,60);U,Vv=np.meshgrid(u,v,indexing='ij');c=.085*(1-U)**.8+.004;xc=np.cos(Vv);x=-.135-.052*U**1.3+c*.5*xc;z=.048+.027*U;x=x+.012*np.exp(-U*9)*xc;y=(.0065*(1-.8*U)+.012*np.exp(-U*10))*np.sin(Vv)
         P=np.stack([x,y,z],-1).reshape(-1,3);V.append(P);F.append(grade(60,nv)[:,::-1]+n);AT.append(np.stack([U,xc,np.sin(Vv),0*U],-1).reshape(-1,4));PT.append(np.full(len(P),3.))
         b.V=np.concatenate(V).astype('f8');b.F=np.concatenate(F).astype(np.int32);b.A=np.concatenate(AT).astype('f4');b.T=np.concatenate(PT).astype('f4')
         for tp in np.unique(b.T):                       # todas as faces viradas para fora

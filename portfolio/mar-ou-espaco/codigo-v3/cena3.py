@@ -30,9 +30,10 @@ K2=[(50.5,(5.4,100.4,8.6),(0,118,4.5),.05,1400),(52.4,(3.2,101.6,9.4),(.4,140,10
  (63.47,(15,186,7.5),(0,216,12.5),.08,1400),(65.33,(5,199,9.5),(-1,232,17),.02,1420),(67.2,(-3.0,213,12),(-1,248,19.5),-.06,1420),(69.05,(-8.5,233,9),(-1,268,12),-.10,1380),
  (70.91,(-9.0,254,7.0),(1.5,281,10),-.06,1330),(72.78,(2.2,267.5,14),(4.5,290,16),.06,1320),(74.65,(7.0,271.5,26),(.3,283,13.5),.09,1330),(76.51,(3.4,274.3,36.5),(.2,280.8,8),.12,1360),(78.38,(1.2,276.6,30),(.05,280,1.5),.12,1430),(80.27,(1.0,277.7,16),(0,280,0),.11,1490)]
 kt=[];kv=[]
+DV={35.4:[-1,2,-3,0,0,0,.02,0],38:[-5,5,-12.5,0,1,1.5,.10,-60],40.5:[-5,4,-9,0,.5,1,.06,-40],43:[-1,1,-2.5,0,0,0,0,0]}
 _ko=CubicSpline([k[0] for k in K],np.array([list(k[1])+list(k[2])+[k[3],k[4]] for k in K],float))
 for t,k in((1.9,(esf(72,-74.5,7.25),(0,0,-.02),.115,1500)),(3.8,(esf(65.5,-78,7.2),(0,0,-.07),.14,1500))):kt.append(t);kv.append(np.array(list(k[0])+list(k[1])+[k[2],k[3]],float))
-for t in(6.2,9.2,11.5,14,16.4,18.7,21.2,23.5,26.8,29.9,32.8,35.4,38,40.5,43,45.6,48.2):kt.append(t);kv.append(_ko(ot(t)))
+for t in(6.2,9.2,11.5,14,16.4,18.7,21.2,23.5,26.8,29.9,32.8,35.4,38,40.5,43,45.6,48.2):kt.append(t);kv.append(_ko(ot(t))+np.array(DV.get(t,[0]*8),float))
 for k in K2:kt.append(k[0]);kv.append(np.array(list(k[1])+list(k[2])+[k[3],k[4]],float))
 v0=np.array(list(K[0][1])+list(K[0][2])+[K[0][3],K[0][4]],float);kt=np.array([0]+kt+[TT]);kv=np.array([v0]+kv+[v0+np.array(list(P3)*2+[0,0])])
 dr=np.array(list(P3)*2+[0,0])/TT;_y=kv-dr*kt[:,None];_y[-1]=_y[0];_cs=CubicSpline(kt,_y,bc_type='periodic')
@@ -108,7 +109,7 @@ def ini():
     m=1300000;ra=np.concatenate([r.uniform(9.6,16.4,m//2),r.choice([10.2,11.1,12.3,13.0,14.6,15.6],m-m//2)+r.normal(0,.16,m-m//2)]);G['ar']=ra;G['aa']=r.uniform(0,TAU,m);G['az']=r.normal(0,.05,m)
     b=.5+.5*np.sin(ra*9)*np.sin(ra*3.3+1);G['ac']=rampa(np.clip((ra-9.6)/6.8,0,1),['ffd08a','ff8a5c','c7508f','5a6cff','2fc4d6','1a6f86'],[0,.2,.42,.62,.85,1]);G['aw']=((.25+.9*b)*np.where((ra>13.5)&(ra<14.15),.06,1)*r.uniform(.3,1.6,m)).astype('f4')
     a,b_=np.radians(17),np.radians(-12);Rx=np.array([[1,0,0],[0,np.cos(a),-np.sin(a)],[0,np.sin(a),np.cos(a)]]);Ry=np.array([[np.cos(b_),0,np.sin(b_)],[0,1,0],[-np.sin(b_),0,np.cos(b_)]]);G['RA']=(Ry@Rx).T
-    G['gol']=bicho.Golfinho();G['V']=[molde(k) for k in(1,2,3,4)];monta_cores()
+    G['gol']=bicho.Golfinho();G['V']=[molde(k) for k in(1,2,3,4)]+[molde(5,1.,1),molde(6,1.,2),molde(7,1.,3)];monta_cores()
     n=G['ser'].n;P_=G['ser'].forma(0.,1.,0.)[0];rk=np.clip(np.hypot(P_[:,0],P_[:,1])/3.4,0,1.15);G['rk']=rk;G['te']=np.arctan2(P_[:,1],P_[:,0]);G['hv']=r.random(n).astype('f4');G['rn']=r.normal(size=n).astype('f4');G['tr']=r.normal(size=(n,3)).astype('f4');G['tf']=r.random(n)
 WK=np.array([(14.5,-3,27.5,-22),(16.5,-2,42.5,-14.0),(18.4,-1.2,57,-7.4),(20.2,-1,72,-2.2),(21.8,-1.0,87,.9),(23.4,-.6,102.5,.9),(25.2,1.4,120,-3.4)]);_wo=CubicSpline(WK[:,0],WK[:,1:])
 WN=[(50.5,-.3,106,1.6),(52.4,0,113.5,3.6),(54.14,.3,122,5.0),(56.0,.2,135,0),(57.4,0,146.5,-13),(58.4,0,155.5,-7.5),(59.73,0,166.5,14.5),(60.8,0,175.5,12.5),(61.6,0,182,-1.5),(62.6,0,190,-20),(64.5,-2,206,-29),(67,-14,232,-21),(69.5,-26,262,-6),(72,-24,296,8),(74.5,3,310,20),(77,26,290,27),(79.5,24,256,30),(82.6,0,232,36)]
@@ -117,20 +118,25 @@ AK=np.array([(10.2,2,21,12.0),(12.2,8.2,33.0,6.4),(13.8,13.6,41.0,5.8),(15.2,14.
 def base3(d,banco=0.,up=(0,0,1)):
     d=d/np.linalg.norm(d);y=np.cross(up,d);y/=np.linalg.norm(y);z=np.cross(d,y);c,s=np.cos(banco),np.sin(banco);return np.stack([d,y*c+z*s,z*c-y*s])      # linhas: x,y,z
 
-PA=dict(arco=['12d6d0','1f8cff','5a3cff','b02cf0','ff2f9a','ff4a3a','ff9a1a','ffe04a','43f08a'],mar=['0affd0','12c8f0','1f7bff','3a3cff','8a3cff','f06bff'],fogo=['ff2f8a','ff3a4a','ff6a1f','ffa01f','ffd84a','fff2a0'],lima=['e6ff3a','6af05a','10dca0','10b0f0','2a5aff','4a2ad0'],rosa=['ffa02a','ff4a4a','ff2a9a','d02af0','6a2aff','2a6aff'],doce=['12e0d0','35b0ff','7a6aff','ff6ac8','ff4a6a','ffc23a'])
+PA=dict(arco=['12d6d0','1f8cff','5a3cff','b02cf0','ff2f9a','ff4a3a','ff9a1a','ffe04a','43f08a'],mar=['0affd0','12c8f0','1f7bff','3a3cff','8a3cff','f06bff'],fogo=['a02aff','ff2f8a','ff3a4a','ff6a1f','ffa01f','ffdc5a'],lima=['e6ff3a','6af05a','10dca0','10b0f0','2a5aff','4a2ad0'],rosa=['ffa02a','ff4a4a','ff2a9a','d02af0','6a2aff','2a6aff'],doce=['12e0d0','35b0ff','7a6aff','ff6ac8','ff4a6a','ffc23a'])
 NV=np.array([0,198.,22])
 def vista(t,d,x,y):c=camera(t);return c.o+c.d*d+c.r*(x*d/c.f)-c.u*(y*d/c.f)
 XP=[];FG=[]
-FQ=[(62.53,19,250,-330,1.75,0),(63.47,16,-290,-120,1.8,1),(64.40,22,330,-520,2.0,2),(65.33,15,150,40,1.7,1),(65.80,23,-330,-560,1.9,0),(66.26,18,-250,330,1.7,2),(67.20,15,190,-240,2.0,0),(68.13,18,-240,-330,1.9,1)]
+FQ=[(62.53,19,250,-330,1.75,0),(63.47,16,-290,-120,1.8,1),(64.40,22,330,-520,2.0,2),(65.33,15,150,40,1.7,1),(65.80,23,-330,-560,1.9,0),(66.26,18,-250,330,1.7,2),(67.20,16,20,-90,2.1,0),(68.13,18,-240,-330,1.9,1)]
+EX={}
+def gira(k,t,m):
+    if m<4:return
+    c=camera(t);v=(-c.d+.75*c.u*(1 if int(k*7)%2 else -1)+.45*c.r) if m!=5 else (c.u*.9+c.r*.55*(1 if int(k*7)%2 else -1)-.25*c.d);v/=np.linalg.norm(v);a=np.cross(v,[.3,.2,.9]);a/=np.linalg.norm(a);EX[k]=np.stack([a,np.cross(v,a),v])
 def monta_cores():
     """t0, centro, raio, molde, paleta, vida, abertura, giro, forca"""
     X=XP;X.clear();FG[:]=[(t,vista(t+1.1,d,x,y),S,k) for t,d,x,y,S,k in FQ]
-    for t,d,x,y,R,m,p in((3.80,26,350,-620,4.6,0,'mar'),(5.15,30,-400,560,5.,1,'fogo'),(9.22,19,-60,-160,5.2,2,'rosa'),(12.0,30,330,-560,5.5,3,'mar'),(18.73,85,260,-420,24,1,'mar'),(20.63,90,-430,-620,19,0,'doce'),(23.40,75,-330,560,16,2,'lima'),(26.7,80,300,-640,15,3,'fogo'),
-     (29.87,80,320,-560,20,0,'rosa'),(31.80,90,-330,-640,20,3,'lima'),(35.36,85,260,520,20,1,'fogo'),(39.2,80,-260,-560,17,2,'mar'),(42.95,80,300,600,15,0,'doce'),(44.81,90,300,-560,24,3,'doce'),(46.61,80,-340,-640,18,1,'fogo'),(48.55,85,330,-300,17,2,'lima'),(50.35,95,-380,-420,24,0,'rosa')):X.append((t,vista(t+1.2,d,x,y),R,m,p,3.2,1.5,.12,.75))
-    for t,c,R,m,p,v,tau,g,f in((54.14,NV,47,0,'arco',2.35,.50,.14,1.),(56.01,(-36,190,15),19,1,'mar',1.7,.6,.2,1.),(56.94,(35,205,36),18,2,'lima',2.4,.6,-.2,1.),(57.87,(0,157,-17),13.5,3,'fogo',2.6,.55,.0,1.),(59.73,(-27,178,17),21,1,'doce',2.0,.60,.15,1.),(60.66,(-30,203,2),13,2,'lima',1.6,.5,.3,1.),(61.60,(0,184,-14),17,0,'rosa',2.0,.50,0,1.),
-     (69.05,(1,283,-7),17,3,'fogo',2.4,.6,.4,1.),(70.91,(1.5,283,6),9.,2,'lima',1.2,.5,.8,1.),(72.78,(5.5,290,17),7.5,1,'doce',1.05,.5,-.8,1.),(74.65,(-2,282,10),9.,0,'mar',1.3,.5,.8,1.),(76.51,(0,280,1),12.5,3,'rosa',1.4,.55,1.2,1.),(78.38,(0,280,-4),11,1,'doce',1.15,.5,1.6,1.),(80.29,(0,280,-7),9.5,0,'arco',.95,.42,2.6,1.)):X.append((t,np.array(c,float),R,m,p,v,tau,g,f))
-    for t,d,x,y,R,m,p in((62.07,60,-160,-60,17,1,'doce'),(63.47,75,330,480,22,2,'fogo'),(64.87,80,-330,-560,24,3,'rosa'),(66.26,80,360,-420,24,0,'mar'),(67.67,85,-330,520,22,1,'doce')):X.append((t,vista(t+.9,d,x,y),R,m,p,1.9,.5,.2,.9))
-    for i,(t,c,S,k) in enumerate(FG):X.append((t,np.array(c,float),3.5*S/1.8,i%4,('fogo','mar','lima','rosa','doce','fogo','mar','rosa')[i],.80,.30,.3,1.))
+    for t,d,x,y,R,m,p in((1.93,25,-330,-560,3.6,0,'lima'),(3.80,26,350,-620,5.2,4,'mar'),(5.15,30,-400,560,5.,1,'fogo'),(9.22,19,-60,-160,6.2,4,'rosa'),(12.0,30,330,-560,6.,5,'mar'),(14.99,72,-330,520,15,6,'rosa'),(16.85,78,330,-620,15,2,'lima'),(18.73,85,260,-420,26,5,'mar'),(20.63,90,-430,-620,20,4,'doce'),(23.40,75,-330,560,18,6,'lima'),(26.7,80,300,-640,15,3,'fogo'),
+     (29.87,80,320,-560,21,4,'rosa'),(31.80,90,-330,-640,22,6,'lima'),(33.63,85,330,-620,19,1,'doce'),(35.36,85,260,520,23,5,'fogo'),(39.2,80,-260,-560,19,4,'mar'),(41.06,80,330,480,19,6,'rosa'),(42.95,80,-330,620,15,0,'doce'),(44.81,90,300,-560,27,6,'doce'),(46.61,80,-340,-640,18,1,'fogo'),(48.55,85,330,-300,19,4,'lima'),(50.35,95,-380,-420,28,5,'rosa')):X.append((t,vista(t+1.2,d,x,y),R,m,p,3.2,1.5,.12,.75));gira(t,t+1.2,m)
+    for t,c,R,m,p,v,tau,g,f in((54.14,NV,47,0,'arco',2.0,.50,.14,1.),(56.01,vista(56.55,62,120,-230),25,4,'mar',1.7,.50,.2,1.25),(56.94,(35,205,36),18,2,'lima',2.4,.6,-.2,1.),(57.87,(0,157,-17),13.5,3,'fogo',2.6,.55,.0,1.),(59.73,(-27,178,17),21,1,'doce',2.0,.60,.15,1.),(60.66,(-30,203,2),14,4,'lima',1.6,.5,.3,1.),(61.60,(0,184,-14),17,0,'rosa',2.0,.50,0,1.),
+     (69.05,(1,283,-7),17,3,'fogo',2.4,.6,.4,1.),(70.91,(1.5,283,6),9.,2,'lima',1.2,.5,.8,1.),(72.78,(5.5,290,17),7.5,1,'doce',1.05,.5,-.8,1.),(74.65,(-2,282,10),9.,0,'mar',1.3,.5,.8,1.),(76.51,(0,280,1),12.5,3,'rosa',.95,.55,1.2,1.),(78.38,(0,280,3),11.5,2,'lima',1.0,.42,1.6,1.3),(80.29,(0,280,-7),9.5,0,'arco',.95,.42,2.6,1.)):X.append((t,np.array(c,float),R,m,p,v,tau,g,f))
+    for t,d,x,y,R,m,p in((62.07,60,-160,-60,20,5,'doce'),(63.47,75,330,480,20,2,'fogo'),(64.87,80,-330,-560,28,6,'rosa'),(66.26,80,360,-420,26,4,'mar'),(67.67,85,-330,520,22,1,'doce')):X.append((t,vista(t+.9,d,x,y),R,m,p,1.9,.5,.2,.9));gira(t,t+.9,m)
+    for i,(t,c,S,k) in enumerate(FG):X.append((t,np.array(c,float),(3.5 if i!=6 else 6.2)*S/1.8,i%4,('fogo','mar','lima','rosa','doce','fogo','doce','rosa')[i],.80,.30,.3,1.))
+    gira(56.01,56.55,4);gira(60.66,61.1,4)
     r=np.random.default_rng(77);k=2200;v=r.normal(size=(k,3));G['fd']=v/np.linalg.norm(v,axis=1)[:,None];G['fv']=r.uniform(.8,1.75,k);G['fh']=r.random(k)
     k=150000;v=r.normal(size=(k,3))*[1,.9,1];G['id']=v/np.linalg.norm(v,axis=1)[:,None];G['ir']=r.uniform(14,95,k);G['it']=54.05-2.6*r.random(k)**.75;G['iq']=r.random(k);G['ic']=rampa(r.random(k),['12d6d0','4a7bff','b04cf0','ff5a9a','ffb04a','ffffff'],np.linspace(0,1,6))
 def fagulha(t,t0,c,R,pal,tau,f):
@@ -141,13 +147,13 @@ def fagulha(t,t0,c,R,pal,tau,f):
 def golf(t):
     """golfinhos vivos em t: funcao do caminho, tamanho, fase, cor do rastro"""
     L=[]
-    if 33<t<52:
+    if 31.5<t<52:
         for i in range(7):
             f=i*2.399;lado=1 if i%3 else -1
             def p(x,i=i,f=f,lado=lado):
-                q=_wk(np.clip(x+1.1+.25*np.sin(f),29.5,82));u=(x-35.4)/BAR/2*TAU+f;en=1-e(35.2,38.2,x-.25*i);sa=e(48.5,52,x)
+                q=_wk(np.clip(x+1.1+.25*np.sin(f),29.5,82));u=(x-35.4)/BAR/2*TAU+f;en=1-e(32.6,35.4,x-.25*i);sa=e(48.5,52,x)
                 return q+np.array([lado*(6.0+1.6*np.sin(f*3)+1.2*np.sin(u*.5)),-6+3.1*i+3*sa+(-26)*en,3.4+2.6*np.sin(u)+1.0*np.sin(f)-9*en+6*sa])
-            L.append((p,3.0+.5*np.sin(f*2),f,i,35.2+.25*i,51.6))
+            L.append((p,3.0+.5*np.sin(f*2),f,i,32.7+.25*i,51.6))
     if 57.5<t<62.6:
         for i in range(9):
             t0=57.95+.20*i;f=i*1.7;x0=(9+3.2*np.sin(f*2.1),-10-2*np.sin(f))[i%2];y0=149+3.6*i;h=17+4*np.sin(f)
@@ -207,11 +213,13 @@ def quadro(t,limpo=False):
             f_=TAU*(t-.07)/(4*BAR)*(1 if L>20 else 2)*1.+f+(TAU*1.0*e(50,58,t));P=G['bal'].pose(-f_,1.+.6*sal,.55*np.sin(f_*.5+na)-.05,.05*np.sin(t*.4)+.10*sal,.0,.26-.20*e(20.0,22.0,o)+.45*sal)*L;M.add(P@B+q,G['bal'].F,G['bal'].R,G['bal'].A,G['bal'].T)
     # ---- golfinhos
     for p,S,f,ic,ta,tb in golf(t):
-        q=p(t);d=p(t+.02)-p(t-.02);B=base3(d,.15*np.sin(t+f));tm=np.clip((t-ta)/.5,0,1)*np.clip((tb-t)/.5,0,1);P=G['gol'].pose(-t*7.5+f,1.,-.12)*S*tm;M.add(P@B+q,G['gol'].F,G['gol'].V,G['gol'].A,G['gol'].T)
+        q=p(t);d=p(t+.02)-p(t-.02);B=base3(d,.15*np.sin(t+f));tm=np.clip((t-ta)/.5,0,1)*np.clip((tb-t)/.5,0,1);tm*=float(np.clip((np.linalg.norm(q-c.o)-3.6)/3.4,0,1))
+        if tm<=.01:continue
+        P=G['gol'].pose(-t*7.5+f,1.,-.12)*S*tm;M.add(P@B+q,G['gol'].F,G['gol'].V,G['gol'].A,G['gol'].T)
         nr=9000;r=np.random.default_rng(ic+3);u=r.random(nr)**1.3;ca=np.stack([p(x) for x in t-np.linspace(0,1.5,26)]);k=u*25;i0=np.minimum(k.astype(int),24);fu=(k-i0)[:,None];P=ca[i0]*(1-fu)+ca[i0+1]*fu;an=u*22+r.integers(0,3,nr)*TAU/3+t*2;d_=d/np.linalg.norm(d);y=np.cross(d_,[0,0,1.]);y/=np.linalg.norm(y)+1e-6;zq=np.cross(y,d_);ra=S*(.02+.10*u)[:,None]
         P=P-d_*S*.35+(y*np.cos(an)[:,None]+zq*np.sin(an)[:,None])*ra+r.normal(size=(nr,3))*(.02+.10*u)[:,None]*S*.35;C=np.tile(hx(RC[ic%9]),(nr,1))*.9+np.array([.06,.06,.08]);C=C*(1-.55*u)[:,None]+hx(RC[(ic+3)%9])*(.55*u)[:,None];pts.append((P,C.astype('f4'),((1-u)**1.4*3.2*tm*r.gamma(1.5,.7,nr)*(t-1.5*u>ta)).astype('f4')))
     wb=e(16,18.5,o)*(1-e(50.5,53,t));wm=e(3.2,5.5,o)*(1-e(8,10,o))
-    noi=max(esc,(t>=B0)*(1-.62*e(55.5,58.5,t)+.62*e(80,82.4,t)*0)*(1-e(79,82.4,t)))
+    noi=max(esc,(t>=B0)*(1-.62*e(55.5,58.5,t)-.30*e(67,70,t)+.62*e(80,82.4,t)*0)*(1-e(79,82.4,t)))
     LU=[SUP,SOL];LC=[np.array([.62,1.15,1.35])*(.7+.8*wb)*(1-.75*noi),np.array([2.7,1.55,.80])*(1.+.3*wb)*(1-.92*noi)];AMB=np.array([[.30,.62,.80],[.20,.15,.38]])*(1-.7*noi)
     if t>50.3 and t<B0:LU.append((NV-foco)/np.linalg.norm(NV-foco));LC.append(np.array([3.4,3.0,2.6])*e(50.3,53.8,t))
     for k,d,cm in LZ:LU.append(d);LC.append(cm*k*2.9);AMB=AMB+cm[None]*k*np.array([[.24],[.22]])
@@ -262,7 +270,7 @@ def quadro(t,limpo=False):
     for (t0,q,R,m_,p,v,tau,g,f) in XP:
         a=t-t0
         if not 0<a<v*2.3:continue
-        r=R*((1-np.exp(-a/tau))+.10*a/(.6+.2*v));d=np.linalg.norm(q-c.o);Lay.append((float(d),'v',(a,q,r,m_,p,v,g,f,tau)))
+        r=R*((1-np.exp(-a/tau))+.10*a/(.6+.2*v));d=np.linalg.norm(q-c.o);Lay.append((float(d),'v',(a,q,r*(1-.80*e(80.95,82.45,t)*(t>80)),m_,p,v,g+(1.3*e(80.9,82.4,t) if t>80 else 0),f,tau,t0)))
         F=fagulha(t,t0,q,R,p,tau,f*(1. if v!=3.2 else .5))
         if F:
             P,C,w=F;zz=(P-c.o)@c.d;Lay.append((max(.1,float(d)-R*.8),'p',luzes(P,C,np.clip(w*np.clip(d/np.maximum(zz,.5),.1,3)**2*.30,0,.9),c,Z)))
@@ -270,13 +278,13 @@ def quadro(t,limpo=False):
     Lay.sort(key=lambda x:-x[0])
     for d,tp,x in Lay:
         if tp=='p':F_+=x;continue
-        a,q,r,m_,p,v,g,f,tau=x;h,w=H//2,W//2
+        a,q,r,m_,p,v,g,f,tau,t0_=x;q=q+np.array([0,0,7.*e(80.8,82.0,t)*(t0_>80)]);h,w=H//2,W//2
         if Zm is None:Zm=cv2.erode(Z.reshape(h,2,w,2).min((1,3)),np.ones((5,5)));mk=(cv2.dilate(m.reshape(h,2,w,2).max((1,3)),np.ones((5,5)))>0).astype('u1');Zi=np.full((h,w),1e9,'f4');um=np.ones((h,w),'u1')
-        aa=a*2.3/v;k=np.exp(-a/.28);pl=PA[p];PT=rampa(np.linspace(0,1,len(pl)),pl,np.linspace(0,1,len(pl)));so=1-e(v*1.0,v*2.25,a);far=v==3.2
-        if t>80:so*=1-e(81.2,82.45,t)
+        aa=a*2.3/v;k=np.exp(-a/.28);pl=PA[p];PT=rampa(np.linspace(0,1,len(pl)),pl,np.linspace(0,1,len(pl)));kv_=.75*e(v*.55,v*1.7,a)*(p=='fogo');PT=(PT*(1-kv_)+hx('c0286a')*kv_).astype('f4');so=1-e(v*1.0,v*2.25,a);far=v==3.2
+        if t>80:so*=1-e(81.5,82.5,t)
         if t<B0:so*=1-e(51.6,53.8,t)
         if so<.01:continue
-        par=np.array([.10+.13*aa,(15. if not far else 7.)*np.exp(-aa*.22)*so,.38+6.5*k,(.80+.9*k)*(1 if not far else .8),.50+.4*k,.10+.05*aa,(130 if R>14 else 90),a*.3,1.,.86,.60],'f4');I=np.zeros((h,w,3),'f4');Tr=np.ones((h,w),'f4');ar_=(G['V'][m_],np.float32(ESC),c.o.astype('f4'),c.M,np.float32(c.f),q.astype('f4'),np.float32(r),np.float32(g*a),PT)
+        par=np.array([.10+.13*aa,(15. if not far else 7.)*np.exp(-aa*.22)*so,.38+6.5*k,(.80+.9*k)*(1 if not far else .8),.50+.4*k,.10+.05*aa,(130 if R>14 else 90),a*.3,1.,.86,.60],'f4');I=np.zeros((h,w,3),'f4');Tr=np.ones((h,w),'f4');Rm=EX.get(t0_);co,cM=(c.o,c.M) if Rm is None else (q+Rm@(c.o-q),(c.M@Rm.T));ar_=(G['V'][m_],np.float32(ESC),co.astype('f4'),np.ascontiguousarray(cM.astype('f4')),np.float32(c.f),q.astype('f4'),np.float32(r),np.float32(g*a),PT)
         fino=np.float32(1. if R>14 else 0.);marcha(*ar_,Zi,I,Tr,par,RU,um,fino)
         up=lambda A,ip_:cv2.resize(A,(W,H),interpolation=ip_);T1=up(Tr,1);I1=up(I,2).clip(0);im=im*T1[...,None]+I1
         if mk.any():
