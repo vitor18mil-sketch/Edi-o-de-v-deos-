@@ -52,14 +52,14 @@ def letra(itens,w,h,f):   # w,h em unidades da mesa; f = pontos por unidade -> c
 z1=3.0
 L1=letra([('Elegância também veste','s',31.5,180,45,0,0),('camiseta','m',92,180,118,1,0)],360,150,5)   # centro x=0, topo y=-640
 zf=.40
-L2=letra([('Qual é a sua?','m',455,1230,765,1,0),('NOME DA LOJA','s',232,1250,2930,0,26),('JOIAS  •  ROUPAS  •  PERFUMARIA','j',90,1250,3095,1,9),('Chama no direct  •  @perfil_da_loja','j',104,1250,3320,0,1)],2500,4000,.62)
+L2=letra([('Qual é a sua?','m',455,1230,765,1,0),('Chama no direct  •  @perfil_da_loja','j',94,1250,3838,0,1)],2500,4000,.62);LG=np.load('logo.npy');LW=1720.;LH=LW*LG.shape[0]/LG.shape[1];LY=535.
 # ---------- camera por batida: (batida, x, y, zoom, giro, inclinacao) com tipo de curva ate chegar
 A,Bx,Cx,Fx=0,1650,3300,7000
 CAM=[(-6,A-14,-300,3.25,-.085,.09,'i'),(-4.7,A+4,-398,z1,-.055,.05,'q'),(-1.2,A+2,-412,z1*.955,-.035,.04,'l'),
  (0,A,10,1.10,0,0,'q'),(3.2,A,6,1.02,.018,.01,'l'),(4,A,4,1.10,0,0,'q'),(5.6,A,0,1.06,-.012,.0,'l'),(6.35,A+2,-190,2.05,.05,.07,'q'),(7.4,A+14,-172,1.95,.04,.06,'l'),
  (8.15,Bx-34,-165,2.75,-.12,.13,'q'),(9.7,Bx+26,-105,2.45,-.07,.10,'l'),(10.4,Bx,8,1.10,0,0,'q'),(12.6,Bx,5,1.05,.015,.01,'l'),(13.5,Bx+120,-185,1.72,.05,.06,'q'),(15.3,Bx+98,-165,1.62,.03,.04,'l'),
  (16.1,Cx,4,1.10,0,0,'q'),(16.9,Cx,0,1.07,-.01,0,'l'),(17.7,Cx-26,-255,2.75,.06,.12,'q'),(19.1,Cx+30,-250,2.6,.04,.10,'l'),
- (20,Fx+22,0,.405,0,0,'q'),(24,Fx+22,0,.386,0,0,'l'),(31,Fx+22,0,.379,0,0,'l')]
+ (20,Fx+22,318,.405,0,0,'q'),(24,Fx+22,330,.386,0,0,'l'),(31,Fx+22,330,.379,0,0,'l')]
 def cam(t):
     n=(t-D)/B
     for i in range(1,len(CAM)):
@@ -160,7 +160,9 @@ def quadro(t,rapido=1):
     if t>bt(19.5):
         m=cv2.remap(L2,((X-Fx+1250)*.62),((Y+2080)*.62),1,borderMode=0);u=(X-Fx+1250)/2500
         topo=(Y<-1150);p=float(np.clip((t-bt(23.4))/.75,0,1));p=p*.5+.5*float(suave(p));r1=m[...,1]*topo*np.clip((p*1.14-.09-(u-.10)/.80)/.03,0,1)
-        q=lambda n,dt=.40:float(suave((t-bt(n))/dt));linha=np.where(Y<900,q(23.5),np.where(Y<1080,q(24),q(24.4)));rv=np.clip((linha*1.5-np.abs(u-.5)*2)/.4,0,1);r0=m[...,0]*rv;r1=r1+m[...,1]*(~topo)*rv
+        q=lambda n,dt=.40:float(suave((t-bt(n))/dt));linha=q(24.4);rv=np.clip((linha*1.5-np.abs(u-.5)*2)/.4,0,1);r0=m[...,0]*rv;r1=r1+m[...,1]*(~topo)*rv
+        if t>bt(23.3):
+            e=LG.shape[1]/LW;l=cv2.remap(LG,((X-Fx+LW/2)*e),((Y-LY)*e),cv2.INTER_AREA if 0 else 1,borderMode=cv2.BORDER_CONSTANT,borderValue=(1,1,1));k=q(23.5,.6);rl=np.clip((k*1.5-np.abs(X-Fx)/(LW/2))/.4,0,1)[...,None];C=C*(1+(l-1)*rl)
         C=C*(1-r0[...,None])+MAR*r0[...,None];C=C*(1-r1[...,None])+COB*r1[...,None]
     AO=np.ones_like(X);ND=np.ones_like(X);NZ=np.ones_like(X);ES=np.zeros_like(X);PM=np.zeros_like(X)
     for p in PE:
@@ -207,5 +209,5 @@ if __name__=='__main__':
         for x in sys.argv[2:]:cv2.imwrite(f'u_{x}.png',final(int(round(float(x)*FPS))))
     if m=='v':   # todos os quadros, dividido: i de n
         a,n,ra=int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]);os.makedirs('q%d'%ra,exist_ok=True)
-        for i in range(a,N,n):
+        for i in range(a+(int(sys.argv[5]) if len(sys.argv)>5 else 0),N,n):
             f='q%d/%04d.%s'%(ra,i,'jpg');cv2.imwrite(f,final(i,ra),[1,97 if ra==1 else 90])

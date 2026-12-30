@@ -22,13 +22,13 @@ Pedido do Vitor: "um comercial, não precisa ser longo", para Reels e Stories, e
 | 12 a 16 | a sombra passa e vira a azul-acinzentada |
 | 16 a 20 | a preta cai; perto das letras |
 | 20 a 23 | as seis caem na mesa, uma por toque (20, 20,5, 21, 22, 22,5, 23) |
-| 23,4 ao fim | "Qual é a sua?", nome da loja, "Joias • Roupas • Perfumaria" e contato |
+| 23,4 ao fim | "Qual é a sua?", logo da loja e contato |
 
 ## Regras da peça
 - A imagem reta vem de IA e erra: colocou símbolo de outra marca na gola, embaralhou letras e inventou etiquetas. Comparar sempre com a foto real.
 - **A estampa sai da foto real:** endireitar, separar branco e preto do tecido e aplicar na camiseta reta com o interior da estampa da IA apagado (`p_estampas.py`).
 - Etiqueta e adesivo somem com a cor da volta mais a trama de um pedaço vizinho (`limpa.py`).
-- Assinatura com a logo oficial da loja (falta o arquivo); por enquanto, só o nome escrito.
+- Assinatura com a logo oficial da loja, tirada da captura do perfil em 30/12/2026 (`logo.py`): em vez de recortar, mede quanto a logo muda a cor do papel e aplica isso na mesa. Fica como impressão, sem contorno, com o brilho original, e recebe a luz da cena.
 
 - Tecido de perto leva trama fina de malha presa à peça: imagem de IA ampliada fica lisa e parece plástico.
 - Limpeza de tecido preto não pode borrar as costuras da gola (aconteceu; `tex.py` devolve o detalhe).
