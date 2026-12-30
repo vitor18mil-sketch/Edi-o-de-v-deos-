@@ -110,3 +110,13 @@ O que quase todos têm em comum: algo que se repete e se transforma, uma paleta 
 **Segunda leitura das duas (29/12/2026), depois da reprovação do "ponto amarelo":** a tela convence pela densidade (texto miúdo, trilhas com nome, medidores vivos, miniaturas reais que passam de cinza a colorido, vários cursores ao mesmo tempo), não pelo monitor; cada cena tem **uma cor só, muito saturada**; a forma de luz cresce e vira a janela da próxima cena; tudo converge num clarão antes do mergulho. As duas músicas têm o mesmo pulso (86, sensação de 172) e a segunda abaixa por 2 s e volta.
 
 **Técnica nossa que nasceu daqui: pele que vira pele.** Mergulhar na textura de um bicho até as manchas virarem as manchas do outro (pena de coruja → casco de tartaruga → escama de camaleão → pena de pavão), trocando primeiro as partes escuras e com o mesmo giro de câmera. A luz da marca ilumina a foto pelo relevo dela mesma.
+
+## Quinta leva: comercial de produto (30/12/2026)
+| Arquivo | O que é | O que ensina | Situação |
+|---|---|---|---|
+| 1000159357 | comercial não oficial de uma lata de energético, 20 s, 129 batidas por minuto, sem voz | **o produto conta a história**: (1) pergunta que provoca ("é só...?") e só se responde no fim; (2) o produto nunca sai da tela, só gira; (3) cada giro mostra um pedaço da embalagem e abre uma cena de uso; (4) um número no canto diminui a cada cena e faz ficar até o fim; (5) uma linha de luz sai do produto e desenha a próxima cena; (6) no final tudo o que passou aparece junto em volta dele | usar a lógica em produto de marca fictícia; nunca lata, rótulo marcado, telas flutuantes nem a frase |
+
+**Pedido do Vitor (30/12/2026):** criar uma marca fictícia e um vídeo desse nível para mostrar e vender a empresas que têm produto e não têm comercial. Propostas, aguardando escolha:
+- **Garrafa térmica, "Lá fora muda tudo. Aqui dentro, nada."** (recomendada): a garrafa fica parada no centro e o clima do mundo muda em volta dela (neve, deserto, tempestade, noite). O termômetro de fora dispara para cima e para baixo; o de dentro não sai do lugar. Prova a qualidade sem explicar e funciona no mudo.
+- **Perfume, "Um vidro, um dia inteiro":** o nível do vidro desce com as horas e a luz que atravessa o vidro muda de manhã a madrugada.
+- **Sérum, "Uma gota":** uma gota só, em câmera muito próxima, do conta-gotas até a pele.
