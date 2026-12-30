@@ -38,7 +38,7 @@ def camera(t):
     return p,al,le,az
 # garrafa: altura do centro, inclinacao, volta propria
 CZ=1.34
-_of=pchip([0,2.2,4.3,5.3,7.0,9.4,11.7,13.8,15.9,17.2,18.5,22],[-10,-5,2,3,-4,0,0,-8,-22,-16,-3,3])
+_of=pchip([0,2.2,4.3,5.3,7.0,9.4,11.7,13.8,15.9,17.2,18.5,22],[-10,-5,2,3,-4,0,8,9,1,2,6,8])
 def garrafa(t):
     az=_c[0](t);h=CZ;tilt=0.;yaw=az+_of(t)
     if t>=D[0]:yaw+=360*eo((t-D[0])/2.0,4)-360
