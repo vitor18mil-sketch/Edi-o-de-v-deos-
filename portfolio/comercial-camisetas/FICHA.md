@@ -37,4 +37,4 @@ Pedido do Vitor: "um comercial, não precisa ser longo", para Reels e Stories, e
 - Marcas conhecidas nas peças: a loja precisa confirmar que são originais antes de anunciar.
 
 ## Arquivos
-`amplia.py` aumenta, `limpa.py`, `p_simples.py` e `p_estampas.py` corrigem, `alfa.py` recorta, `tex.py` prepara, `cena.py` anima e `trilha.py` monta o som. `base.py`, `estampa.py` e `prova.py` são da primeira camiseta e da prova de imagem.
+`amplia.py` aumenta, `limpa.py`, `p_simples.py` e `p_estampas.py` corrigem, `alfa.py` recorta, `tex.py` prepara, `cena.py` anima `trilha.py` monta o som e `junta.sh` grava o MP4 com a cor certa. `base.py`, `estampa.py` e `prova.py` são da primeira camiseta e da prova de imagem.
