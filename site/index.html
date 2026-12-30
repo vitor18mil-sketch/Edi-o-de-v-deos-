@@ -372,7 +372,7 @@ main #inicio{padding-top:36px}
 {
 /* CONTATO: quando existir o chip, preencha whatsapp só com números (55 + DDD + número).
    Todos os botões passam a abrir o WhatsApp com a mensagem pronta. Vazio = DM do Instagram. */
-const CONTATO={instagram:'vitorantonio.edita',whatsapp:''};
+const CONTATO={instagram:'vitorantonio.edita',whatsapp:'5541985037319'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* id, nome, duracao, frase, ramo (vazio = trabalho autoral) */
@@ -442,7 +442,7 @@ const conta=()=>{const pil=$('#q-2').checked;$('#f-tipo').hidden=pil;$('#l-est')
 $('#form').oninput=conta;$('#form').onsubmit=e=>e.preventDefault();conta();
 contato($('#dm'),$('#aviso'),()=>$('#msg').textContent);
 contato($('#an'),$('#an-aviso'),()=>'Oi, Vitor! Vim pelo site e quero a análise grátis. O vídeo que eu já postei é este: ');
-if(zap){$('#dm').textContent='Enviar pedido no WhatsApp';$('#aviso').textContent='O WhatsApp abre com a mensagem pronta.'}
+if(zap){const z=document.createElement('a');z.id='zap';z.href=`https://wa.me/${zap}?text=${encodeURIComponent('Oi, Vitor! Vim pelo site.')}`;z.target='_blank';z.rel='noopener';z.textContent='WhatsApp';$('footer .in').append(z);$('#dm').textContent='Enviar pedido no WhatsApp';$('#aviso').textContent='O WhatsApp abre com a mensagem pronta.'}
 
 /* menu: marca onde a pessoa esta. etapas: a agulha anda na regua conforme a rolagem */
 const secs=$$('main section'),links=$$('#menu a'),tl=$('#tl'),lis=$$('#tl li'),ag=$('#agulha'),largo=matchMedia('(min-width:900px)');let pede=0;
