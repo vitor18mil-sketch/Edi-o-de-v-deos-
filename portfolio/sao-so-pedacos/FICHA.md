@@ -44,3 +44,19 @@ Fotos 12203933, 7440376, 11942783, 5026229, 7694705, 27644692. Vídeos 2878084, 
 
 ## Como ficou
 26,3 s, 1080×1920, 30 fps. A letra também vem em duas metades: na abertura elas ficam desencontradas de propósito e só se encaixam de vez em "Agora é.". Marcas e registros nos balões foram apagados. `prep.py` recorta, `filme.py` anima, `mix.py` monta o remix, `roda.sh` renderiza e confere.
+
+---
+# Versão 2: em cima de "Cedar Shed", do Koloto (30/12/2026)
+
+Pedido do Vitor: "Quero que seja feito com essa música, é o que todos estão fazendo. E dá para sincronizar bem melhor."
+
+- **O que não muda:** história, imagens, letras, fonte, assinatura e técnicas. Só o tempo e a música.
+- **Medido na música:** 142 batidas por minuto, mas os toques não caem numa grade certinha. Por isso cada peça usa o instante do **toque real**, e não a conta da batida.
+- **Peças por toque:** a subida do começo (8 notas) solta os pedaços; a segunda subida (7 s) solta os balões, de baixo para cima; o repique (8,7 a 9,56 s) solta 8 faixas de mar, uma por nota; os acordes graves (3,5 / 7,0 / 10,4 s) trocam de cena.
+- **Toque sem peça nova:** a imagem inteira pulsa de leve, para nenhum toque forte passar em branco.
+- **"Agora é."** entra na virada (13,83 s), o ponto mais forte.
+- **Duração:** 18,4 s (era 26,3 s).
+- **Trilha:** o trecho conhecido vai até a virada; depois dela a frase do começo volta no compasso, por baixo da assinatura. Sem corte nem silêncio.
+- **Fica de fora:** onda do mar (a música já fecha sozinha) e qualquer efeito sonoro.
+- **Onde pode:** é música de artista. Publicar o vídeo **sem som** e pôr a faixa pelo próprio aplicativo; não serve para anúncio. No site continua a versão 1, com música original.
+- **Arquivos:** `v2/muda.py` (gera o `filme2.py` a partir do `filme.py`), `v2/trilha.py`, `v2/conf2.py`.
