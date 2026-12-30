@@ -54,7 +54,7 @@ Pedido do Vitor: "Quero que seja feito com essa música, é o que todos estão f
 - **Medido na música:** 142 batidas por minuto, mas os toques não caem numa grade certinha. Por isso cada peça usa o instante do **toque real**, e não a conta da batida.
 - **Peças por toque:** a subida do começo (8 notas) solta os pedaços; a segunda subida (7 s) solta os balões, de baixo para cima; o repique (8,7 a 9,56 s) solta 8 faixas de mar, uma por nota; os acordes graves (3,5 / 7,0 / 10,4 s) trocam de cena.
 - **Toque sem peça nova:** a imagem inteira pulsa de leve, para nenhum toque forte passar em branco.
-- **"Agora é."** entra na virada (13,83 s), o ponto mais forte.
+- **"Agora é."** entra na virada (13,815 s), o ponto mais forte.
 - **Duração:** 18,9 s (era 26,3 s).
 - **Trilha:** o trecho conhecido vai até a virada; depois dela a frase do começo volta no compasso, por baixo da assinatura. Sem corte nem silêncio.
 - **Fica de fora:** onda do mar (a música já fecha sozinha) e qualquer efeito sonoro.
@@ -62,5 +62,5 @@ Pedido do Vitor: "Quero que seja feito com essa música, é o que todos estão f
 - **Arquivos:** `v2/muda.py` (gera o `filme2.py` a partir do `filme.py`), `v2/trilha.py`, `v2/conf2.py`.
 - **Abertura:** cada pedaço solto reacende na nota dele, na segunda metade da subida.
 - **Tudo de volta (12,97 a 13,83 s):** 4 faixas nos 4 ataques do repique, mais 4 em sequência e só 3 trocas, acelerando até a virada.
-- **Emenda da trilha:** entre 13,38 e 13,83 s o som vem da gravação que o Vitor mandou (mono), com a abertura estéreo e os agudos continuados a partir do próprio trecho.
+- **Trilha corrigida (30/12/2026):** o Vitor ouviu "travadas no começo e no final". Causa: o áudio do vídeo de referência tinha 0,07 s repetidos aos 1,35 s (toque dobrado), e o final repetia esse trecho. Agora é só a gravação dele, contínua até a virada (13,815 s), com uma única entrada da frase do começo. `v2/cont.py` confere: o atraso contra a gravação é um só em cada parte.
 - **Inspetor (30/12/2026):** 8,3 na primeira montagem. Corrigidos: trocas sem toque, faixas de 1 quadro, clarões fortes, furo no guardanapo, toques sem reação em "Agora é." e assinatura curta.

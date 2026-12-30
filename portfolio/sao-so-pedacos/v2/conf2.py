@@ -11,7 +11,7 @@ D=np.array(D);print('quadros',n,'parados',[i for i in range(1,n) if D[i]<.02],'t
 S.run(f'ffmpeg -nostdin -y -v error -i {f} -ac 2 -ar 48000 t.wav',shell=True);y,s=sf.read('t.wav');print('audio',round(len(y)/s,3),'LUFS',round(pl.Meter(s).integrated_loudness(y),2),'pico',round(20*np.log10(abs(y).max()),2))
 z=y.mean(1);e=np.array([np.sqrt((z[i:i+960]**2).mean()) for i in range(0,len(z)-960,960)]);print('buracos (<-60 dB) em',[round(i*.02,2) for i in np.where(e<1e-3)[0]])
 m=librosa.resample(z,orig_sr=s,target_sr=22050);H=librosa.onset.onset_strength(y=m,sr=22050,hop_length=64,n_fft=512,aggregate=np.median);pk=librosa.util.peak_pick(H,pre_max=12,post_max=12,pre_avg=80,post_avg=80,delta=.04*np.percentile(H,99.5),wait=20);on=pk*64/22050
-src=open('filme2.py').read();ns={'np':np,'VIRA':13.833};exec(src[src.index('EV={'):src.index('def T(b')],ns);EV=ns['EV'];PE={1:(1,2,3,4,5,14),2:(0,4,6,10),3:(0,3,6,8,10),4:(0,2,3,6,8),5:(0,1,2,3,4,5,6,7,10),6:(0,1,2,3,4,5,6,7,10),7:(0,2,4,6),8:(0,4,6,8,10),9:(0,),10:(0,),11:(0,6,10)}
+src=open('filme2.py').read();ns={'np':np,'VIRA':13.815};exec(src[src.index('EV={'):src.index('def T(b')],ns);EV=ns['EV'];PE={1:(1,2,3,4,5,14),2:(0,4,6,10),3:(0,3,6,8,10),4:(0,2,3,6,8),5:(0,1,2,3,4,5,6,7,10),6:(0,1,2,3,4,5,6,7,10),7:(0,2,4,6),8:(0,4,6,8,10),9:(0,),10:(0,),11:(0,6,10)}
 R=[]
 for b,us in PE.items():
     for u in us:
