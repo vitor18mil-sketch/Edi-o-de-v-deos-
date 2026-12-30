@@ -83,13 +83,13 @@ h1 em{color:#9A66FF}
 .tag{position:absolute;top:18px;padding:5px 11px;border-radius:7px;font-size:14px;font-weight:800;background:var(--preto);pointer-events:none}
 .tag.d{right:14px;background:var(--roxo)}.tag.e{left:14px}
 /* portfolio */
-#grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;max-width:1000px}
-#grade button{display:block;position:relative;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--cinza);cursor:pointer;aspect-ratio:9/16}
-#grade img{width:100%;height:100%;object-fit:cover}
-#grade i{position:absolute;right:12px;bottom:12px;width:54px;height:54px;border-radius:50%;background:var(--roxo);display:grid;place-items:center;box-shadow:0 0 0 2px #ffffff40}
-#grade i svg{width:20px;margin-left:3px;fill:#fff}
-#grade figcaption{display:grid;gap:5px;margin-top:12px;font-size:15px;line-height:1.45}
-#grade figcaption b{font-size:18px;line-height:1.2}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.grade button{display:block;position:relative;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--cinza);cursor:pointer;aspect-ratio:9/16}
+.grade img{width:100%;height:100%;object-fit:cover}
+.grade i{position:absolute;right:12px;bottom:12px;width:54px;height:54px;border-radius:50%;background:var(--roxo);display:grid;place-items:center;box-shadow:0 0 0 2px #ffffff40}
+.grade i svg{width:20px;margin-left:3px;fill:#fff}
+.grade figcaption{display:grid;gap:5px;margin-top:12px;font-size:15px;line-height:1.45}
+.grade figcaption b{font-size:18px;line-height:1.2}
 .selo{font-size:13px;color:var(--suave)}
 #tocador{width:min(94vw,820px);max-height:96dvh;padding:16px;border:1px solid #4b4659;border-radius:22px;background:var(--preto);color:var(--branco)}
 #tocador::backdrop{background:#000c}
@@ -159,7 +159,10 @@ summary::after{content:"+";position:absolute;right:6px;top:11px;font-size:28px;c
 details[open] summary::after{content:"–"}
 details p{padding:0 0 22px;max-width:65ch;color:#dcdae4}
 /* fim */
-#fim{background:var(--roxo);border:0;padding-block:96px}
+#fim{position:relative;overflow:hidden;background:#04060c;border:0;padding-block:clamp(96px,13vw,170px)}
+#fim video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+#fim::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04060ce6,#04060c99 42%,#04060c00 72%)}
+#fim .in{position:relative;z-index:2}#fim h2{max-width:11ch;text-shadow:0 2px 26px #04060cb3}
 #fim h2{font-size:clamp(38px,6.4vw,76px);line-height:1.04}
 footer .in{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 footer svg{width:64px}footer a{min-height:44px;display:inline-flex;align-items:center}
@@ -180,8 +183,8 @@ main #inicio{padding-top:36px}
 .duo .txt{display:contents}
 .duo ul,.duo .nota{order:2}#comp{order:1}
 .palco{justify-self:center;max-width:270px;margin-top:14px}
-#grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
-#grade figcaption{font-size:14px}#grade figcaption b{font-size:16px}#grade i{width:34px;height:34px;right:7px;bottom:7px}#grade i svg{width:14px}
+.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+.grade figcaption{font-size:14px}.grade figcaption b{font-size:16px}.grade i{width:34px;height:34px;right:7px;bottom:7px}.grade i svg{width:14px}
 #tl{padding:0 0 0 38px}#tl ol{grid-template-columns:minmax(0,1fr);gap:4px}
 #regua{left:8px;right:auto;top:0;bottom:0;width:14px;height:auto;background:repeating-linear-gradient(180deg,#6d6880 0 2px,transparent 2px 14px)}
 #agulha{left:0;top:0;width:30px;height:20px;margin:-10px 0 0;clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%)}
@@ -189,7 +192,7 @@ main #inicio{padding-top:36px}
 .prazos,.regras,.planos,.piloto{grid-template-columns:minmax(0,1fr)}
 .planos>div,.planos>div:first-child{padding:24px 0;border:0;border-top:1px solid #3a3646}.planos>div:first-child{border:0;padding-top:0}
 .quem img{max-width:340px}
-#fim{padding-block:72px}
+#fim{padding-block:64px 330px}#fim video{object-position:67% 50%;top:auto;bottom:0;height:78%}#fim::after{background:linear-gradient(180deg,#04060c 22%,#04060c73 46%,#04060c00 66%)}
 #tocador .cx{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}#tocador video{height:auto;width:min(100%,calc(66dvh*9/16))}#tocador .tx{gap:8px;justify-self:stretch}#tocador .bt{justify-self:stretch}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -207,7 +210,16 @@ main #inicio{padding-top:36px}
    <div class="acoes"><a class="bt" href="#pedido">Pedir orçamento</a><a class="bt sec" href="#prova">Ver a diferença</a></div>
    <p class="nota">Piloto: 1 editado + 1 animado curto por R$&nbsp;297 • preço e prazo fechados antes de começar</p>
   </div>
-  <div class="palco"><div class="cel"><video id="v-abertura" src="midia/abertura.mp4" poster="midia/abertura.webp" muted loop playsinline preload="metadata" aria-label="Vídeo animado de uma oficina, projeto demonstrativo com marca fictícia"></video></div></div>
+  <div class="palco"><div class="cel"><video id="v-abertura" src="midia/abertura.mp4" poster="midia/abertura.webp" muted loop playsinline preload="metadata" aria-label="Um feed rola e freia em cada trabalho: fone, pizza, pôr do sol, carro, pato, cabelo, freio e uma explosão de cores"></video></div></div>
+ </div>
+</section>
+
+<section id="autorais" data-m="prova">
+ <div class="in">
+  <h2>Quando a ideia é <em>minha.</em></h2>
+  <p class="lead">Vídeos que eu criei do zero para mostrar até onde dá para ir. Toque em um para assistir com som.</p>
+  <div class="grade" id="g-autorais"></div>
+  <p class="nota">São criações minhas, não trabalhos de clientes. O fone é um produto fictício. Parte das imagens e dos objetos vem de bancos livres (Pexels e Poly Haven).</p>
  </div>
 </section>
 
@@ -237,7 +249,7 @@ main #inicio{padding-top:36px}
  <div class="in">
   <h2>Já pensou no <em>seu negócio</em> assim?</h2>
   <p class="lead">Toque em um vídeo para assistir com som.</p>
-  <div id="grade"></div>
+  <div class="grade" id="g-negocios"></div>
   <p class="nota">Todos são projetos demonstrativos com marcas fictícias, não trabalhos de clientes. As imagens vêm de bancos de vídeo e foto (Pexels e Mixkit) e de 3D feito para cada peça.</p>
  </div>
 </section>
@@ -350,11 +362,12 @@ main #inicio{padding-top:36px}
 </section>
 
 <section id="fim">
+ <video id="v-fim" src="midia/galaxia.mp4" poster="midia/galaxia.webp" muted loop playsinline preload="none" aria-label="Uma galáxia girando devagar"></video>
  <div class="in"><h2>Seu próximo cliente está rolando a tela <em>agora.</em></h2><a class="bt" href="#pedido">Pedir orçamento</a></div>
 </section>
 </main>
 <footer><div class="in"><svg viewBox="0 0 1000 560" fill="#7A36FF" aria-hidden="true"><use href="#va"/></svg><span>Edição e animação de vídeos. Atendimento online em todo o Brasil.</span><a href="https://www.instagram.com/vitorantonio.edita/" target="_blank" rel="noopener">@vitorantonio.edita</a></div></footer>
-<dialog id="tocador" aria-labelledby="t-nome"><button type="button" id="fecha" aria-label="Fechar vídeo">×</button><div class="cx"><video id="t-video" controls playsinline preload="none"></video><div class="tx"><h3 id="t-nome"></h3><p id="t-frase"></p><p class="selo">Projeto demonstrativo, marca fictícia</p><a class="bt" id="t-quero" href="#pedido">Quero um assim</a></div></div></dialog>
+<dialog id="tocador" aria-labelledby="t-nome"><button type="button" id="fecha" aria-label="Fechar vídeo">×</button><div class="cx"><video id="t-video" controls playsinline preload="none"></video><div class="tx"><h3 id="t-nome"></h3><p id="t-frase"></p><p class="selo" id="t-selo"></p><a class="bt" id="t-quero" href="#pedido">Quero um assim</a></div></div></dialog>
 <script>
 {
 /* CONTATO: quando existir o chip, preencha whatsapp só com números (55 + DDD + número).
@@ -362,13 +375,16 @@ main #inicio{padding-top:36px}
 const CONTATO={instagram:'vitorantonio.edita',whatsapp:''};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* id, nome, duracao, frase, ramo (vazio = trabalho autoral) */
 const EXEMPLOS=[
- ['freio','Oficina mecânica','17 s','Mostra a peça gasta ao lado da nova e convida a mandar o barulho na DM.','oficina mecânica'],
- ['fatio','Pizzaria e delivery','24 s','Abre o apetite, apresenta os sabores e termina no pedido.','pizzaria'],
+ ['fone','O fone que não existe','30 s','Um comercial inteiro para um produto que eu inventei.',''],
+ ['mar','Mar ou espaço?','30 s','Um mergulho sem nenhum corte, em que o fim emenda no começo.',''],
+ ['pedacos','São só pedaços','26 s','Cada imagem se monta em partes, no ritmo da música.',''],
+ ['pedra','A pedra','19 s','Uma pedra comum vira seis coisas que ninguém espera.',''],
+ ['pizza','Pizzaria e delivery','27 s','Abre o apetite com pizza filmada de verdade. Fiz para falar com donos de pizzaria.','pizzaria'],
+ ['morena','Salão de beleza','22 s','Mostra a mudança no cabelo e convida a cliente a contar o histórico do fio.','salão de beleza'],
  ['espelho','Estética automotiva','37 s','Mostra o processo por trás do brilho, que é o que justifica um preço premium.','estética automotiva'],
- ['pontocerto','Oficina, comercial completo','30 s','Responde ao medo de preço surpresa e de peça trocada à toa.','oficina mecânica'],
- ['salao','Salão de beleza','15 s','Faz a cliente imaginar o próprio cabelo e perguntar qual técnica combina.','salão de beleza'],
- ['barbearia','Barbearia','12 s','Lembra que ainda dá tempo de cortar na sexta e chama para agendar.','barbearia']];
+ ['freio','Oficina mecânica','17 s','Mostra a peça gasta ao lado da nova e convida a mandar o barulho na DM.','oficina mecânica']];
 const ESTILOS=[['servico','Serviço'],['premium','Premium'],['produto','Produto'],['promocao','Promoção'],['pixel','Pixel']];
 /* estilos que cabem no piloto; os outros so em avulso e planos */
 const PIL=['ajuda','servico','promocao'];
@@ -378,17 +394,20 @@ const PRECO={1:149,2:297,4:697,8:1197,12:1897},NOME={1:'Vídeo avulso',2:'Piloto
 /* videos: tocam so quando visiveis; o botao respeita a escolha da pessoa */
 const PAUSA='<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>',TOCA='<svg viewBox="0 0 20 20"><path d="M4 1l14 9-14 9z"/></svg>';
 const vis=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');v.vis=e.isIntersecting;v.vis&&!v.parou?v.play().catch(()=>{}):v.pause()}),{threshold:.2});
-$$('.cel').forEach(c=>{const v=c.querySelector('video'),b=document.createElement('button');v.parou=calmo;b.className='pp';b.type='button';c.append(b);
+$$('.cel,#fim').forEach(c=>{const v=c.querySelector('video'),b=document.createElement('button');v.parou=calmo;b.className='pp';b.type='button';c.append(b);
  const pinta=()=>{b.innerHTML=v.paused?TOCA:PAUSA;b.setAttribute('aria-label',v.paused?'Tocar vídeo':'Pausar vídeo')};
  v.onplay=v.onpause=pinta;pinta();b.onclick=()=>{v.parou=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()};vis.observe(c)});
 
 /* portfolio: so a capa carrega; o video vem quando a pessoa toca */
-$('#grade').innerHTML=EXEMPLOS.map((e,i)=>`<figure><button type="button" id="ex-${e[0]}" data-i="${i}" aria-label="Assistir ao exemplo de ${e[1]}, ${e[2]}"><img src="midia/ex-${e[0]}.webp" width="540" height="960" loading="lazy" decoding="async" alt="Capa do vídeo de ${e[1]}"><i>${TOCA}</i></button><figcaption><b>${e[1]}</b><span>${e[3]}</span><span class="selo">${e[2]}, projeto demonstrativo</span></figcaption></figure>`).join('');
+const selo=e=>e[4]?'projeto demonstrativo':'trabalho autoral';
+const cartao=(e,i)=>`<figure><button type="button" id="ex-${e[0]}" data-i="${i}" aria-label="Assistir: ${e[1]}, ${e[2]}"><img src="midia/ex-${e[0]}.webp" width="540" height="960" loading="lazy" decoding="async" alt="Capa do vídeo ${e[1]}"><i>${TOCA}</i></button><figcaption><b>${e[1]}</b><span>${e[3]}</span><span class="selo">${e[2]}, ${selo(e)}</span></figcaption></figure>`;
+const monta=(onde,ok)=>$(onde).innerHTML=EXEMPLOS.map((e,i)=>ok(e)?cartao(e,i):'').join('');
+monta('#g-autorais',e=>!e[4]);monta('#g-negocios',e=>e[4]);
 const toc=$('#tocador'),tv=$('#t-video');let ex;
-$('#grade').onclick=e=>{const b=e.target.closest('button');if(!b)return;ex=EXEMPLOS[b.dataset.i];
- $('#t-nome').textContent=ex[1];$('#t-frase').textContent=ex[3];tv.poster=`midia/ex-${ex[0]}.webp`;tv.src=`midia/ex-${ex[0]}.mp4`;toc.showModal();tv.play().catch(()=>{})};
+$$('.grade').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;ex=EXEMPLOS[b.dataset.i];
+ $('#t-nome').textContent=ex[1];$('#t-frase').textContent=ex[3];tv.poster=`midia/ex-${ex[0]}.webp`;tv.src=`midia/ex-${ex[0]}.mp4`;$('#t-selo').textContent=ex[4]?'Projeto demonstrativo, marca fictícia':ex[0]==='fone'?'Trabalho autoral, produto fictício':'Trabalho autoral';toc.showModal();tv.play().catch(()=>{})});
 $('#fecha').onclick=()=>toc.close();toc.onclick=e=>{if(e.target===toc)toc.close()};
-toc.onclose=()=>{tv.pause();tv.removeAttribute('src');tv.load()};
+toc.onclose=()=>{if(toc.open)return;tv.pause();tv.removeAttribute('src');tv.load()};
 
 /* cru x editado: um video so, com os dois lados, desenhado em duas metades */
 const tela=$('#tela'),ctx=tela.getContext('2d'),vc=$('#v-comp'),corte=$('#corte'),capa=new Image;
@@ -399,7 +418,7 @@ capa.onload=desenha;capa.src='midia/antes-depois.jpg';corte.oninput=desenha;
 const roda=()=>{if(!vc.paused){desenha();requestAnimationFrame(roda)}};vc.addEventListener('playing',roda);vc.addEventListener('seeked',desenha);
 
 
-$('#t-quero').onclick=()=>{if(!$('#ramo').value.trim())$('#ramo').value=ex[4];toc.close();conta()};
+$('#t-quero').onclick=()=>{if(ex[4]&&!$('#ramo').value.trim())$('#ramo').value=ex[4];toc.close();conta()};
 
 /* contato: copia a mensagem e abre a DM, ou abre o WhatsApp ja preenchido */
 const zap=CONTATO.whatsapp.replace(/\D/g,'');
