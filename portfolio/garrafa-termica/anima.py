@@ -13,7 +13,38 @@ for v in NV:
     if m.sum()<20:continue
     d=cv2.distanceTransform(1-np.hstack([m,m]),cv2.DIST_L2,5)[:,:]*(C_/(w*2));d=np.minimum(d[:,:w*2],d[:,w*2:]);q=np.full((h,w),9.,'f4');q[:hq]=cv2.resize(d,(w,hq));DD.append((v,np.roll(q,w//2,1)))
 base=np.where(zc<2.16,perfil(zc),np.where(zc<2.245,.287,.302));base=cv2.GaussianBlur(base.astype('f4')[:,None],(1,9),0);an=(np.arange(w)/w)*2*np.pi;Zc=zc[:,None].astype('f4');xw=np.minimum(np.arange(w),w-np.arange(w))[None]*C_/w
-gelo=mat('gelo',(.66,.83,.96),.16,0.,Subsurface_Weight=.5,Subsurface_Scale=.05,Specular_IOR_Level=.6);gelo.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(.5,.8,1.);tg=no(gelo,'ShaderNodeTexNoise',Scale=70.,Detail=6.,Roughness=.7);obj(gelo,tg.inputs[0]);rel(gelo,tg.outputs[0],.32,.010);ga=gelo.node_tree.nodes.new('ShaderNodeAttribute');ga.attribute_name='calor';gn=gelo.node_tree;gn.links.new(ga.outputs['Fac'],gn.nodes['Principled BSDF'].inputs['Emission Strength']);gn.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1.,.17,.015,1);gelo.cycles.emission_sampling='NONE';mg=gn.nodes.new('ShaderNodeMix');mg.data_type='RGBA';mg.clamp_factor=True;gn.links.new(ga.outputs['Fac'],mg.inputs[0]);mg.inputs[6].default_value=(.66,.83,.96,1);mg.inputs[7].default_value=(.80,.20,.035,1);gn.links.new(mg.outputs[2],gn.nodes['Principled BSDF'].inputs['Base Color'])
+GEADA=float(os.environ.get('GE','.505'));LEITE=float(os.environ.get('LE','.03'))
+# gelo transparente: camada lisa e molhada que escorreu, com geada em manchas; a garrafa preta aparece por baixo
+fl=ruido2(w,h,C_,2.68/7,5,21,1.7).astype('f4');fl2=ruido2(w,h,C_,2.68/5,15,22,1.7).astype('f4');lb=ruido2(w,h,C_,2.68,2.0,23,1.6).astype('f4')
+gelo=bpy.data.materials.new('gelo');gelo.use_nodes=True;gn=gelo.node_tree;gn.nodes.remove(gn.nodes['Principled BSDF']);L_=gn.links.new;N_=gn.nodes.new
+def pr_(**k):
+    q=N_('ShaderNodeBsdfPrincipled')
+    for a,b in k.items():q.inputs[a.replace('_',' ')].default_value=b
+    return q
+def ma_(op,a,b=None,c=None,cl=False):
+    q=N_('ShaderNodeMath');q.operation=op;q.use_clamp=cl
+    for i,x in enumerate((a,b,c)):
+        if x is None:continue
+        if hasattr(x,'links'):L_(x,q.inputs[i])
+        else:q.inputs[i].default_value=x
+    return q.outputs[0]
+tc_=N_('ShaderNodeTexCoord');mp_=N_('ShaderNodeMapping');mp_.inputs['Scale'].default_value=(1.,1.,.38);L_(tc_.outputs['Object'],mp_.inputs[0])
+def rn2(sc,de,ro,v=None):
+    q=N_('ShaderNodeTexNoise');q.inputs['Scale'].default_value=sc;q.inputs['Detail'].default_value=de;q.inputs['Roughness'].default_value=ro;L_(v or mp_.outputs[0],q.inputs[0]);return q.outputs[0]
+g1_=rn2(5.,4.,.62);g2_=rn2(46.,5.,.72,tc_.outputs['Object']);g3_=rn2(17.,3.,.6)
+vo_=N_('ShaderNodeTexVoronoi');vo_.feature='DISTANCE_TO_EDGE';vo_.inputs['Scale'].default_value=4.2;dv_=N_('ShaderNodeVectorMath');dv_.operation='ADD';nv_=N_('ShaderNodeTexNoise');nv_.inputs['Scale'].default_value=3.;L_(tc_.outputs['Object'],nv_.inputs[0]);sv_=N_('ShaderNodeVectorMath');sv_.operation='SCALE';sv_.inputs['Scale'].default_value=.35;L_(nv_.outputs[1],sv_.inputs[0]);L_(tc_.outputs['Object'],dv_.inputs[0]);L_(sv_.outputs[0],dv_.inputs[1]);L_(dv_.outputs[0],vo_.inputs[0])
+tri_=ma_('MULTIPLY',ma_('SUBTRACT',1.,ma_('MULTIPLY',vo_.outputs[0],38.),cl=True),ma_('MULTIPLY',ma_('SUBTRACT',g1_,.46),2.6,cl=True),cl=True)
+gd_=ma_('ADD',ma_('MULTIPLY',ma_('SUBTRACT',g1_,GEADA),7.),ma_('MULTIPLY',ma_('SUBTRACT',g2_,.5),3.2))       # manchas de geada com borda de cristal
+sg_=N_('ShaderNodeSeparateXYZ');ge_=N_('ShaderNodeNewGeometry');L_(ge_.outputs['Normal'],sg_.inputs[0]);cim_=ma_('MULTIPLY',ma_('SUBTRACT',sg_.outputs[2],.30),2.2,cl=True)
+fac_=ma_('ADD',ma_('ADD',ma_('MULTIPLY',ma_('MAXIMUM',gd_,0.),.62,cl=True),ma_('MULTIPLY',cim_,.7)),ma_('ADD',ma_('MULTIPLY',tri_,.55),LEITE),cl=True)
+ga=N_('ShaderNodeAttribute');ga.attribute_name='calor'
+vid_=pr_(Base_Color=(.66,.90,1.,1),Coat_Weight=.6,Coat_Roughness=.03,Metallic=0.,Transmission_Weight=1.,IOR=1.31);L_(ma_('ADD',.02,ma_('MULTIPLY',ma_('MAXIMUM',ma_('SUBTRACT',g3_,.48),0.),.7)),vid_.inputs['Roughness'])
+gea_=pr_(Base_Color=(.90,.97,1.,1),Roughness=.55,Subsurface_Weight=.0,Subsurface_Scale=.05,Specular_IOR_Level=.6);gea_.inputs['Subsurface Radius'].default_value=(.5,.8,1.)
+gea_.inputs['Emission Color'].default_value=(1.,.17,.015,1);L_(ma_('MULTIPLY',ma_('MAXIMUM',ma_('SUBTRACT',ga.outputs['Fac'],.10),0.),1.15),gea_.inputs['Emission Strength'])
+b1_=N_('ShaderNodeBump');b1_.inputs['Strength'].default_value=.55;b1_.inputs['Distance'].default_value=.012;L_(g3_,b1_.inputs['Height']);L_(b1_.outputs[0],vid_.inputs['Normal'])
+b2_=N_('ShaderNodeBump');b2_.inputs['Strength'].default_value=.6;b2_.inputs['Distance'].default_value=.012;L_(g2_,b2_.inputs['Height']);L_(b2_.outputs[0],gea_.inputs['Normal'])
+mx_=N_('ShaderNodeMixShader');L_(fac_,mx_.inputs[0]);L_(vid_.outputs[0],mx_.inputs[1]);L_(gea_.outputs[0],mx_.inputs[2]);L_(mx_.outputs[0],gn.nodes['Material Output'].inputs[0]);gelo.cycles.emission_sampling='NONE'
+
 CR=malha('crosta',np.zeros((w*h,3),'f4')+np.arange(w*h)[:,None]*1e-5,grade(w,h),gelo,pai=G);CR.data.attributes.new('calor','FLOAT','POINT');CR.data.polygons.foreach_set('use_smooth',np.ones(len(CR.data.polygons),bool));ULT=[None]
 _nome=T.pchip([4.40,4.60,4.80,5.02,5.30],[.066,.030,-.018,-.062,-.080])
 def casca(t):
@@ -27,7 +58,7 @@ def casca(t):
         elif b>0:qe=np.minimum(qe,q+.06*(1-b)-.085*T.cl((T.frente(t-.42)-v)/.42))
     pr=T.cl((t-3.3)/1.9);cen=np.exp(-((xw/.32)**2+((Zc-1.02)/.40)**2))*pr
     m=np.minimum(1.9-np.minimum(Zc,2.68-Zc)*.15+n1*.12,1.3);ab=np.clip((qe-.022*pr-.010-.012*n2-.12*cen)/.034,-1,1);m=np.minimum(m,ab*1.2).clip(-.4,1);es=np.where(m>0,np.sqrt(m.clip(0,1)),0);cres=.90+.10*T.eo(t/2.2)
-    esp=es*(.034+.014*n1.clip(-1,2)+.014*n2+.0032*n3)*cres;rr=base+np.where(m>0,np.maximum(esp,np.maximum(.013+.38*(esp-.013),.004)*np.clip(m*2.5,0,1))+m*.004,m*.06);co=np.empty((h,w,3),'f4');co[...,0]=rr*np.sin(an);co[...,1]=-rr*np.cos(an);co[...,2]=Zc;CR.data.vertices.foreach_set('co',co.ravel())
+    esp=es*(.040+.014*lb.clip(-1.5,2)+.024*fl.clip(-1.5,2.5)+.0075*fl2+.0011*n3+.034*np.exp(-((Zc-2.31)/.045)**2)+.055*np.exp(-Zc/.10))*cres;rr=base+np.where(m>0,np.maximum(esp,np.maximum(.013+.38*(esp-.013),.004)*np.clip(m*2.5,0,1))+m*.004,m*.06);co=np.empty((h,w,3),'f4');co[...,0]=rr*np.sin(an);co[...,1]=-rr*np.cos(an);co[...,2]=Zc;CR.data.vertices.foreach_set('co',co.ravel())
     cal=np.exp(-(qg.clip(0)/.040)**1.3)*.62*(.6+.4*T.forca(t))+np.exp(-qg.clip(0)/.13)*.10
     pu=T.pulso(t)
     if pu>.01:cal=cal+pu*np.exp(-DD[3][1]/.10)*.8+pu*.7*np.exp(-DD[1][1]/.09)
@@ -36,6 +67,14 @@ rg=random.Random(5);cla=mat('pingente',(.80,.92,1.),.08,0.,Transmission_Weight=.
 for i in range(46):
     a_=rg.uniform(0,2*math.pi);top,ra=(2.31,.362) if i<30 else (1.80,.448);cp=rg.uniform(.05,.24)*(1 if i<30 else .7);r0=.010+cp*.075;zz=np.linspace(0,1,14);aa=np.arange(10)/10*2*np.pi;v=np.array([[ra*math.sin(a_)+r0*(1-t)**.8*math.cos(b)*(1+.18*math.sin(t*22+i)),-ra*math.cos(a_)+r0*(1-t)**.8*math.sin(b)*(1+.18*math.sin(t*22+i)),top-cp*t] for t in zz for b in aa]);PG.append(malha('pg',v,grade(10,14),cla,pai=G))
 nv=mat('neve',(.86,.92,1.),.75,0.,Subsurface_Weight=.4,Subsurface_Scale=.04);u=np.linspace(0,1,40);aa=np.arange(128)/128*2*np.pi;nn=ruido2(128,40,6,1,1.2,8,1.5);v=np.array([[.312*uu*math.sin(b)*(1+.03*nn[i,j]),-.312*uu*math.cos(b)*(1+.03*nn[i,j]),2.66+.105*(1-uu**4)*(1+.18*nn[i,j])] for i,uu in enumerate(u) for j,b in enumerate(aa)]);PG.append(malha('capa',v,grade(128,40),nv,pai=G))
+# gelo na alca: capa fina, pingentes pequenos e neve em cima
+_hx=np.array([-.322,-.340,-.29,-.16,0,.16,.29,.340,.322]);_hz=np.array([2.43,2.60,2.79,2.89,2.925,2.89,2.79,2.60,2.43])
+cg=bpy.data.curves.new('algelo','CURVE');cg.dimensions='3D';cg.bevel_depth=.041;cg.bevel_resolution=8;cg.use_fill_caps=True;sg2=cg.splines.new('NURBS');pt_=[(-.322,0,2.47),(-.340,0,2.60),(-.29,0,2.86),(0,0,2.95),(.29,0,2.86),(.340,0,2.60),(.322,0,2.47)];sg2.points.add(len(pt_)-1)
+for q_,p_ in zip(sg2.points,pt_):q_.co=(*p_,1);q_.radius=rg.uniform(.86,1.40)
+sg2.order_u=4;sg2.use_endpoint_u=True;cg.resolution_u=24;ga2=gelo.copy();[setattr(n_.inputs[1],'default_value',.43) for n_ in ga2.node_tree.nodes if n_.type=='MATH' and n_.operation=='SUBTRACT' and abs(n_.inputs[1].default_value-GEADA)<1e-5];cg.materials.append(ga2);oa=bpy.data.objects.new('algelo',cg);s.collection.objects.link(oa);oa.parent=G;PG.append(oa)
+for i in range(9):
+    u_=.14+.72*(i+rg.uniform(-.25,.25))/8;x_=float(np.interp(u_,np.linspace(0,1,9),_hx));z_=float(np.interp(u_,np.linspace(0,1,9),_hz))-.012;cp=rg.uniform(.05,.15);r0=.013+cp*.06;zz=np.linspace(0,1,14);aa=np.arange(10)/10*2*np.pi
+    PG.append(malha('pg',np.array([[x_+r0*(1-t)**.8*math.cos(b)*(1+.18*math.sin(t*22+i)),r0*(1-t)**.8*math.sin(b)*(1+.18*math.sin(t*22+i)),z_-cp*t] for t in zz for b in aa]),grade(10,14),cla,pai=G))
 # ---------- cacos: estouro rapido, camera lenta, queda; ficam no chao
 g2=mat('caco',(.80,.92,1.),.06,0.,Transmission_Weight=.9,IOR=1.31);g3=mat('caco2',(.74,.89,1.),.20,0.,Transmission_Weight=.62,IOR=1.31);tq=no(g3,'ShaderNodeTexNoise',Scale=22.,Detail=5.);obj(g3,tq.inputs[0]);rel(g3,tq.outputs[0],.5,.02);NC=520;CC=[];rn_=np.random.RandomState(8);P0=np.zeros((NC,3));VV=np.zeros((NC,3));EX=[];WW=np.zeros(NC);TM=np.zeros(NC)
 for i in range(NC):
