@@ -98,6 +98,13 @@ Desfoque de fundo só quando há algo no primeiro plano para separar.
 - [ ] Três tamanhos de letra, um layout, um jeito de câmera?
 - [ ] Alguém que viu a referência reconheceria o vídeo? Se sim, mudar.
 
+## 5b. Cenário em 3D (lição de 31/12/2026)
+- Nenhum prédio só de fachada: lateral, fundo, telhado e outro prédio atrás. Rua com dois lados e ponto de fuga.
+- Uma imagem parada bonita não basta: conferir também a câmera. Tudo de lado, com a mesma parada em cada cena, cansa.
+- Antes em cinza repetido em toda cena mata a cor do vídeo. Usar uma vez, no máximo.
+- Bicho: contar os membros na silhueta. Rabo levantado na frente do corpo parece pata.
+- Céu fotografado (HDRI), asfalto que espelha e névoa por distância são o que mais aproxima do real.
+
 ## 6. Sempre que o Vitor mandar uma referência (regra permanente, 28/12/2026)
 1. Ver quadro a quadro, ouvir a fala e medir cor e trocas.
 2. Tirar **pelo menos uma** lição de cada arquivo, mesmo do repetido.

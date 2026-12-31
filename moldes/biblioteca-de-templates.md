@@ -76,5 +76,9 @@ Uma lição de cada um. **Usar** = já entrou na skill `direcao-visual`. **Guard
 | 159354 | corte de entrevista | fina, pesada e manuscrita na mesma frase; número subindo atrás da pessoa | guardado: número que conta atrás da pessoa |
 | 157732 | desenho e resultado | rascunho à mão ao lado do vídeo pronto, sincronizados | já era o template 7; guardado para bastidor |
 | prints, 29/12 | perfil de hamburgueria | frase em anel branco girando em volta do lanche, passando na frente e atrás; o fundo repetido das fotos (parede de cartazes) já é um personagem do lugar | guardado: letra em anel. Lição: procurar o que se repete no fundo das fotos do cliente |
+| 161216, 31/12 | carro de corrida em 3D | uma linha elétrica atravessa a cena e troca o material de tudo por onde passa; o chão muda junto | usar (transformação por linha) |
+| 159655, 31/12 | rua de cidade, antes e depois | seis camadas do realismo: cópias em massa, textura real, reflexo no asfalto, brilho em placa e janela, luz no ar, correção de cor | usar (lista de conferência de cenário) |
+| 159731, 31/12 | rali na neve | câmera base atrás do carro, que sai para a roda, para cima e para a frente em cada ideia; céu real, sombra longa, partículas da roda e borrão | usar (câmera de perseguição) |
+| 167901, 31/12 | carro à noite na rua | letra pintada no chão faz parte da rua; roda vira velocímetro; velocidade acelera e freia; o fim emenda no começo; cordões de lâmpadas enchem o céu | usar (letra no chão, corte por forma, looping) |
 
 Como foi visto: 1 folha de quadros por vídeo, cor e trocas medidas em todos, fala transcrita em 8 (as outras são só música ou não foram ouvidas). A contagem de trocas inclui clarões de luz, não só cortes.
