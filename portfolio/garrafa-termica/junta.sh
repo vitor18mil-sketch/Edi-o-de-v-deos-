@@ -1,0 +1,3 @@
+# junta.sh pasta_jpg saida crf  (cor convertida em 16 bits: a direta do ffmpeg escurece e esverdeia o cinza)
+cd /tmp/claude-0/s/699197924864/scratchpad/borralho
+ffmpeg -v error -y -framerate ${4:-30} -i $1/%04d.jpg -i trilha.wav -c:v libx264 -preset medium -crf $3 -x264-params chroma-qp-offset=-6:aq-mode=3 -pix_fmt yuv420p -vf "scale=in_color_matrix=bt601:in_range=pc:flags=accurate_rnd+full_chroma_int+full_chroma_inp+bicubic,format=gbrp16le,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+bicubic:sws_dither=ed,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -shortest -movflags +faststart $2
