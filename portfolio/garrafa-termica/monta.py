@@ -72,6 +72,10 @@ def sopro(t):   # nuvem rapida de gelo moido (usa o comeco do vapor, que nasce e
             ba=py[0]+50+60*x;yy=np.arange(H,dtype='f4')[:,None];pe=np.clip((ba-yy)/(.10*lg*h_),0,1);pe=pe*pe*(3-2*pe)
             for fl,dx in((False,-.23),(True,.23)):o+=cola(a,px[0]+dx*lg*.55,ba,lg,fl)*pe*fo*(1-x/du)**1.4*min(1,x*14+.35)
     return o
+def corpo_m(t):   # silhueta do corpo da garrafa em pe (a nuvem nasce por tras dela)
+    m=np.zeros((H,W),'f4');A_=np.linspace(0,2*np.pi,49)[:-1];h=T.garrafa(t)[0]-T.CZ;P=np.concatenate([np.stack([r_*np.cos(A_),r_*np.sin(A_),0*A_+z_+h],1) for z_,r_ in((.0,.37),(.05,.42),(1.80,.42),(2.16,.27),(2.68,.30))]);x,y,_=proj(P,t);u=np.zeros((H,W),'u1')
+    for a_ in(slice(0,144),slice(96,192),slice(144,240)):cv2.fillConvexPoly(u,cv2.convexHull(np.stack([x,y],1)[a_].astype('f4')).astype('i4'),255,cv2.LINE_AA)
+    return cv2.GaussianBlur(u,(0,0),2.).astype('f4')/255
 _ca={}
 def VAi(i):
     i=int(i)
@@ -90,17 +94,31 @@ def centro(i):   # de onde o vapor sai no video original (media movel, para nao 
             np.save(B+'cx.npy',np.convolve(np.pad(q,30,'edge'),np.hanning(61)/np.hanning(61).sum(),'valid'))
         _cx=np.load(B+'cx.npy')
     return _cx[int(min(max(i-50,0),299))]
+_AL=np.array([(-.322,0,2.43),(-.340,0,2.60),(-.29,0,2.80),(-.17,0,2.90),(0,0,2.93),(.17,0,2.90),(.29,0,2.80),(.340,0,2.60),(.322,0,2.43)]);_an=np.linspace(0,2*np.pi,49)[:-1]
+_CI=np.concatenate([np.stack([r*np.cos(_an),r*np.sin(_an),0*_an+z],1) for z,r in((2.20,.222),(2.25,.222),(2.26,.30),(2.655,.30),(2.675,.235))])
+def tampa_m(t):   # silhueta da tampa: o vapor passa por tras dela
+    o=np.zeros((H,W),'f4')
+    for q in(t-.006,t,t+.006):
+        z,gi,la,inc=T.tampa(q);az=T.camera(q)[3];ya=T.garrafa(q)[2];r=math.radians(az-ya+18);k=np.array([-math.sin(r),math.cos(r),0]);c=np.array([0,0,2.45]);g,b=math.radians(gi),math.radians(inc);y=math.radians(ya)
+        def tr(P):
+            p=P-c;p=np.stack([p[:,0]*math.cos(g)-p[:,1]*math.sin(g),p[:,0]*math.sin(g)+p[:,1]*math.cos(g),p[:,2]],1);p=p*math.cos(b)+np.cross(k,p)*math.sin(b)+np.outer(p@k,k)*(1-math.cos(b))+c+np.array([la*math.cos(r),la*math.sin(r),z]);p=np.stack([p[:,0]*math.cos(y)-p[:,1]*math.sin(y),p[:,0]*math.sin(y)+p[:,1]*math.cos(y),p[:,2]],1);return proj(p,q)
+        m=np.zeros((H,W),'u1');x,yy,zz=tr(_CI)
+        if zz.min()>.3:
+            for a in(slice(0,96),slice(48,240)):cv2.fillConvexPoly(m,cv2.convexHull(np.stack([x,yy],1)[a].astype('f4')).astype('i4'),255,cv2.LINE_AA)
+            x,yy,zz=tr(_AL);cv2.polylines(m,[np.stack([x,yy],1).astype('i4')],False,255,int(max(2,.060*T.camera(q)[2]/24*H/zz.mean())),cv2.LINE_AA)
+        o+=m/255/3
+    return o
 def vapor(t):   # o vapor filmado nasce estreito, dentro da boca, e abre conforme sobe
     if not T.D[5]-.05<t<18.35:return np.zeros((H,W),'f4')
     x=t-(T.D[5]-.05);px,py,z=proj(np.array([[0,0,2.20]]),t);k=(T.camera(t)[2]/24*H)/z[0];rb=.215*k;el=max(.10,(T.camera(t)[0][2]-2.2)/np.linalg.norm(T.camera(t)[0]-np.array([0,0,2.2])))
-    i=60+150*T.eo(x/1.25,2)+38*x;a=VAi(i);cx=centro(i);yy,xx=np.mgrid[:H,:W].astype('f4');u=(xx-px[0])/rb;bo=py[0]+rb*el*np.sqrt(np.clip(1-u**2,0,1));al=np.clip(py[0]+rb*el-yy,0,None)
+    i=60+150*T.eo(x/1.25,2)+38*x;a=VAi(i);cx=centro(i);yy,xx=np.mgrid[:H,:W].astype('f4');u=(xx-px[0])/rb;cp=T.camera(t)[0][:2];cp=cp/np.linalg.norm(cp)*.225;_,ly,_=proj(np.array([[0,0,2.238],[cp[0],cp[1],2.238]]),t);bo=ly[0]+(ly[1]-ly[0])*np.sqrt(np.clip(1-u**2,0,1));al=np.clip(py[0]+rb*el-yy,0,None)
     e=k*3.3/1920;f=.34+.80*np.clip(al/(1.15*k),0,1)**.85;incl=-.10*al*np.clip(al/(1.5*k),0,1)   # o vento empurra um pouco
     o=cv2.remap(a,(cx+(xx-px[0]-incl)/(e*f)).astype('f4'),(1079-al/e*.92).astype('f4'),cv2.INTER_CUBIC,borderValue=0);w=np.clip((1.02-np.abs(u)/(1+al/(.33*k)))/.30,0,1);o=np.clip(o,0,1)**.86*2.5*w*w*(3-2*w)
-    o*=np.clip((bo-yy)/8+.3,0,1)*T.cl(x/.10)*(1-T.ss(T.rp(t,17.55,18.25)))*(1-.55*np.clip((al-.9*k)/(1.4*k),0,1));return 1-np.exp(-1.15*o)
+    o*=np.clip((bo-yy)/6+.2,0,1)*(1-.90*tampa_m(t))*T.cl(x/.10)*(1-T.ss(T.rp(t,17.50,18.10)))*(1-.55*np.clip((al-.9*k)/(1.4*k),0,1));return 1-np.exp(-1.15*o)
 # ---------- letra
 OS=np.array([220,233,242],'f4')/255   # BGR osso
 def texto(t0,t1,s,y,tam,peso=300,x=W/2,esp=0,an='m',sobe=26,mascara=True):return dict(t0=t0,t1=t1,s=s,y=y,tam=tam,peso=peso,x=x,esp=esp,an=an,sobe=sobe)
-LT=[texto(.10,3.12,'Ainda tá quente?',330,104),texto(8.10,9.62,'Duas paredes.',330,96),texto(9.98,11.30,'Entre elas,',300,80,x=838),texto(10.22,11.36,'nada.',392,80,x=838),texto(12.62,13.52,'Não vaza.',1440,104),texto(14.08,15.36,'Aguenta.',330,104),texto(16.80,17.85,'Ainda.',330,132)]
+LT=[texto(.10,3.12,'Ainda tá quente?',330,104),texto(8.10,9.62,'Duas paredes.',330,96),texto(9.98,11.12,'Entre elas,',300,80,x=838),texto(10.22,11.18,'nada.',392,80,x=838),texto(12.34,13.32,'Não vaza.',1440,104),texto(14.08,15.36,'Aguenta.',330,104),texto(16.70,17.44,'Ainda.',330,132)]
 def letras(t):
     A=np.zeros((H,W),'f4')
     for q in LT:
@@ -118,9 +136,10 @@ def pil(fn):
 def esp(d,x,y,t,f,e,c=255):
     w=sum(f.getlength(q)+e for q in t)-e;x-=w/2
     for q in t:d.text((x,y),q,font=f,fill=c,anchor='ls');x+=f.getlength(q)+e
-AV=pil(lambda d:esp(d,W/2,1846,'projeto demonstrativo • marca fictícia',ft(500,25),1.))
+AV=pil(lambda d:esp(d,W/2,176,'projeto demonstrativo • marca fictícia',ft(500,25),1.))
+AS=np.clip(cv2.GaussianBlur(AV,(0,0),7)*2.2,0,1)[...,None]   # sombra macia para ler sobre qualquer fundo
 def termo(t):
-    a=T.eo(T.rp(t,.30,.60))*(1-T.ss(T.rp(t,3.05,3.35)))
+    a=T.eo(T.rp(t,.30,.60))*(1-T.ss(T.rp(t,2.86,3.12)))
     if a<=0:return None
     v=T.termometro(t);s=f'−{abs(round(v))}°';return pil(lambda d:(esp(d,W/2,420,'LÁ FORA',ft(500,27),4.,215),d.text((W/2+8,505),s,font=ft(300,76),fill=255,anchor='ms')))*a
 LG=cv2.imread('/home/user/Edi-o-de-v-deos-/identidade/logo-com-nome-fundo-escuro.png',cv2.IMREAD_UNCHANGED)
@@ -141,14 +160,14 @@ def tela(a,m,c):return 1-(1-a)*(1-np.clip(m,0,1)[...,None]*c)
 def quadro(a,t):
     a=a.astype('f4')/255
     if a.shape[1]!=W:a=np.clip(cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC),0,1)
-    a=brilho(a,t);a=tela(a,bruma(t)*.8,np.array([.80,.66,.46],'f4'));s=sopro(t);a=tela(a,s,np.array([.98,.90,.80],'f4'));a=tela(a,neve(t)*.92,AZ);g=graos(t);a=tela(a,g,AZ)
+    a=brilho(a,t);a=tela(a,bruma(t)*.8,np.array([.80,.66,.46],'f4'));s=sopro(t);s=s*(1-.80*corpo_m(t)) if s.max()>0 else s;a=tela(a,s,np.array([.98,.90,.80],'f4'));a=tela(a,neve(t)*.92,AZ);g=graos(t);a=tela(a,g,AZ)
     v=vapor(t)
     if v.max()>0:
         yy=np.arange(H,dtype='f4')[:,None];_,py,_=proj(np.array([[0,0,2.21]]),t);q=np.clip(1-(py[0]-yy)/430,0,1)**1.5;c=(np.array([.95,.92,.90],'f4')*(1-q[...,None])+QU*q[...,None]);a=1-(1-a)*(1-np.clip(v,0,1)[...,None]*c)
     x=t-T.D[0]
     if 0<=x<.14:a=tela(a,np.full((H,W),.30*(1-x/.14)**2,'f4'),np.array([.80,.88,1.],'f4'))
     L=letras(t);te=termo(t);L=L if te is None else np.maximum(L,te);so=cv2.GaussianBlur(L,(0,0),14)[...,None];a=a*(1-.34*so);a=a*(1-L[...,None])+OS*L[...,None]
-    a=assina(a,t);m=AV[...,None]*.84;a=a*(1-m)+OS*m
+    a=assina(a,t);m=AV[...,None]*.90;a=a*(1-.50*AS);a=a*(1-m)+OS*m
     return a
 if __name__=='__main__':
     D,O=sys.argv[1],sys.argv[2]

@@ -28,11 +28,11 @@ Pedido de 30/12/2026: um motion de produto, no nível do vídeo da lata que ele 
 | 5 a 7,5 | gelo voa em câmera lenta, a câmera gira meia volta | a garrafa aparece | nome na própria garrafa | a câmera mergulha na parede |
 | 7,5 a 11,5 | o casco abre em duas metades: aço, vazio, garrafa interna de cobre | por que ela segura o calor | "Duas paredes." / "Entre elas, nada." | o casco fecha de uma vez, no grave, e já vira |
 | 11,5 a 14 | vira de cabeça para baixo, nenhuma gota | a tampa veda | "Não vaza." | ela cai |
-| 14 a 16,5 | bate no lago, o gelo racha em volta e as rachaduras acendem | aguenta uso | "Aguenta." | a câmera sobe pela rachadura |
-| 16,5 a 19 | a tampa gira e sai, vapor quente sobe na nevasca | a resposta | "Ainda." | o vapor limpa o quadro |
+| 14 a 16,5 | bate no lago, o gelo racha em volta e as rachaduras acendem | aguenta uso | "Aguenta." | a câmera sobe em volta até a tampa |
+| 16,5 a 19 | a tampa gira e sai, vapor quente sobe na nevasca | a resposta | "Ainda." | a tampa desce e fecha na batida |
 | 19 a 21,5 | garrafa inteira, neve calma, reflexo no gelo | marca | VULKO + assinatura dele | fim |
 
-- **Termômetro:** o de fora cai de −4 °C a −38 °C; o de dentro não se mexe. Números de exemplo, de um produto que não existe: numa venda real, entram os medidos pela empresa.
+- **Termômetro:** só o de fora, de −4 °C a −38 °C (o de dentro saiu: a resposta é "Ainda." com o vapor, e menos letra na tela). Números de exemplo, de um produto que não existe: numa venda real, entram os medidos pela empresa.
 - **Som:** música licenciada para post e anúncio na internet, sem voz; vento, gelo rachando, metal, tampa e vapor em gravação real.
 
 ## Situação
@@ -41,4 +41,5 @@ Pedido de 30/12/2026: um motion de produto, no nível do vídeo da lata que ele 
 - Música: "Soul Damage" (Diego Nava, Mixkit, nº 483), a partir de 11,471 s. Licença lida: serve para post e anúncio na internet, inclusive de cliente; não para TV e rádio.
 - Efeitos: gravações CC0 do Freesound (nº 97397, 177211, 177217, 637612, 719973, 448402, 392240, 855719, 855720, 641040, 164425, 666289). Vapor (Pexels 4490626) e névoa (Pexels 9694807) filmados.
 - Código: `mundo.py` (cena), `tempo.py` (todo o movimento e os toques da música), `anima.py` (quadros), `monta.py` (neve, pó, vapor, letra, aviso e assinatura), `trilha.py` (som).
+- **Correções da revisão (31/12/2026):** nome saindo do gelo aos poucos, sem salto nem farelo entre as letras; pingentes que ficavam soltos quando o gelo recuava saíram; dentro da boca, parede de aço com o reflexo da brasa (disco laranja à mostra parecia líquido); vapor nasce dentro da boca e passa **por trás** da tampa; nuvem do estouro e da queda atrás da garrafa; aviso no alto, onde o aplicativo não cobre; letra sai antes de o produto passar por ela.
 - Lições técnicas: número negativo elevado a potência quebrado vira ponto inválido na malha e trava o render; floco e serra não podem contar como lâmpada (`emission_sampling='NONE'`); mudar o número de amostras depois do primeiro quadro, com dados persistentes, não faz efeito (medir sempre em processo novo); com redução de ruído, 4 amostras ficaram quase iguais a 5.

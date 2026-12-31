@@ -15,13 +15,16 @@ for v in NV:
 base=np.where(zc<2.16,perfil(zc),np.where(zc<2.245,.287,.302));base=cv2.GaussianBlur(base.astype('f4')[:,None],(1,9),0);an=(np.arange(w)/w)*2*np.pi;Zc=zc[:,None].astype('f4');xw=np.minimum(np.arange(w),w-np.arange(w))[None]*C_/w
 gelo=mat('gelo',(.66,.83,.96),.16,0.,Subsurface_Weight=.5,Subsurface_Scale=.05,Specular_IOR_Level=.6);gelo.node_tree.nodes['Principled BSDF'].inputs['Subsurface Radius'].default_value=(.5,.8,1.);tg=no(gelo,'ShaderNodeTexNoise',Scale=70.,Detail=6.,Roughness=.7);obj(gelo,tg.inputs[0]);rel(gelo,tg.outputs[0],.32,.010);ga=gelo.node_tree.nodes.new('ShaderNodeAttribute');ga.attribute_name='calor';gn=gelo.node_tree;gn.links.new(ga.outputs['Fac'],gn.nodes['Principled BSDF'].inputs['Emission Strength']);gn.nodes['Principled BSDF'].inputs['Emission Color'].default_value=(1.,.17,.015,1);gelo.cycles.emission_sampling='NONE';mg=gn.nodes.new('ShaderNodeMix');mg.data_type='RGBA';mg.clamp_factor=True;gn.links.new(ga.outputs['Fac'],mg.inputs[0]);mg.inputs[6].default_value=(.66,.83,.96,1);mg.inputs[7].default_value=(.80,.20,.035,1);gn.links.new(mg.outputs[2],gn.nodes['Principled BSDF'].inputs['Base Color'])
 CR=malha('crosta',np.zeros((w*h,3),'f4')+np.arange(w*h)[:,None]*1e-5,grade(w,h),gelo,pai=G);CR.data.attributes.new('calor','FLOAT','POINT');CR.data.polygons.foreach_set('use_smooth',np.ones(len(CR.data.polygons),bool));ULT=[None]
+_nome=T.pchip([4.40,4.60,4.80,5.02,5.30],[.066,.030,-.018,-.062,-.080])
 def casca(t):
     fr=T.frente(t)
     qe=np.full((h,w),9.,'f4');qg=qe.copy()
     for v,q in DD:
         a=T.cl((fr-v)/.05);b=T.cl((T.frente(t-.42)-v)/.10) if t>.5 else 0
         if a>0:qg=np.minimum(qg,q+.12*(1-a))
-        if b>0:qe=np.minimum(qe,q+.06*(1-b)-.085*T.cl((T.frente(t-.42)-v)/.42))
+        if v>.99:                     # nome da marca: o gelo recua aos poucos, sem salto e sem deixar farelo
+            if t>4.44:qe=np.minimum(qe,q+float(_nome(t)))
+        elif b>0:qe=np.minimum(qe,q+.06*(1-b)-.085*T.cl((T.frente(t-.42)-v)/.42))
     pr=T.cl((t-3.3)/1.9);cen=np.exp(-((xw/.32)**2+((Zc-1.02)/.40)**2))*pr
     m=np.minimum(1.9-np.minimum(Zc,2.68-Zc)*.15+n1*.12,1.3);ab=np.clip((qe-.022*pr-.010-.012*n2-.12*cen)/.034,-1,1);m=np.minimum(m,ab*1.2).clip(-.4,1);es=np.where(m>0,np.sqrt(m.clip(0,1)),0);cres=.90+.10*T.eo(t/2.2)
     esp=es*(.034+.014*n1.clip(-1,2)+.014*n2+.0032*n3)*cres;rr=base+np.where(m>0,np.maximum(esp,np.maximum(.013+.38*(esp-.013),.004)*np.clip(m*2.5,0,1))+m*.004,m*.06);co=np.empty((h,w,3),'f4');co[...,0]=rr*np.sin(an);co[...,1]=-rr*np.cos(an);co[...,2]=Zc;CR.data.vertices.foreach_set('co',co.ravel())
@@ -76,11 +79,11 @@ for f in fs:
     if os.path.exists(out):continue
     t0=time.time();t=f/30;frio=t<T.D[0]
     CR.hide_render=not frio
-    for o in PG:o.hide_render=not frio
+    for i_,o in enumerate(PG):o.hide_render=(not frio) or 30<=i_<46   # a fileira de baixo ficava solta quando o gelo recuava
     if frio:casca(t)
     for o in CC:o.hide_render=frio
     ab=T.portas(t);modo(ab>.02);C['frente'].default_value=T.frente(t);C['forca'].default_value=T.forca(t);C['brasa'](24*T.cl(ab/3)*(1-.45*T.ss(T.cl((ab-15)/40)))*(.8+.2*T.forca(t)))
     C['luz']((.86+.14*T.tempest(t))*(1+.9*math.exp(-9*(t-T.D[0]))*(t>=T.D[0])))
     x=t-T.D[4];C['racha'].default_value=-.2 if x<0 else 1.25*T.eo(x/.55,3);C['racha_luz'].default_value=0 if x<0 else 1.25*math.exp(-.42*max(x-.5,0))*(.7+.3*T.forca(t))*(1-T.ss(T.rp(t,17.4,18.6)))
-    C['boca'].default_value=0 if t<15.45 or t>18.0 else 2.4*T.ss(T.rp(t,15.45,15.95))
+    C['boca'].default_value=0 if t<15.45 or t>18.0 else float(os.environ.get('BO','60'))*T.ss(T.rp(t,15.45,15.95))
     s.frame_set(f);s.render.filepath=out[:-4]+'.tmp.png';bpy.ops.render.render(write_still=True);os.rename(out[:-4]+'.tmp.png',out);print('TEMPO',f,round(time.time()-t0,1),flush=True)

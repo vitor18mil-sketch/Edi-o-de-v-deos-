@@ -156,5 +156,6 @@ def camera(az,di,z,alvo,lens=46,shx=0.,shy=0.):
 for m_ in bpy.data.materials:
     if m_.name.split('.')[0] in('fundo','serra','chao','gelo'):m_.cycles.emission_sampling='NONE'
 
-bm_=mat('boca',(0,0,0),1.,0.,Emission_Color=(1.,.17,.014,1),Emission_Strength=0.);C['boca']=bm_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'];bpy.ops.mesh.primitive_circle_add(vertices=64,radius=.224,fill_type='NGON',location=(0,0,2.165));o=bpy.context.object;o.data.materials.append(bm_);o.parent=G
+# a brasa fica no fundo da boca, fora da vista: so o reflexo dela aparece na parede de aco (disco a mostra parece liquido)
+bm_=mat('boca',(0,0,0),1.,0.,Emission_Color=(1.,.17,.014,1),Emission_Strength=0.);C['boca']=bm_.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'];bpy.ops.mesh.primitive_circle_add(vertices=64,radius=.224,fill_type='NGON',location=(0,0,2.075));o=bpy.context.object;o.data.materials.append(bm_);o.parent=G
 giro('tubo',[2.08,2.15,2.225],[.226,.226,.2255],acoD,nx=128,pai=G,dentro=True)
