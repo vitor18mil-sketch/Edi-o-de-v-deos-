@@ -94,3 +94,10 @@ Aprendidas produzindo um vídeo longo em que o mundo e o veículo mudam sem cort
 - **Cor de marca sob luz azul:** o roxo vira azul. Corrigir o matiz só no veículo, na montagem, sem mexer na água nem no céu.
 - **Câmera que passa por aros:** o aro precisa ser maior que a distância da câmera ao objeto; se não, ela atravessa o aro e dá um clarão.
 - **Looping:** o último quadro é igual ao primeiro, e a luz apaga junto com o fim da música.
+
+## Guardado: quarto que ganha vida (referência de 01/01/2027, 18 s)
+- **Cenário único, câmera parada:** tudo acontece no mesmo enquadramento simétrico, cheio de prateleiras e objetos. A graça é procurar o que se mexe.
+- **Calma, explosão, calma:** cerca de 5 s quase parado de noite, um círculo de luz abre e a cor inverte, 9 s de caos, e volta ao começo de uma vez. O contraste faz o efeito e o final emenda.
+- **Traço:** 2D com contorno escuro grosso e igual em tudo, cor chapada com uma sombra e um brilho por objeto, leve separação de cores nas bordas durante o caos.
+- **Várias histórias ao mesmo tempo:** cada canto tem a sua ação pequena, com começo e fim.
+- **Não levar:** personagens e objetos de jogos e filmes conhecidos, a mesa com a pessoa dormindo e a frase da plaquinha.
