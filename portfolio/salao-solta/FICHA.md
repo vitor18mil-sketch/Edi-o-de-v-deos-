@@ -1,5 +1,5 @@
 # Ficha do Diretor: Solta (salão)
-**Situação:** o Vitor mandou fazer em 01/01/2027 ("faça os melhores vídeos que puder"). Vídeo de 15 s, código em `completo/`.
+**Situação:** o Vitor mandou fazer em 01/01/2027 ("faça os melhores vídeos que puder"). Vídeo de 15 s, código em `completo/`. **Aprovado para o portfólio** em 01/01/2027; não postar sem ele pedir.
 
 **Para quem:** salão de cabeleireiro; portfólio e perfil. **Sentir:** orgulho do próprio cabelo. **Entender:** por trás do cabelo solto teve cuidado de profissional.
 **Frase única:** "Ninguém solta o cabelo por acaso. Antes, alguém cuidou dele. Solta."

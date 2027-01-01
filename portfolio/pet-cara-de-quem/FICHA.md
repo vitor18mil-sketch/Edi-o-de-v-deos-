@@ -1,5 +1,5 @@
 # Ficha do Diretor: Cara de quem (pet shop)
-**Situação:** o Vitor mandou fazer em 01/01/2027 ("faça os melhores vídeos que puder"). Vídeo de 14,6 s, código em `completo/`.
+**Situação:** o Vitor mandou fazer em 01/01/2027 ("faça os melhores vídeos que puder"). Vídeo de 14,6 s, código em `completo/`. **Aprovado para o portfólio** em 01/01/2027; não postar sem ele pedir.
 
 **Para quem:** pet shop, banho e tosa; portfólio e perfil. **Sentir:** riso e carinho. **Entender:** ele reclama na ida e volta feliz.
 **Frase única:** "Cara de quem vai pro banho. Cara de quem voltou."
