@@ -153,4 +153,4 @@ Pedido do Vitor: trabalhar mais com motion design, "bem profissional e que podem
 
 **O que os quatro melhores têm em comum:** um assunto só, uma cor forte, o quadro 0 já bonito, e a próxima cena **nasce de dentro** da anterior. Três dos quatro usam bastante fundo claro. Quem curte esse estilo é, em boa parte, designer: para atrair dono de negócio, o assunto tem que ser a coisa que ele vende.
 
-**Proposta nossa (aguardando ok):** "A gota", estética automotiva, 10 a 12 s, em loop. Uma gota na pintura funciona como lente; a câmera entra nela e sai em outro detalhe do carro, mais limpo que o anterior, até o carro inteiro; o reflexo final volta a ser a primeira gota.
+**Virou:** `portfolio/dentro-da-gota/` (só a ideia do 1000168395). O Vitor pediu uma referência por vídeo, sem misturar.
