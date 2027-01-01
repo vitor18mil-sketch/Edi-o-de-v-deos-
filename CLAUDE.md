@@ -32,6 +32,7 @@ Antes de produzir qualquer vídeo, seguir `.claude/skills/diretor/SKILL.md`: ana
 - Zona segura do Reels: texto importante entre y 220 e 1500; botões longe da borda direita.
 - Música do ElevenLabs (plano Creator, termo de 09/10/2026 lido na fonte em 23/12/2026): pode em post e em anúncio pago na internet, sem crédito; não pode em TV, rádio e cinema. Plano "só para uso individual": para vídeo entregue a cliente o termo não é claro, usar outra trilha ou confirmar com o ElevenLabs.
 - **Rosto em clipe do Pexels** (termos lidos em 24/12/2026): uso comercial liberado, mas o Pexels não garante autorização de imagem das pessoas. Com rosto reconhecível: só portfólio, não anúncio pago; nunca sugerir que a pessoa é cliente ou recomenda. Têm rosto: 2A, 2C (cerca de 1 s) e 3C. Preferir planos sem rosto nos próximos. Não vender vídeo de portfólio pronto para cliente.
+- **Bancos de clipes (01/01/2027):** chave do Pixabay na variável `PIXABAY_API_KEY` (`https://pixabay.com/api/videos/?key=...&q=...`; nunca mostrar a chave; guardar as buscas por 24 h, sem baixar em massa; foto só até 1280 px, vídeo até 4K). Pexels pausou chaves novas: o Vitor manda o link e o original baixa por `https://www.pexels.com/download/video/<id>/`. Juntar 3 ou 4 clipes do mesmo autor e da mesma luz, sem rosto e sem marca.
 - Cortes de narração sempre no silêncio entre frases (o `audio.py` da apresentação confere e para se não for).
 - Repositório público: não enviar foto, voz, música, clipes de terceiros nem vídeos prontos.
 
