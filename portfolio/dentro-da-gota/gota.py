@@ -89,13 +89,20 @@ if W=='carro':
     faixa('folga',[(.7,2.3),(.7,3.)],bor)
     q1=[(1.2,2.70)]+[(.14-.14*math.sin(a),2.84-.14*math.cos(a)) for a in np.linspace(.02,math.pi/2,12)]+[(-.10*math.sin(q),2.84+q) for q in np.linspace(.05,1.5,24)]+[(-.10+.16*(q-1.5)**1.6,2.84+q) for q in np.linspace(1.55,7,60)]
     pn2=faixa('lataria',q1,tin)
-    led=emi('led',(.86,.95,1.),11.);quente=emi('quente',(1.,.90,.74),2.6);cro=mat('cromo',(.8,.82,.85),.08,1.);esc=mat('fundo_f',(.006,.007,.009),.25);len_=vidro('lente',1.52)
+    led=emi('led',(.86,.95,1.),11.);quente=emi('quente',(1.,.80,.52),8.);cro=mat('cromo',(.8,.82,.85),.08,1.);esc=mat('fundo_f',(.006,.007,.009),.25);len_=vidro('lente',1.52)
     faixa('led',[(-.004,2.13),(-.040,2.145),(-.040,2.225),(-.004,2.24)],led,-9,9,260)
     for i in range(-5,6):                # projetores do farol
         x=i*1.34+.10;zc_=1.34+K(x)
         o=rev('aro',[-.02,.07,.10,.07,-.10,-.10],[.50,.50,.465,.43,.38,0],cro,96);o.rotation_euler=(math.pi/2,0,0);o.location=(x,0,zc_)
         u=np.linspace(0,math.pi/2,24);o=rev('len',np.r_[-.07,-.07+.30*np.cos(u)[::-1]],np.r_[0,.40*np.sin(u)[::-1]][::1] if 0 else np.r_[0,(.40*np.sin(u))[::-1]],len_,96);o.rotation_euler=(math.pi/2,0,0);o.location=(x,0,zc_)
-        bpy.ops.mesh.primitive_circle_add(vertices=64,radius=.27,fill_type='NGON',location=(x,-.015,zc_),rotation=(math.pi/2,0,0));p=bpy.context.object;p.data.materials.append(quente)
+        o=rev('anel',[-.02,.012,.02,.012,-.02],[.335,.335,.318,.300,.300],emi('anel',(.80,.90,1.),1.9),96);o.rotation_euler=(math.pi/2,0,0);o.location=(x,-.01,zc_)
+        v=[];f=[];N_=18                     # refletor em gomos
+        for g_ in range(N_):
+            for e_ in range(3):
+                k=len(v);r0,r1=.10+.065*e_,.10+.065*(e_+1)-.010;a0,a1=2*math.pi*g_/N_+.03,2*math.pi*(g_+1)/N_-.03;dy=.030*((g_+e_)%2)
+                v+=[(x+r0*math.cos(a0),-.006-dy,zc_+r0*math.sin(a0)),(x+r1*math.cos(a0),-.020,zc_+r1*math.sin(a0)),(x+r1*math.cos(a1),-.020,zc_+r1*math.sin(a1)),(x+r0*math.cos(a1),-.006-dy,zc_+r0*math.sin(a1))];f.append((k,k+1,k+2,k+3))
+        o=malha('gomos',v,f,cro);o.data.polygons.foreach_set('use_smooth',[False]*len(f))
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,radius=.075,location=(x,-.03,zc_));bpy.ops.object.shade_smooth();bpy.context.object.data.materials.append(quente)
     bpy.context.view_layer.update()
     ag=vidro('agua',1.333);ar_=prisma('arco',1.34,.022)
     # gota principal
@@ -105,12 +112,12 @@ if W=='carro':
     cz=zb+float(z[r[20:].argmax()+20])
     # gotinhas
     dg=bpy.context.evaluated_depsgraph_get();pts=[];k=0
-    while len(pts)<430 and k<16000:
-        k+=1;x=rs.uniform(-5.5,5.5);zc=rs.uniform(2.95,9.) if rs.random()<.86 else rs.uniform(.2,2.9);ra=min(.30,.030+.060*rs.exponential(1.));ra*=.55 if zc<2.8 else 1.;hit,lo,no,_,_,_=s.ray_cast(dg,V((x,-6,zc)),V((0,1,0)))
-        if not hit or any((lo-p).length<(ra+q)*1.12 for p,q in pts):continue
+    while len(pts)<760 and k<26000:
+        k+=1;x=rs.uniform(-5.5,5.5);zc=rs.uniform(2.95,9.) if rs.random()<.86 else rs.uniform(.2,2.9);ra=min(.17,.022+.040*rs.exponential(1.));ra*=.55 if zc<2.8 else 1.;hit,lo,no,_,_,_=s.ray_cast(dg,V((x,-6,zc)),V((0,1,0)))
+        if not hit or any((lo-p).length<(ra+q)*1.05 for p,q in pts):continue
         if (lo-V((0,yb,zb))).length<ra+.55:continue
-        pts.append((lo.copy(),ra));hh=ra*rs.uniform(.70,.92);u=np.linspace(0,math.pi/2,16);o=rev('g',np.r_[-.02,hh*np.cos(u)[::-1]],np.r_[ra*.93,(ra*np.sin(u)**.8)[::-1]],ag,40);o.rotation_euler=no.to_track_quat('Z','Y').to_euler();o.location=lo;o.scale=(1,1+.25*rs.random(),1)
-    proximo((0,yb+4.4,cz),*((1.6,True,1.15,.50,1.6) if os.environ.get('PERTO') else (1.9,True,1.1,.53,1.75)))
+        pts.append((lo.copy(),ra));hh=ra*rs.uniform(.70,.92);u=np.linspace(0,math.pi/2,16);o=rev('g',np.r_[-.02,hh*np.cos(u)[::-1]],np.r_[ra*.93,(ra*np.sin(u)**.8)[::-1]],ar_,40);o.rotation_euler=no.to_track_quat('Z','Y').to_euler();o.location=lo;o.scale=(1,1+.25*rs.random(),1)
+    proximo((0,yb+4.4,cz),*((2.0,True,1.9,.47,1.5) if os.environ.get('PERTO') else (1.9,True,1.5,.50,1.7)))
     graos(1100,((-7,7),(-3,9),(cz-4.2,2.)),(.010,.050),ar_,2.4,lambda p:(abs(p[0])<1.5 and p[2]>cz-1.7 and p[1]<3) or p[2]>K(p[0])-.1)
     # teto e parede de luz em colmeia, como nos estudios de estetica
     def colmeia(R_,nx,ny,esp,m):
@@ -126,10 +133,24 @@ if W=='carro':
             for q in(a_-w_,b_-w_,b_+w_,a_+w_):v.append((q[0],q[1],0))
             f.append((k,k+1,k+2,k+3))
         return malha('colmeia',v,f,m)
-    o=colmeia(2.1,9,8,.060,emi('hex',(.50,.84,1.),4.2));o.location=(.9,15.5,-2.6);o.rotation_euler=(math.pi/2,0,0)
+    o=colmeia(2.1,9,8,.060,emi('hex',(.42,.80,1.),2.6));o.location=(.9,15.55,-2.6);o.rotation_euler=(math.pi/2,0,0)
+    pls=[mat('placa%d'%q_,c__,ru_,.55) for q_,(c__,ru_) in enumerate((((.012,.050,.075),.30),((.020,.085,.120),.22),((.006,.028,.048),.38)))]
+    for q_ in range(3):
+        v=[];f=[];R_=2.1;h=R_*3**.5
+        for i in range(-9,10):
+            for j in range(-8,9):
+                if rs.integers(3)!=q_ and (i*7+j*13)%3!=q_:continue
+                if (i*7+j*13)%3!=q_:continue
+                cx_,cy_=.9+i*1.5*R_,-2.6+j*h+(h/2 if i%2 else 0);d0=rs.uniform(.10,.75);tx_,tz_=rs.normal(0,.055,2);k=len(v)
+                for rr_,yy in((R_*.955,0.),(R_*.955,-d0),(R_*.86,-d0-.09)):
+                    for g_ in range(6):X_,Z_=rr_*math.cos(math.pi/3*g_),rr_*math.sin(math.pi/3*g_);v.append((cx_+X_,15.9+yy+(tx_*X_+tz_*Z_ if yy else 0),cy_+Z_))
+                for g_ in range(6):
+                    h_=(g_+1)%6;f+=[(k+g_,k+h_,k+6+h_,k+6+g_),(k+6+g_,k+6+h_,k+12+h_,k+12+g_)]
+                f.append(tuple(k+12+g_ for g_ in range(6)))
+        o=malha('placas',v,f,pls[q_]);o.data.polygons.foreach_set('use_smooth',[False]*len(o.data.polygons))
     ch=mat('chao',(.006,.012,.016),.07);bpy.ops.mesh.primitive_plane_add(size=60,location=(0,0,cz-4.3));bpy.context.object.data.materials.append(ch);t=ch.node_tree;ns=t.nodes.new('ShaderNodeTexNoise');ns.inputs['Scale'].default_value=1.1;ns.inputs['Detail'].default_value=3.;tc=t.nodes.new('ShaderNodeTexCoord');t.links.new(tc.outputs['Object'],ns.inputs[0]);bp=t.nodes.new('ShaderNodeBump');bp.inputs['Strength'].default_value=.35;bp.inputs['Distance'].default_value=.06;t.links.new(ns.outputs[0],bp.inputs['Height']);t.links.new(bp.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
     o=colmeia(1.9,8,8,.10,emi('hex2',(1.,.96,.92),13.));o.location=(0,-10,10.5);o.rotation_euler=(.95,0,0);o.visible_camera=False;o.visible_transmission=False
-    area((-7,-6,7),(0,0,2),1.2,900,(1,.97,.93),9);area((7,-3,-1),(0,1,0),1.,420,(.55,.9,1.),8);area((0,5,-6),(0,1,-1),4,350,(.6,.95,1.))
+    area((-7,-6,7),(0,0,2),1.2,900,(1,.97,.93),9);area((7,-3,-1),(0,1,0),1.,420,(.55,.9,1.),8);area((-9,4,5),(2,16,-3),2.5,1500,(.55,.85,1.));area((9,6,-4),(0,16,-3),2.,700,(1.,.30,.22));area((0,5,-6),(0,1,-1),4,350,(.6,.95,1.))
     if os.environ.get('PERTO'):cam((0,-5.4,cz+.10),(0,1,cz+.16),60)
     else:cam((0,-13.6,cz-.1),(0,1,cz+1.15),60)
 if W=='luz':
