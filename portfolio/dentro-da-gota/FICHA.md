@@ -2,7 +2,9 @@
 
 **Pedido do Vitor (01/01/2027):** "quero que pegue um e faça um vídeo novo com a ideia"; gostou do vídeo do diamante e quer "muitos detalhes e coisas bonitas" em cada cena. **Não misturar características de vários vídeos.**
 
-**Situação:** prova de imagem. Só animar depois do ok dele.
+**Situação:** imagens de prova enviadas em 01/01/2027. Ele mandou a música no mesmo dia, para o teste de 5 s do mergulho (carro para a sala). Vídeo inteiro só depois do ok no teste.
+
+**Música:** "Memory Reboot (Slowed)", VØJ e Narvent, trecho escolhido por ele. Batida grave forte a cada 3,33 s (2,90, 6,22, 9,56 e 12,88 s da gravação): um mergulho por batida, loop em 10 s. Publicar com a faixa do próprio aplicativo; não serve para anúncio.
 
 ## O vídeo em uma frase
 Em cada gota cabe um mundo, e a câmera entra nele.
