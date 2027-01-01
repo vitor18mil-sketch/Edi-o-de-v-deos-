@@ -82,3 +82,15 @@ Uma lição de cada um. **Usar** = já entrou na skill `direcao-visual`. **Guard
 | 167901, 31/12 | carro à noite na rua | letra pintada no chão faz parte da rua; roda vira velocímetro; velocidade acelera e freia; o fim emenda no começo; cordões de lâmpadas enchem o céu | usar (letra no chão, corte por forma, looping) |
 
 Como foi visto: 1 folha de quadros por vídeo, cor e trocas medidas em todos, fala transcrita em 8 (as outras são só música ou não foram ouvidas). A contagem de trocas inclui clarões de luz, não só cortes.
+
+## Lições de 3D em plano único (01/01/2027)
+Aprendidas produzindo um vídeo longo em que o mundo e o veículo mudam sem corte. São técnicas, não história para repetir.
+
+- **Transformação por placas:** dividir os dois modelos em placas de metal; uma frente de luz percorre o veículo, as placas do primeiro se soltam e pousam no segundo. Nada some com transparência. O objeto novo já tem de estar inteiro **dentro do quadro** enquanto se forma: conferir frente e traseira quadro a quadro e abrir a câmera se encostar na borda.
+- **Troca de chão:** o chão novo nasce atrás de uma linha de luz que varre a tela, com o mesmo brilho molhado dos dois lados.
+- **Passagem entre cenas grandes:** esconder a emenda em algo que existe na história (nuvem, cortina, clarão na saída do túnel), com câmera e velocidade iguais dos dois lados.
+- **Mar:** ondas de Gerstner em malha polar em volta da câmera (fina perto, larga longe). Espuma só na crista e no rastro; espuma demais deixa a água leitosa. Nenhuma gota colada na lente.
+- **Noite sem cinza:** céu colorido, contorno de luz nos prédios e chão que reflete. Luz de apoio fica invisível no reflexo.
+- **Cor de marca sob luz azul:** o roxo vira azul. Corrigir o matiz só no veículo, na montagem, sem mexer na água nem no céu.
+- **Câmera que passa por aros:** o aro precisa ser maior que a distância da câmera ao objeto; se não, ela atravessa o aro e dá um clarão.
+- **Looping:** o último quadro é igual ao primeiro, e a luz apaga junto com o fim da música.
