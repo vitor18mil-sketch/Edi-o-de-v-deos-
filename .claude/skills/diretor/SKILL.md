@@ -36,6 +36,8 @@ Um segundo estilo só entra se **a ideia depender dele** (exemplo: mostrar os 5 
 ## Passo 4: travar o visual
 Um de cada, para o vídeo inteiro: paleta (e **uma** cor de destaque), tipo de luz, câmera (como ela se move), fontes (no máximo 2), jeito da letra aparecer, jeito de trocar de cena, música, efeitos sonoros (quais e onde), textura.
 
+Antes, ler `identidade/DIRECAO-VISUAL.md` e usar a paleta e as letras do nicho.
+
 ## Passo 5: cena por cena
 | Tempo | O que se vê | O que se entende | Técnica | Letra | Som | Como vira a próxima |
 |---|---|---|---|---|---|---|

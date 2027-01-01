@@ -1,5 +1,5 @@
 # Ficha do Diretor: Cara de quem (pet shop)
-**Situação:** ficha e prova de imagem de 01/01/2027, **aguardando ok do Vitor. Não produzir antes.**
+**Situação:** o Vitor mandou fazer em 01/01/2027 ("faça os melhores vídeos que puder"). Vídeo de 14,6 s, código em `completo/`.
 
 **Para quem:** pet shop, banho e tosa; portfólio e perfil. **Sentir:** riso e carinho. **Entender:** ele reclama na ida e volta feliz.
 **Frase única:** "Cara de quem vai pro banho. Cara de quem voltou."
@@ -11,17 +11,26 @@
 - **Fica de fora:** antes e depois do mesmo cachorro (são cachorros diferentes, não fingir), desenho, 3D, narração, latido repetido, preço, cidade.
 
 ## Visual
-Cor natural viva, letra creme. Bagel Fat One (OFL) e Montserrat na assinatura. Música original do ElevenLabs, divertida. Efeitos reais: espuma, água, um latido no fim.
+Identidade em `identidade/DIRECAO-VISUAL.md`, linha do pet shop. Bagel Fat One + Nunito, Montserrat na assinatura; todas OFL. Antes do banho, cor mais fechada e quente; depois, mais clara e viva.
 
-## Cenas (cerca de 15 s; acertar na música)
-| Tempo | Vê | Letra | Som | Vira a próxima |
-|---|---|---|---|---|
-| 0 a 2,5 s | pug emburrado, bem de perto | "cara de quem VAI pro banho" | música quase parada | batida |
-| 2,5 a 5,5 s | outros desconfiados, mesma posição | nenhuma | uma batida por cara | água |
-| 5,5 a 7,5 s | espuma sobe e cobre tudo | nenhuma | espuma e música subindo | espuma desce |
-| 7,5 a 10 s | spitz sorrindo | "cara de quem VOLTOU" | música abre | batida |
-| 10 a 12,5 s | maltês brincando, escovação, "toca aqui" | nenhuma | batidas; palma na patada | patada |
-| 12,5 a 15 s | marca fictícia e assinatura | marca | latido e final | |
+## Cenas finais (música original do ElevenLabs, funk divertido)
+| Tempo | Vê | Letra | Som |
+|---|---|---|---|
+| 0 a 3,6 s | pug, vira-lata e yorkshire desconfiados, um por golpe | "cara de quem VAI pro banho" | música |
+| 3,6 a 4,5 s | o pug encara e a espuma sobe levando a letra | a letra some na espuma | pausa da música, água |
+| 4,5 a 6,98 s | a espuma despenca: spitz sorrindo | "cara de quem VOLTOU" | estouro da música, arfar |
+| 6,98 a 9 s | maltês com a bola, escovação | nenhuma | golpes |
+| 9 a 10,16 s | "toca aqui" | nenhuma | palma no toque (9,27 s) |
+| 10,16 a 11,5 s | spitz, maltês, espuma sobe | nenhuma | golpes |
+| 11,5 a 14,6 s | marca sobre a espuma | Espuma & Focinho, botão, assinatura e aviso | latido no golpe final |
 
-## Material
-Pixabay: 180682 e 368117 (emburrados), 127627 (desconfiado), 132355 (spitz, 4K), 156318 (maltês, 4K), 125060 (escovação, 4K), 135025 (toca aqui, 4K), 276619 (espuma filmada, 4K; o autor descreve como espuma de cerveja, uso só como textura). 110147 fica fora: tem chapéu e desenho no fim. Marca fictícia a definir e conferir.
+## Material e licenças
+- Pixabay: 180682, 368117, 127627, 132355, 156318, 125060, 135025 e 276619 (espuma filmada; o autor descreve como espuma de cerveja, uso só como textura).
+- Marca fictícia **Espuma & Focinho**: busca simples em 01/01/2027 não achou empresa com esse nome. Não é pesquisa de registro de marca.
+- Freesound CC0: água 272032 (aldenroth2), arfar 724909 (PanFlutist), palma 771247 (olehenriksen), latido 800278 (SecureSubset).
+
+## Inspetor (01/01/2027)
+Nota 7,5 na primeira versão. Corrigido: borda da espuma, espelhamento, altura dos focinhos, escovação, inscrição na bola, ciano e saturação. A versão corrigida não passou por nova nota.
+**Pontos fracos conhecidos:** os cachorros são diferentes antes e depois; não há cena de banho com água, por falta de clipe bom; o olho direito do pug fica na sombra.
+
+Som e codificação: `../salao-solta/completo/mx.py p` e `enc.sh`.
