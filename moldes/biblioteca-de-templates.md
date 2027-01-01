@@ -137,3 +137,20 @@ Pedido do Vitor. Lido na fonte: repositórios do GitHub. Só por resumo de busca
 - **Aberturas refeitas** de VULKO, fone e pedra, começando no estouro.
 - **"Nível 1 ao nível 7":** o mesmo objeto de um negócio sai do básico e melhora a cada etapa, com número na tela e presente no comentário.
 - **"Mandaram essa foto":** foto comum de celular de um negócio e, em segundos, o comercial.
+
+## Sexta leva: 7 vídeos (01/01/2027)
+Pedido do Vitor: trabalhar mais com motion design, "bem profissional e que podem viralizar", e ter edições prontas para mandar quando um cliente responder.
+
+| Arquivo | O que é | O que ensina | Situação |
+|---|---|---|---|
+| 1000168398 | estudo de uma flor (trecho de 5,5 s, milhares de salvamentos) | **um assunto só**, recortado em janelas que mostram a foto em outra cor; a flor some em pixels; os detalhes viram 5 fichas em fila, e cada ficha vira uma letra; vermelho, preto, branco e um azul só nas janelas; cada 0,1 a 0,3 s algo muda sem trocar de assunto | usar: detalhe que vira letra, janela de outra cor |
+| 1000168395 | abertura de site com um diamante | **atravessar o objeto para chegar na próxima cena**: a câmera entra na pedra e sai noutro mundo; em cada mundo a mesma forma é outra coisa; abre colado no objeto, já brilhando; o ponto final da marca vira o cursor | usar: mergulho por dentro do objeto |
+| 1000168405 | loja que vende de tudo, com a mesa de som embaixo | a caixa abre e vira um mural de produtos; **objeto desmonta e remonta como o próximo**; fundo claro e um laranja em tudo; termina na caixa do começo; cada peça que encaixa tem o seu som | usar: desmonta e remonta, fundo claro, fim igual ao começo |
+| 1000168397 | apresentação de um motion designer, 33 s | fundos claros e coloridos, muito vazio em volta, uma ideia por trabalho; o que fica no centro liga um trabalho ao outro; janelas coloridas sobre o carro | guardado: modelo de apresentação. Nunca marca real |
+| 1000168402 | editor mostra "sem edição" e "final" lado a lado | **a prova cabe num quadro só**: o bruto pequeno e cinza atrás, o pronto grande e colorido na frente, e o convite fixo embaixo | usar: peça para mandar a cliente e para a série "Como eu venderia" |
+| 1000168400 | pacote de sons | palavra gigante e o desenho do som; pede uma palavra no comentário | guardado: presente por comentário |
+| 1000168404 | lista de 10 estilos | lista que se completa; do sério para a piada no meio | guardado: virada de humor na lista |
+
+**O que os quatro melhores têm em comum:** um assunto só, uma cor forte, o quadro 0 já bonito, e a próxima cena **nasce de dentro** da anterior. Três dos quatro usam bastante fundo claro. Quem curte esse estilo é, em boa parte, designer: para atrair dono de negócio, o assunto tem que ser a coisa que ele vende.
+
+**Proposta nossa (aguardando ok):** "A gota", estética automotiva, 10 a 12 s, em loop. Uma gota na pintura funciona como lente; a câmera entra nela e sai em outro detalhe do carro, mais limpo que o anterior, até o carro inteiro; o reflexo final volta a ser a primeira gota.
