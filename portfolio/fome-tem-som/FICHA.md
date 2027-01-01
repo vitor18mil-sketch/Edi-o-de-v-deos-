@@ -1,6 +1,6 @@
 # Ficha do Diretor: Fome tem som
 
-**Situação:** ficha com ok do Vitor em 01/01/2027. Teste de 5,7 s **aprovado** em 01/01/2027. **Vídeo inteiro de 17,3 s entregue em 01/01/2027, aguardando ok.** Código em `teste/` e `completo/`. Destino: portfólio e também perfil (sugestão do Claude).
+**Situação:** ficha com ok do Vitor em 01/01/2027. Teste de 5,7 s **aprovado** em 01/01/2027. Vídeo inteiro de 17,3 s, versão 2, **aprovado** em 01/01/2027 e guardado como possível portfólio. Código em `teste/` e `completo/`. Destino: portfólio e também perfil (sugestão do Claude).
 
 **Para quem:** hamburgueria e lanchonete. Portfólio do @vitorantonio.edita, Reels.
 **Sentir:** fome. **Entender:** um vídeo bem editado vende o lanche antes do preço.
