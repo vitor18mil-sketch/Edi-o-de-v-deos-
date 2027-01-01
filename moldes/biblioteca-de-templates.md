@@ -120,3 +120,20 @@ O que quase todos têm em comum: algo que se repete e se transforma, uma paleta 
 - **Garrafa térmica, "Lá fora muda tudo. Aqui dentro, nada."** (recomendada; **escolhida** em 30/12/2026, virou `portfolio/garrafa-termica/`): a garrafa fica parada no centro e o clima do mundo muda em volta dela (neve, deserto, tempestade, noite). O termômetro de fora dispara para cima e para baixo; o de dentro não sai do lugar. Prova a qualidade sem explicar e funciona no mudo.
 - **Perfume, "Um vidro, um dia inteiro":** o nível do vidro desce com as horas e a luz que atravessa o vidro muda de manhã a madrugada.
 - **Sérum, "Uma gota":** uma gota só, em câmera muito próxima, do conta-gotas até a pele.
+
+## Pesquisa de 01/01/2027: quem faz vídeo em código com o Claude
+Pedido do Vitor. Lido na fonte: repositórios do GitHub. Só por resumo de busca: blogs, galerias e listas de música (sites bloqueados no ambiente).
+
+**O que está em volta:** muita gente já usa as mesmas ferramentas, e a maioria dos vídeos sai com a mesma cara (fundo escuro, letra branca no centro). Um teste público de 16 skills mostrou que o Claude sem skill nenhuma já entrega vídeo funcional; **skill só vale quando traz um visual ou um método próprio**.
+
+| Skill | O que ensina | Licença | Uso para nós |
+|---|---|---|---|
+| lemomo-ai/lemo-opuscar | direção por estilo (99), três estruturas antes de escolher, mapa de toques, o que o público lembra é uma cena assinatura | própria + várias: ler por estilo | método; nada instalado |
+| howseen-ai/claude-motion-design | nada congela até o último quadro, a próxima cena já entra andando na direção da saída, câmera com zoom em escala logarítmica, crítico separado que reprova por padrão | MIT | método |
+| jasonc00person/claude-copy-style | transformar uma referência em ficha de estilo (cor, letra, movimento, ritmo, assinatura) e provar com exemplo original | MIT | já fazemos igual com o Espião |
+| feitangyuan/onetake | "carga": o que sobrevive a cada troca; é isso que separa filme de slide | **não comercial: não usar o código nem o material em trabalho pago** | só leitura |
+
+**Ideias nossas a partir daqui (aguardando escolha do Vitor):**
+- **Aberturas refeitas** de VULKO, fone e pedra, começando no estouro.
+- **"Nível 1 ao nível 7":** o mesmo objeto de um negócio sai do básico e melhora a cada etapa, com número na tela e presente no comentário.
+- **"Mandaram essa foto":** foto comum de celular de um negócio e, em segundos, o comercial.

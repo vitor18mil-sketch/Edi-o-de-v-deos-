@@ -53,6 +53,21 @@ Pedido do Vitor: "estudar o que tem neles, ler o que ensinam, usar as edições 
 11. **Ritmo medido:** vídeo de impacto troca a cada 0,9 s; aula narrada, a cada 2,6 s. Quase nunca parado.
 12. **Clichês proibidos:** texto tremendo, tela girando a cada corte, foguete para "crescer", raios de sol girando atrás do produto.
 
+## Abertura que segura (pesquisa de 01/01/2027, pedida pelo Vitor)
+Os primeiros 3 segundos decidem. Medindo os nossos vídeos, o erro que mais se repete é: fundo escuro, um objeto parado e uma frase se escrevendo por 2 a 3 s. Nada **acontece**.
+
+1. **Abrir no acontecimento, não na preparação.** O quadro 0 já tem algo quebrando, derretendo, abrindo ou mudando. O objeto parado vem depois.
+2. **Em até 1,5 s a imagem muda de verdade** (forma, escala ou cor), não só a letra.
+3. **A pergunta nasce do que se vê** ("como isso foi feito?"), não de uma frase sobre quem edita.
+4. **Letra do gancho grande**, lida em meia olhada no celular; no máximo 5 palavras, inteira em até 0,7 s.
+5. **Progressão visível:** de simples a impressionante, em etapas que se contam. Dá motivo para ficar até o fim.
+6. **Quadro claro ou com cor forte na abertura.** No feed e na grade, escuro sobre escuro some.
+7. **Carga:** algo sobrevive a cada troca e vira a próxima cena. Se nada sobrevive, parece slide, mesmo com bom ritmo.
+8. **Ritmo variado:** cenas de durações bem diferentes; uma rajada e um respiro. Tudo no mesmo tempo parece apresentação.
+9. **Três ideias centrais antes de escolher.** A primeira que vem à cabeça costuma ser o clichê.
+
+Prova antes de produzir: montar só os quadros 0, 0,5, 1, 1,5, 2 e 3 s lado a lado. Se dois vizinhos parecem iguais, a abertura é refeita.
+
 ## Como aplicar
 - **Antes de animar,** montar a tabela: tempo, o que muda na tela, por quê, técnica, som. Movimento sem motivo sai.
 - **Música primeiro.** Marcar batidas, viradas e quedas; o quadro de chegada do movimento cai na batida. Nunca cortar nem silenciar a música para dar impacto.
@@ -63,6 +78,7 @@ Pedido do Vitor: "estudar o que tem neles, ler o que ensinam, usar as edições 
 - **Zona segura:** nada importante atrás dos botões do Reels (a própria referência erra nisso à direita).
 
 ## Conferência antes de entregar
+- [ ] Abertura: quadros de 0 a 3 s lado a lado, todos diferentes, com algo acontecendo já no quadro 0
 - [ ] Nada com cara de borrado ou mal renderizado: resolução cheia, foco no quadro todo, textura nítida em 100% (olhar recortes em tamanho real)
 - [ ] Nenhuma marca real gravada em objeto 3D ou filmagem
 - [ ] Todo movimento tem curva; nenhum começa ou para seco
