@@ -18,8 +18,7 @@ AV=pal_('projeto demonstrativo  •  marca fictícia',ImageFont.truetype('mont.t
 def linha(txt,z,y):
     f=ImageFont.truetype('mont.ttf',z);b=f.getbbox(txt);return pal_(txt,f,(W-(b[2]-b[0]))/2,y,b)
 AV=linha('projeto demonstrativo  •  marca fictícia',27,1478);_p=Image.new('L',(W,H));ImageDraw.Draw(_p).rounded_rectangle((232,1468,848,1520),26,fill=255);PL=np.asarray(_p,np.float32)/255
-def aviso(o):
-    o=o*(1-.72*PL)[...,None];return o*(1-AV[...,None]*.85)+AV[...,None]*.85*np.float32([.93,.92,.88])
+def aviso(o): return o  # pedido do Vitor: nada de tarja durante o video
 def poe(o,g,mm,fogo,L,t,hit,dy,cy,y0,yb,tapa=.9,clarao=1.):
     a=entra(L,t,hit,dy,cy)
     if a is None: return o
@@ -111,7 +110,7 @@ SIM=Image.open('/home/user/Edi-o-de-v-deos-/identidade/simbolo-transparente.png'
 def assina():
     f=ImageFont.truetype('mont.ttf',34);tx='edição  @vitorantonio.edita';b=f.getbbox(tx);w=SIM.width+24+b[2]-b[0];im=Image.new('RGBA',(W,H),(0,0,0,0));x=(W-w)//2;y=YN+92
     im.alpha_composite(SIM,(int(x),int(y)));ImageDraw.Draw(im).text((x+SIM.width+24-b[0],y+37-(b[1]+b[3])/2),tx,font=f,fill=(245,245,240,255));return np.asarray(im,np.float32)/255
-ASS=assina()
+ASS=assina();AVF=linha('projeto demonstrativo  •  marca fictícia',23,YN+192)
 def cenaMarca(t):
     j=int(round((t-T6)*FPS));yy=np.arange(H,dtype=np.float32)[:,None]
     e=ld(f'H/{1+j%88:03d}.jpg');e=cv2.GaussianBlur(cv2.resize(e[:,250:1000],(108,192),interpolation=cv2.INTER_AREA),(0,0),8)
@@ -122,7 +121,8 @@ def cenaMarca(t):
     o=1-(1-np.clip(bg,0,1))*(1-fg);zero=np.zeros((H,W),np.float32);fogo=q*.5
     o=poe(o,o,zero,fogo,LMA,t,T6+.03,200,690,520,YM+40,tapa=0);o=poe(o,o,zero,fogo,LNB,t,15.12,60,YM+80,YM,YN+120,tapa=0)
     a=smo((t-15.35)/.16);dy=18*(1-ease((t-15.35)/.3));S=np.roll(ASS,int(round(dy)),0);al=S[...,3:]*a
-    return o*(1-al)+S[...,:3]*al
+    o=o*(1-al)+S[...,:3]*al
+    av=(AVF*.62*smo((t-15.5)/.25))[...,None];return o*(1-av)+np.float32([.93,.92,.88])*av
 def inteiro(i):
     t=i/FPS
     if t<C2-1e-6: return aviso(v.quadro(i).astype(np.float32)/255)

@@ -33,7 +33,7 @@ Mudança em relação à proposta: cada cena mostra **um som**, com uma palavra 
 | 12 a 14,5 s | golpes: carne crua, brasa, batata; para na carne com fogo | nenhuma | batida, depois chapa sozinha na pausa | fogo |
 | 14,5 a 17,3 s | marca "Chiado na Brasa" e assinatura | marca | final da música e chapa | |
 
-"projeto demonstrativo • marca fictícia" o tempo todo. Fontes: Anton e Montserrat.
+"projeto demonstrativo • marca fictícia" só no final, pequeno, embaixo da assinatura (pedido do Vitor em 01/01/2027). Fontes: Anton e Montserrat.
 
 ## Material (API do Pixabay testada em 01/01/2027: funciona)
 - 4K, srb_films: 124823 e 124821 (crua com fogo), 124829 e 124830 (grelhada; são a mesma tomada, contar como uma).
