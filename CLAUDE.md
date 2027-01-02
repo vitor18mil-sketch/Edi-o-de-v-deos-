@@ -27,6 +27,7 @@ Antes de produzir qualquer vídeo, seguir `.claude/skills/diretor/SKILL.md`: ana
 - **Pensar como criador de animação profissional** (regra permanente, 29/12/2026): perfil de cliente é ponto de partida para pesquisa funda e história própria; nenhum vídeo parecido com outro já feito. Passo 0 da skill `diretor`.
 
 ## Cuidados
+- **Versão de portfólio de vídeo feito para cliente** (regra do Vitor, 02/01/2027): tirar tudo que identifica o negócio (nome, logo, @, endereço, telefone, slogan, mascote e qualquer elemento visual que seja a cara da marca, inclusive cenário e cores da loja e pontos da cidade). O cartão final vira genérico: só a chamada da oferta ou a assinatura VA com "projeto demonstrativo". Tem que parecer comercial demonstrativo do nicho, não o comercial daquela empresa sem o nome. Entregar também uma versão leve (720p, até uns 5 MB). Refazer a partir do projeto original, não tapar o nome por cima. Código e nomes desses trabalhos ficam só no repositório privado.
 - **Sem cidade nos vídeos** (nada de Curitiba ou São José dos Pinhais): usar "Atendo online • todo o Brasil". Falar "negócio", não "comércio local".
 - **Sem preço no vídeo dos 5 estilos**, nem fictício. Não citar R$ 297: o Vitor não aprovou.
 - Zona segura do Reels: texto importante entre y 220 e 1500; botões longe da borda direita.
